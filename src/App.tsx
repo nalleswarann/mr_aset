@@ -20,6 +20,7 @@ const GATES = [
     desc: 'Turn your passion for aviation into a rewarding career. Get industry-focused training to become a confident, professional airline cabin crew member.',
     gate: 'Gate 01 · CABIN',
     variant: 'card-accent',
+    img: '/course-2.jpg',
   },
   {
     num: '02',
@@ -28,6 +29,7 @@ const GATES = [
     desc: 'Build your future in the skies with professional ground training and preparation for DGCA theory examinations.',
     gate: 'Gate 02 · DGCA',
     variant: 'card-dark',
+    img: '/course-1.jpg',
   },
   {
     num: '03',
@@ -36,6 +38,7 @@ const GATES = [
     desc: 'Begin your aviation journey at our Chennai campus. Megh Towers, Maduravoyal, Chennai.',
     gate: 'Gate 03 · MAA',
     variant: 'card-light',
+    img: '/course-3.jpg',
   },
   {
     num: '04',
@@ -44,6 +47,7 @@ const GATES = [
     desc: 'Your aviation career starts here. Enrol now for our upcoming batch and take the first step towards your dream career.',
     gate: 'Gate 04 · NOW BOARDING',
     variant: 'card-dark',
+    img: '/lady.png',
   },
 ];
 
@@ -58,7 +62,6 @@ const TAGLINES = [
 export function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [currentPath, setCurrentPath] = useState(() => window.location.pathname || '/');
-  const [finderFilter, setFinderFilter] = useState<'All' | 'School of Aviation' | 'School of Fashion'>('All');
   const [showHeadline, setShowHeadline] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [isWideNav, setIsWideNav] = useState(false);
@@ -68,6 +71,7 @@ export function App() {
   const [careerStep, setCareerStep] = useState(0);
   const [activeGate, setActiveGate] = useState(0);
   const [activeStat, setActiveStat] = useState(0);
+  const [activeSchoolIdx, setActiveSchoolIdx] = useState(0);
   const [courseDropdownOpen, setCourseDropdownOpen] = useState(false);
   const [formState, setFormState] = useState({
     name: '',
@@ -85,6 +89,7 @@ export function App() {
   const careerRef = useRef<HTMLElement | null>(null);
   const readinessRef = useRef<HTMLElement | null>(null);
   const hScrollRef = useRef<HTMLElement | null>(null);
+  const dualSchoolsRef = useRef<HTMLElement | null>(null);
   const lastScrollY = useRef(0);
 
   useEffect(() => {
@@ -144,6 +149,15 @@ export function App() {
         if (scrollable > 0) {
           const p = Math.min(Math.max(-rect.top / scrollable, 0), 1);
           setHScrollProgress(p);
+        }
+      }
+
+      if (dualSchoolsRef.current) {
+        const rect = dualSchoolsRef.current.getBoundingClientRect();
+        const scrollable = dualSchoolsRef.current.offsetHeight - window.innerHeight;
+        if (scrollable > 0) {
+          const p = Math.min(Math.max(-rect.top / scrollable, 0), 1);
+          setActiveSchoolIdx(p >= 0.5 ? 1 : 0);
         }
       }
 
@@ -280,11 +294,45 @@ export function App() {
           }
         });
       },
-      { threshold: 0.08 }
+      { threshold: 0, rootMargin: '50px 0px 50px 0px' }
     );
 
     targets.forEach((el) => staggerObserver.observe(el));
     return () => staggerObserver.disconnect();
+  }, [currentPath]);
+
+  useEffect(() => {
+    let rafId = 0;
+    const parallaxNodes = Array.from(
+      document.querySelectorAll<HTMLElement>(
+        '.who-gallery, .career-circle-bg, .path-wheel, .readiness-dial-wrap, .split-banner-crimson, .vm-stairs, .avi-plane-wrap, .avi-footer-oval'
+      )
+    );
+    parallaxNodes.forEach((node) => node.classList.add('parallax-layer'));
+
+    const updateParallax = () => {
+      const vh = window.innerHeight;
+      parallaxNodes.forEach((el, idx) => {
+        const rect = el.getBoundingClientRect();
+        const centerOffset = rect.top + rect.height / 2 - vh / 2;
+        const speed = idx % 2 === 0 ? -0.06 : 0.05;
+        el.style.setProperty('--parallax-y', `${(centerOffset * speed).toFixed(2)}px`);
+      });
+      rafId = 0;
+    };
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateParallax);
+      }
+    };
+
+    updateParallax();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
   }, [currentPath]);
 
   const activeRoute = SITE_ROUTES.find((r) => r.path === currentPath);
@@ -603,6 +651,7 @@ export function App() {
                       <div className="gate-card-footer">
                         <span className="gate-pill">{item.gate}</span>
                       </div>
+                      <img src={item.img} alt={item.title} className="gate-card-img" />
                     </article>
                   ))}
                 </div>
@@ -764,10 +813,10 @@ export function App() {
                   {/* Right Frosted Cards */}
                   <div className="readiness-cards">
                     {[
-                      { label: 'Complex Navigation', icon: '☰' },
-                      { label: 'Unclear Customization', icon: 'sliders' },
-                      { label: 'Manual Billing Process', icon: 'doc' },
-                      { label: 'More Kitchen Delay', icon: 'clock' },
+                      { label: 'Cabin Grooming', icon: '✦' },
+                      { label: 'Safety & First Aid', icon: '✚' },
+                      { label: 'DGCA Ground School', icon: '✈' },
+                      { label: 'Mock Interviews', icon: '◎' },
                     ].map((card) => (
                       <div key={card.label} className="readiness-card">
                         <span className="readiness-card-title">{card.label}</span>
@@ -787,7 +836,9 @@ export function App() {
             <div className="hscroll-sticky">
               <div
                 className="hscroll-track"
-                style={{ transform: `translateX(-${hScrollProgress * 60}%)` }}
+                style={{
+                  transform: `translateX(-${hScrollProgress * (window.innerWidth <= 900 ? 75 : 60)}%)`,
+                }}
               >
                 <div className="hscroll-panel hscroll-dark hscroll-intro">
                   <span className="hscroll-kicker">[ MR INTERNATIONAL ]</span>
@@ -804,27 +855,112 @@ export function App() {
                   <span className="hscroll-num">[ 01 ]</span>
                   <h3 className="hscroll-panel-title">Cabin Crew</h3>
                   <img src="/course-2.jpg" alt="Cabin Crew Training" className="hscroll-img" />
-                  <p className="hscroll-caption">
-                    In-flight safety, grooming, and airline hospitality aligned with global standards.
-                  </p>
+                  <div className="hscroll-footer-row">
+                    <p className="hscroll-caption">
+                      In-flight safety, grooming, and airline hospitality aligned with global standards.
+                    </p>
+                    <button
+                      type="button"
+                      className="hscroll-cta"
+                      onClick={() => navigateTo('/cabin-crew-training')}
+                    >
+                      Explore Programme →
+                    </button>
+                  </div>
                 </div>
 
                 <div className="hscroll-panel hscroll-dark">
                   <span className="hscroll-num">[ 02 ]</span>
                   <h3 className="hscroll-panel-title">Ground Academy</h3>
                   <img src="/course-1.jpg" alt="Ground Academy CPL" className="hscroll-img" />
-                  <p className="hscroll-caption">
-                    Structured DGCA theory preparation in navigation, meteorology, and regulations.
-                  </p>
+                  <div className="hscroll-footer-row">
+                    <p className="hscroll-caption">
+                      Structured DGCA theory preparation in navigation, meteorology, and regulations.
+                    </p>
+                    <button
+                      type="button"
+                      className="hscroll-cta"
+                      onClick={() => navigateTo('/ground-academy-cpl')}
+                    >
+                      Explore Programme →
+                    </button>
+                  </div>
                 </div>
 
                 <div className="hscroll-panel hscroll-light">
                   <span className="hscroll-num">[ 03 ]</span>
                   <h3 className="hscroll-panel-title">Fashion &amp; Styling</h3>
                   <img src="/course-3.jpg" alt="Fashion and Styling" className="hscroll-img" />
-                  <p className="hscroll-caption">
-                    University-approved vocational studio training, draping, and portfolio mastery.
-                  </p>
+                  <div className="hscroll-footer-row">
+                    <p className="hscroll-caption">
+                      University-approved vocational studio training, draping, and portfolio mastery.
+                    </p>
+                    <button
+                      type="button"
+                      className="hscroll-cta"
+                      onClick={() => navigateTo('/fashion-and-styling')}
+                    >
+                      Explore Programme →
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Full-Viewport Notched Schools Showcase (After Horizontal Scroll) */}
+          <section ref={dualSchoolsRef} className="news-schools-section">
+            <div className="news-schools-sticky">
+              <div className="news-schools-grid">
+                <div className="news-schools-left" key={activeSchoolIdx}>
+                  <div>
+                    <h2 className="news-schools-giant">
+                      {activeSchoolIdx === 0 ? 'AVIATION' : 'FASHION'}
+                    </h2>
+                    <h3 className="news-schools-sub">
+                      {activeSchoolIdx === 0 ? (
+                        <>
+                          School of Aviation:{' '}
+                          <span className="title-red">Cabin Crew, MBA &amp; DGCA Ground Academy</span>
+                        </>
+                      ) : (
+                        <>
+                          School of Fashion:{' '}
+                          <span className="title-red">University-Approved Fashion &amp; Styling</span>
+                        </>
+                      )}
+                    </h3>
+                  </div>
+
+                  <div className="news-schools-bottom">
+                    <p>
+                      {activeSchoolIdx === 0
+                        ? 'Explore our School of Aviation in Chennai — Cabin Crew Training, Industry-Integrated MBA, and DGCA Ground Academy.'
+                        : 'Explore our School of Fashion in Chennai — University-Approved Vocational Programme in Fashion & Styling.'}
+                    </p>
+                    <button
+                      type="button"
+                      className="hscroll-cta"
+                      onClick={() =>
+                        navigateTo(
+                          activeSchoolIdx === 0 ? '/school-of-aviation' : '/school-of-fashion'
+                        )
+                      }
+                    >
+                      EXPLORE SCHOOL →
+                    </button>
+                  </div>
+                </div>
+
+                <div className="news-schools-right">
+                  <div className="news-img-card">
+                    <img
+                      key={activeSchoolIdx}
+                      src={activeSchoolIdx === 0 ? '/course-2.jpg' : '/course-3.jpg'}
+                      alt={activeSchoolIdx === 0 ? 'School of Aviation' : 'School of Fashion'}
+                      className="news-card-img"
+                    />
+                  </div>
                 </div>
               </div>
             </div>
@@ -991,59 +1127,6 @@ export function App() {
                     </footer>
                   </blockquote>
                 ))}
-              </div>
-            </div>
-          </section>
-
-          {/* Course Finder & News Section */}
-          <section className="finder-section">
-            <div className="schools-container">
-              <div className="finder-top">
-                <div>
-                  <span className="schools-kicker">COURSE FINDER</span>
-                  <h2 className="schools-title">Find Your <span className="title-red">Programme</span></h2>
-                </div>
-                <div className="finder-tabs" role="tablist" aria-label="Filter programmes by school">
-                  {(['All', 'School of Aviation', 'School of Fashion'] as const).map((tab) => (
-                    <button
-                      key={tab}
-                      type="button"
-                      role="tab"
-                      aria-selected={finderFilter === tab}
-                      className={`finder-tab ${finderFilter === tab ? 'active' : ''}`}
-                      onClick={() => setFinderFilter(tab)}
-                    >
-                      {tab}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div className="finder-grid">
-                {COURSES_DATA.filter((c) => finderFilter === 'All' || c.school === finderFilter).map((c) => {
-                  const slugMap: Record<string, string> = {
-                    '01': '/cabin-crew-training',
-                    '02': '/industry-integrated-mba',
-                    '03': '/ground-academy-cpl',
-                    '04': '/fashion-and-styling',
-                  };
-                  return (
-                    <article key={c.num} className="finder-card">
-                      <span className="school-badge">{c.school}</span>
-                      <h3>{c.title}</h3>
-                      <p>{c.desc}</p>
-                      <div className="finder-actions">
-                        <button
-                          type="button"
-                          className="school-btn"
-                          onClick={() => navigateTo(slugMap[c.num] || '/admissions')}
-                        >
-                          View Course Page →
-                        </button>
-                      </div>
-                    </article>
-                  );
-                })}
               </div>
             </div>
           </section>
