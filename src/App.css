@@ -5683,10 +5683,12 @@
   inset: auto 0 0 0;
   z-index: 3;
   padding: clamp(32px, 5vw, 64px) clamp(20px, 4vw, 56px) clamp(24px, 3.5vw, 44px);
-  background: linear-gradient(to top,
-      rgba(9, 9, 11, 0.78) 0%,
-      rgba(9, 9, 11, 0.34) 55%,
-      transparent 100%);
+  background: linear-gradient(
+    to top,
+    rgba(9, 9, 11, 0.78) 0%,
+    rgba(9, 9, 11, 0.34) 55%,
+    transparent 100%
+  );
   pointer-events: none;
 }
 
@@ -6230,10 +6232,12 @@
 .facilities-cat-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top,
-      rgba(10, 10, 12, 0.84) 0%,
-      rgba(10, 10, 12, 0.28) 46%,
-      rgba(10, 10, 12, 0.04) 100%);
+  background: linear-gradient(
+    to top,
+    rgba(10, 10, 12, 0.84) 0%,
+    rgba(10, 10, 12, 0.28) 46%,
+    rgba(10, 10, 12, 0.04) 100%
+  );
   pointer-events: none;
 }
 
@@ -6328,7 +6332,6 @@
 }
 
 @media (max-width: 900px) {
-
   .facilities-cats-grid,
   .facilities-cats-highlights {
     grid-template-columns: 1fr 1fr;

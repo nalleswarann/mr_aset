@@ -47,7 +47,7 @@ const GATES = [
     desc: '',
     gate: 'Gate 04 · NOW BOARDING',
     variant: 'card-dark',
-    img: '/lady.png',
+    img: '/admissions-open.jpg',
   },
 ];
 
@@ -1062,7 +1062,7 @@ export function App() {
               <div className="facilities-cats-grid">
                 {FACILITIES_DATA.slice(0, 3).map((f, idx) => {
                   const imgs = [
-                    { src: '/lady.png', pos: 'center top', bg: '#1b1416' },
+                    { src: '/grooming-studio.jpg', pos: 'center top', bg: '#141416' },
                     { src: '/course-1.jpg', pos: 'center center', bg: '#141416' },
                     { src: '/fashion/look-08.jpg', pos: 'center top', bg: '#141416' },
                   ];
