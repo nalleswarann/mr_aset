@@ -13,7 +13,7 @@ export const SITE_ROUTES: PageRoute[] = [
   {
     path: '/about',
     title: 'About Us',
-    kicker: 'MR INTERNATIONAL SCHOOL OF EXCELLENCE',
+    kicker: 'MR INTERNATIONAL SCHOOL OF AVIATION',
     subtitle: 'Shaping confident aviation and fashion professionals in Maduravoyal, Chennai.',
   },
   {
