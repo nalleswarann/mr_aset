@@ -1,36 +1,7 @@
-import { useEffect, type ReactNode } from 'react';
-import Lenis from 'lenis';
+import { useRef, type ReactNode } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-
-export function SmoothScrollProvider({ children }: { children: ReactNode }) {
-  const shouldReduceMotion = useReducedMotion();
-
-  useEffect(() => {
-    if (shouldReduceMotion) return;
-
-    const lenis = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-      // Keep in-page #anchor links smooth through Lenis.
-      anchors: true,
-    });
-
-    let rafId: number;
-    const raf = (time: number) => {
-      lenis.raf(time);
-      rafId = requestAnimationFrame(raf);
-    };
-    rafId = requestAnimationFrame(raf);
-
-    return () => {
-      cancelAnimationFrame(rafId);
-      lenis.destroy();
-    };
-  }, [shouldReduceMotion]);
-
-  return <>{children}</>;
-}
+import { ReactLenis, useLenis } from 'lenis/react';
+import 'lenis/dist/lenis.css';
 
 // Reusable Framer-style scroll reveal for any section, card, or heading
 export function ScrollReveal({
@@ -58,5 +29,44 @@ export function ScrollReveal({
     >
       {children}
     </motion.div>
+  );
+}
+
+function ScrollBridge() {
+  // Bridge Lenis scroll events to native window scroll events so the app's
+  // scroll-driven UI (nav, dials, horizontal courses) keeps updating.
+  // Only dispatch when the scroll position actually changed, to avoid firing
+  // a synthetic scroll event on every animation frame while idle.
+  const lastScrollRef = useRef(-1);
+  useLenis((lenis) => {
+    if (lenis.scroll === lastScrollRef.current) return;
+    lastScrollRef.current = lenis.scroll;
+    window.dispatchEvent(new Event('scroll'));
+  });
+  return null;
+}
+
+// ReactLenis-based smooth scroll wrapper (tutorial-style)
+export default function SmoothScroll({ children }: { children: ReactNode }) {
+  const shouldReduceMotion = useReducedMotion();
+
+  if (shouldReduceMotion) {
+    return <>{children}</>;
+  }
+
+  return (
+    <ReactLenis
+      root
+      options={{
+        lerp: 0.08,
+        smoothWheel: true,
+        syncTouch: false,
+        wheelMultiplier: 1,
+        anchors: true,
+      }}
+    >
+      <ScrollBridge />
+      {children}
+    </ReactLenis>
   );
 }

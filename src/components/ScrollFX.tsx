@@ -8,7 +8,7 @@ import {
 } from 'motion/react';
 
 /**
- * Extra motion helpers used with SmoothScrollProvider / ScrollReveal:
+ * Extra motion helpers used with SmoothScroll / ScrollReveal:
  * - Stagger / StaggerItem: parent-driven list reveals with whileInView.
  * - Parallax: subtle scroll-linked vertical drift.
  *

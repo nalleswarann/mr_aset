@@ -1,0 +1,219 @@
+/* typography.css */
+:root {
+  font-size: 16px; /* 1rem = 16px baseline */
+
+  /* Font Stack */
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    Roboto, sans-serif;
+
+  /* Colors */
+  --color-text-primary: #1a1a1a;
+  --color-text-secondary: #525252;
+  --color-border: #e5e5e5;
+  --color-surface: #fafafa;
+
+  /* Font Sizes (mobile-first; desktop overrides below) */
+  --text-h1: 2rem;            /* 32px mobile -> 2.75rem desktop (44px) */
+  --text-h2: 1.5rem;          /* 24px mobile -> 2rem desktop (32px) */
+  --text-h3: 1.25rem;         /* 20px mobile -> 1.5rem desktop (24px) */
+  --text-h4: 1.125rem;        /* 18px mobile -> 1.25rem desktop (20px) */
+  --text-h5: 1rem;            /* 16px mobile -> 1.125rem desktop (18px) */
+  --text-h6: 1rem;            /* 16px */
+  --text-lead: 1.125rem;      /* 18px mobile -> 1.25rem desktop (20px) */
+  --text-body: 1rem;          /* 16px baseline */
+  --text-body-long: 1.125rem; /* 18px for long-form articles */
+  --text-btn: 0.9375rem;      /* 15px (14-16px) */
+  --text-nav: 1rem;           /* 16px mobile -> 0.9375rem desktop (15px) */
+  --text-input: 1rem;         /* 16px minimum to avoid iOS Safari auto-zoom */
+  --text-small: 0.8125rem;    /* 13px (12-14px) */
+  --text-label: 0.75rem;      /* 12px hard floor */
+
+  /* Line Heights */
+  --leading-h1: 1.15;
+  --leading-h2: 1.2;
+  --leading-h3: 1.25;
+  --leading-h4: 1.3;
+  --leading-h5: 1.4;
+  --leading-body: 1.6;
+  --leading-lead: 1.5;
+  --leading-ui: 1.1;
+  --leading-input: 1.4;
+
+  /* Spacing & Rhythm */
+  --measure: 65ch;
+  --scroll-offset: 5rem;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --text-h1: 2.75rem;     /* 44px */
+    --text-h2: 2rem;        /* 32px */
+    --text-h3: 1.5rem;      /* 24px */
+    --text-h4: 1.25rem;     /* 20px */
+    --text-h5: 1.125rem;    /* 18px */
+    --text-lead: 1.25rem;   /* 20px */
+    --text-nav: 0.9375rem;  /* 15px */
+  }
+}
+
+/* Base Document Styles */
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--color-text-primary);
+  background-color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Headings & Vertical Rhythm (Proximity Rule) */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-sans);
+  color: var(--color-text-primary);
+  letter-spacing: -0.02em;
+  scroll-margin-top: var(--scroll-offset);
+}
+
+h1 {
+  font-size: var(--text-h1);
+  line-height: var(--leading-h1);
+  font-weight: 700;
+  margin-top: 0;
+  margin-bottom: 1rem; /* 16px before lead/intro; 1.5rem if jumping to body */
+}
+
+h1 + p:not(.lead) {
+  margin-top: 0.5rem;
+}
+
+h2 {
+  font-size: var(--text-h2);
+  line-height: var(--leading-h2);
+  font-weight: 700;
+  margin-top: clamp(3.5rem, 6vw, 5rem);
+  margin-bottom: 1rem;
+}
+
+h3 {
+  font-size: var(--text-h3);
+  line-height: var(--leading-h3);
+  font-weight: 600;
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
+}
+
+h4 {
+  font-size: var(--text-h4);
+  line-height: var(--leading-h4);
+  font-weight: 600;
+  margin-top: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+h5, h6 {
+  font-size: var(--text-h5);
+  line-height: var(--leading-h5);
+  font-weight: 600;
+  letter-spacing: 0;
+  margin-top: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Body & Copy */
+p {
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  font-weight: 400;
+  max-width: var(--measure);
+  margin: 0;
+}
+
+p + p {
+  margin-top: 1rem;
+}
+
+.lead {
+  font-size: var(--text-lead);
+  line-height: var(--leading-lead);
+  color: var(--color-text-secondary);
+  max-width: var(--measure);
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+}
+
+/* Long-form article body */
+.prose p {
+  font-size: var(--text-body-long);
+  line-height: var(--leading-body);
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: var(--text-label);
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  margin-bottom: 0.5rem;
+}
+
+/* UI Elements */
+nav a {
+  font-size: var(--text-nav);
+  line-height: var(--leading-ui);
+  font-weight: 500;
+  color: var(--color-text-primary);
+  text-decoration: none;
+}
+
+button,
+.btn {
+  font-family: var(--font-sans);
+  font-size: var(--text-btn);
+  line-height: var(--leading-ui);
+  font-weight: 500;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-text-primary);
+  background: var(--color-text-primary);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+input,
+select,
+textarea {
+  font-family: var(--font-sans);
+  font-size: var(--text-input);
+  line-height: var(--leading-input);
+  font-weight: 400;
+  padding: 0.625rem 0.875rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.375rem;
+  color: var(--color-text-primary);
+  background: #ffffff;
+}
+
+label {
+  display: block;
+  font-size: var(--text-small);
+  line-height: 1.4;
+  font-weight: 500;
+  margin-bottom: 0.375rem;
+}
+
+small,
+.caption {
+  display: inline-block;
+  font-size: var(--text-label);
+  line-height: 1.4;
+  color: var(--color-text-secondary);
+}
+
+/* Trailing margin reset inside containers */
+.type-container > :last-child {
+  margin-bottom: 0;
+}

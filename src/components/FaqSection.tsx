@@ -44,27 +44,6 @@ export function FaqSection() {
             Still unsure? Our team replies within one business day.
           </p>
 
-          <div className="home-faq-card">
-            <div className="home-faq-card-top">
-              <span className="home-faq-avatar" aria-hidden="true">
-                <img src="/logo.webp" alt="" />
-              </span>
-              <span className="home-faq-spark" aria-hidden="true">✦</span>
-            </div>
-            <h3 className="home-faq-card-title">Ask our team</h3>
-            <p className="home-faq-card-text">
-              Our admissions guide answers in minutes, and hands off to a counsellor when it
-              matters.
-            </p>
-            <a
-              href="https://wa.me/918015353223"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="home-faq-card-btn"
-            >
-              Start a chat <span aria-hidden="true">›</span>
-            </a>
-          </div>
         </div>
 
         <div className="home-faq-right">

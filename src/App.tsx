@@ -3,15 +3,15 @@ import { COURSES_DATA, FACILITIES_DATA } from './data/courses';
 import { SITE_ROUTES, SubPageView } from './components/SubPageView';
 import { AgencySection } from './components/AgencySection';
 import { TestimonialsSection } from './components/TestimonialsSection';
+import { PlacementSection } from './components/PlacementSection';
 import { FaqSection } from './components/FaqSection';
 import { Parallax, Stagger, StaggerItem } from './components/ScrollFX';
-import { ScrollReveal, SmoothScrollProvider } from './components/SmoothScroll';
+import SmoothScroll, { ScrollReveal } from './components/SmoothScroll';
 import './App.css';
 
 const NAV_ITEMS = [
   { label: 'Home', href: '#top' },
   { label: 'About', href: '#about' },
-  { label: 'Aviation', href: '#training' },
   { label: 'Fashion', href: '#fashion-couture' },
   { label: 'Gallery', href: '#gallery' },
   { label: 'Contact', href: '#contact' },
@@ -83,7 +83,7 @@ export function App() {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [isWideNav, setIsWideNav] = useState(false);
   const [showNav, setShowNav] = useState(false);
-  const [careerVisible, setCareerVisible] = useState(false);
+  const [navHovered, setNavHovered] = useState(false);
   const [activeStat, setActiveStat] = useState(0);
   const [activeCard, setActiveCard] = useState(0);
   const [cardPhase, setCardPhase] = useState<'aviation' | 'fashion'>('aviation');
@@ -118,7 +118,6 @@ export function App() {
   const [formError, setFormError] = useState('');
   const [dialRotation, setDialRotation] = useState(0);
   const [hScrollProgress, setHScrollProgress] = useState(0);
-  const careerRef = useRef<HTMLElement | null>(null);
   const readinessRef = useRef<HTMLElement | null>(null);
   const hScrollRef = useRef<HTMLElement | null>(null);
   const lastScrollY = useRef(0);
@@ -171,53 +170,12 @@ export function App() {
         }
       }
 
-      // Two paths stage: swap Aviation (text left, image right) to
-      // Fashion (image left, text right) as the pinned section scrolls.
-      const pathEl = careerRef.current;
-      if (pathEl) {
-        const stacked = window.matchMedia('(max-width: 860px)').matches;
-        if (stacked) {
-          pathEl.classList.remove('is-fashion');
-          pathEl.style.removeProperty('--p');
-        } else {
-          const rect = pathEl.getBoundingClientRect();
-          const scrollable = pathEl.offsetHeight - window.innerHeight;
-          if (scrollable > 0) {
-            const raw = Math.min(Math.max(-rect.top / scrollable, 0), 1);
-            const t = Math.min(Math.max((raw - 0.1) / 0.8, 0), 1);
-            const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-            pathEl.style.setProperty('--p', eased.toFixed(4));
-            pathEl.classList.toggle('is-fashion', eased > 0.5);
-          }
-        }
-      }
-
-
-
       lastScrollY.current = currentY;
     };
 
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  useEffect(() => {
-    const el = careerRef.current;
-    if (!el) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setCareerVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.15 }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
   }, []);
 
   const handleVideoTimeUpdate = (e: SyntheticEvent<HTMLVideoElement>) => {
@@ -279,10 +237,18 @@ export function App() {
   const isExpanded = scrollProgress > 0.65;
 
   return (
-    <SmoothScrollProvider>
-    <div className="page-wrapper">
+    <SmoothScroll>
+        <div className="page-wrapper">
+      <div
+        className="navbar-hover-trigger"
+        onMouseEnter={() => setNavHovered(true)}
+        onMouseLeave={() => setNavHovered(false)}
+      />
       {/* Floating Navbar (always visible on subpages, scroll-revealed on home) */}
-      <header className={`navbar ${showNav || activeRoute ? 'navbar-visible' : ''} ${isWideNav || activeRoute ? 'navbar-wide' : ''}`}>
+      <header         className={`navbar ${showNav || navHovered || menuOpen || activeRoute ? 'navbar-visible' : ''} ${isWideNav || activeRoute ? 'navbar-wide' : ''}`}
+        onMouseEnter={() => setNavHovered(true)}
+        onMouseLeave={() => setNavHovered(false)}
+      >
         <div className="navbar-inner">
           <a href="#top" className="nav-logo" aria-label="MR International School of Aviation">
             <img src="/logo.webp" alt="MR International School of Aviation" />
@@ -546,124 +512,6 @@ export function App() {
             </div>
           </section>
 
-          {/* Two Paths Section: Aviation and Fashion */}
-          <section
-            id="training"
-            ref={careerRef}
-            className={`path-section ${careerVisible ? 'in-view' : ''}`}
-          >
-            <div className="path-sticky">
-              <div className="path-stage">
-                <span className="path-card-panel" aria-hidden="true" />
-
-                <div className="path-pane path-pane-aviation">
-                  <div className="path-pane-head">
-                    <span className="path-pane-icon" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" />
-                      </svg>
-                    </span>
-                    <span className="path-pane-label">
-                      <span className="path-tag-dot" aria-hidden="true" />
-                      School of Aviation
-                    </span>
-                  </div>
-                  <h3 className="path-pane-title">Your Dream Career <span className="title-gold">Takes Flight.</span></h3>
-                  <ul className="path-pane-list">
-                    <li>Cabin Crew Training</li>
-                    <li>Commercial Pilot (CPL / DGCA)</li>
-                    <li>Professional Grooming</li>
-                    <li>Interview Preparation</li>
-                  </ul>
-                  <div className="path-glass">
-                    <div className="path-stats">
-                      <div className="path-stat">
-                        <strong>DGCA</strong>
-                        <span>CPL ground exam preparation</span>
-                      </div>
-                      <div className="path-stat">
-                        <strong>1 Yr</strong>
-                        <span>Cabin crew training programme</span>
-                      </div>
-                    </div>
-                    <button
-                      type="button"
-                      className="path-pane-cta"
-                      onClick={() => navigateTo('/school-of-aviation')}
-                    >
-                      Explore Aviation <span aria-hidden="true">→</span>
-                    </button>
-                  </div>
-                </div>
-
-                <div className="path-pane path-pane-fashion">
-                  <div className="path-pane-head">
-                    <span className="path-pane-icon" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z" />
-                        <path d="M19 3v3M17.5 4.5h3M5 17v2.5M3.75 18.25h2.5" />
-                      </svg>
-                    </span>
-                    <span className="path-pane-label">
-                      <span className="path-tag-dot" aria-hidden="true" />
-                      School of Fashion
-                    </span>
-                  </div>
-                  <h3 className="path-pane-title">Your Style Becomes <span className="title-amber">Your Career.</span></h3>
-                  <ul className="path-pane-list">
-                    <li>Fashion Design</li>
-                    <li>Styling and Grooming</li>
-                    <li>Runway and Pageant Training</li>
-                    <li>Portfolio and Brand Building</li>
-                  </ul>
-                  <div className="path-glass">
-                    <div className="path-stats">
-                      <div className="path-stat">
-                        <strong>10+2</strong>
-                        <span>Eligibility, any stream</span>
-                      </div>
-                      <div className="path-stat">
-                        <strong>Studio</strong>
-                        <span>Hands-on design and styling</span>
-                      </div>
-                    </div>
-                    <button
-                      type="button"
-                      className="path-pane-cta"
-                      onClick={() => navigateTo('/school-of-fashion')}
-                    >
-                      Explore Fashion <span aria-hidden="true">→</span>
-                    </button>
-                  </div>
-                </div>
-
-                <figure className="path-shot path-shot-aviation">
-                  <span className="path-shot-bg" aria-hidden="true" />
-                  <img className="path-shot-ambient" src="/lady.png" alt="" aria-hidden="true" />
-                  <img
-                    className="path-shot-main"
-                    src="/lady.png"
-                    alt="Cabin crew student in a red uniform holding a toy aircraft"
-                  />
-                </figure>
-
-                <figure className="path-shot path-shot-fashion">
-                  <span className="path-shot-bg" aria-hidden="true" />
-                  <img
-                    className="path-shot-ambient"
-                    src="/fashion-model-red.png"
-                    alt=""
-                    aria-hidden="true"
-                  />
-                  <img
-                    className="path-shot-main"
-                    src="/fashion-model-red.png"
-                    alt="Fashion student in a red gown with a crown"
-                  />
-                </figure>
-              </div>
-            </div>
-          </section>
 
 {/* Infographic Problem Section */}
           <section id="gallery" ref={readinessRef} className="readiness-section">
@@ -771,9 +619,9 @@ export function App() {
                     <h2 className="hscroll-intro-title">
                       Aviation thinking.
                       <br />
-                      Design sensibility.
+                      <span className="title-gold">Design sensibility.</span>
                       <br />
-                      <span className="title-red-bright">Career delivery.</span>
+                      <span className="title-red">Career delivery.</span>
                     </h2>
                   </ScrollReveal>
                 </div>
@@ -1033,6 +881,9 @@ export function App() {
             </div>
           </section>
 
+          {/* Placement stats */}
+          <PlacementSection />
+
           {/* Student Testimonials (auto-sliding quote cards) */}
           <TestimonialsSection />
 
@@ -1232,7 +1083,7 @@ export function App() {
             <span className="avi-footer-col-title">Explore</span>
             <a href="#about">About</a>
             <a href="#courses">Programmes</a>
-            <a href="#training">Training</a>
+            
             <a href="#gallery">Gallery</a>
           </nav>
 
@@ -1282,7 +1133,7 @@ export function App() {
         </svg>
       </a>
     </div>
-    </SmoothScrollProvider>
+    </SmoothScroll>
   );
 }
 
