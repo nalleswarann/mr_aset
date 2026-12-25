@@ -11,49 +11,10 @@ import './App.css';
 const NAV_ITEMS = [
   { label: 'Home', href: '#top' },
   { label: 'About', href: '#about' },
-  { label: 'Aviation', href: '#programmes' },
+  { label: 'Aviation', href: '#training' },
   { label: 'Fashion', href: '#fashion-couture' },
   { label: 'Gallery', href: '#gallery' },
   { label: 'Contact', href: '#contact' },
-];
-
-const GATES = [
-  {
-    num: '01',
-    kicker: 'PROGRAMMES',
-    title: 'Cabin Crew Training',
-    desc: '',
-    gate: 'Gate 01 · CABIN',
-    variant: 'card-accent',
-    img: '/course-2.jpg',
-  },
-  {
-    num: '02',
-    kicker: 'PROGRAMMES',
-    title: 'Commercial Pilot Licence (CPL)',
-    desc: '',
-    gate: 'Gate 02 · DGCA',
-    variant: 'card-dark',
-    img: '/course-1.jpg',
-  },
-  {
-    num: '03',
-    kicker: 'CAMPUS',
-    title: 'Chennai',
-    desc: '',
-    gate: 'Gate 03 · MAA',
-    variant: 'card-light',
-    img: '/course-3.jpg',
-  },
-  {
-    num: '04',
-    kicker: 'ADMISSIONS',
-    title: 'Admissions Open',
-    desc: '',
-    gate: 'Gate 04 · NOW BOARDING',
-    variant: 'card-dark',
-    img: '/admissions-open.jpg',
-  },
 ];
 
 const SCHOOL_STATS = [
@@ -122,17 +83,13 @@ export function App() {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [isWideNav, setIsWideNav] = useState(false);
   const [showNav, setShowNav] = useState(false);
-  const [sectionVisible, setSectionVisible] = useState(false);
   const [careerVisible, setCareerVisible] = useState(false);
-  const [activeGate, setActiveGate] = useState(0);
   const [activeStat, setActiveStat] = useState(0);
   const [activeCard, setActiveCard] = useState(0);
   const [cardPhase, setCardPhase] = useState<'aviation' | 'fashion'>('aviation');
   const [fashionSlots, setFashionSlots] = useState([0, 5, 10]);
   const [fashionTurn, setFashionTurn] = useState(0);
   const [courseDropdownOpen, setCourseDropdownOpen] = useState(false);
-  const [footerEmail, setFooterEmail] = useState('');
-  const [footerMsg, setFooterMsg] = useState('');
 
   useEffect(() => {
     const id = window.setInterval(() => {
@@ -161,7 +118,6 @@ export function App() {
   const [formError, setFormError] = useState('');
   const [dialRotation, setDialRotation] = useState(0);
   const [hScrollProgress, setHScrollProgress] = useState(0);
-  const programmesRef = useRef<HTMLElement | null>(null);
   const careerRef = useRef<HTMLElement | null>(null);
   const readinessRef = useRef<HTMLElement | null>(null);
   const hScrollRef = useRef<HTMLElement | null>(null);
@@ -182,16 +138,6 @@ export function App() {
         setShowNav(progress > 0.65);
       } else {
         setShowNav(scrollingUp);
-      }
-
-      if (programmesRef.current) {
-        const rect = programmesRef.current.getBoundingClientRect();
-        const scrollable = programmesRef.current.offsetHeight - window.innerHeight;
-        if (scrollable > 0) {
-          const sectionProgress = Math.min(Math.max(-rect.top / scrollable, 0), 1);
-          const idx = Math.min(Math.floor(sectionProgress * GATES.length), GATES.length - 1);
-          setActiveGate(idx);
-        }
       }
 
       if (readinessRef.current) {
@@ -254,24 +200,6 @@ export function App() {
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  useEffect(() => {
-    const el = programmesRef.current;
-    if (!el) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setSectionVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.15 }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -579,7 +507,7 @@ export function App() {
                     <span className="fashion-triptych-kicker">MR INTERNATIONAL</span>
                   </ScrollReveal>
                   <ScrollReveal delay={0.1}>
-                    <h2 className="fashion-triptych-title">School of Fashion</h2>
+                    <h2 className="fashion-triptych-title">School of <span className="title-amber">Fashion</span></h2>
                   </ScrollReveal>
                 </div>
                 <ScrollReveal className="fx-inline" delay={0.2}>
@@ -595,56 +523,26 @@ export function App() {
             </div>
           </section>
 
-          {/* Programmes & Campus Section */}
-          <section
-            id="programmes"
-            ref={programmesRef}
-            className={`gates-section ${sectionVisible ? 'in-view' : ''}`}
-          >
-            <div className="gates-sticky">
-              <div className="gates-container">
-                <div className="gates-header">
-                  <div className="gates-header-left">
-                    <ScrollReveal>
-                      <span className="gates-kicker">ABOUT US</span>
-                    </ScrollReveal>
-                    <ScrollReveal delay={0.08}>
-                      <h2 className="gates-title">From Your First Class to <span className="title-red">Your First Flight.</span></h2>
-                    </ScrollReveal>
-                  </div>
-                  <p className="gates-subtitle">
-                    <strong>Train. Fly. Excel.</strong> One academy, all the way to the cabin.
-                  </p>
-                </div>
-
-                <div className="gates-grid">
-                  {GATES.map((item, idx) => (
-                    <article
-                      key={item.num}
-                      className={`gate-card ${item.variant} ${activeGate === idx ? 'is-active' : 'is-shrunk'}`}
-                      onClick={() => setActiveGate(idx)}
-                    >
-                      <div className="gate-card-top">
-                        <span className="gate-icon-badge" aria-hidden="true">
-                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" />
-                          </svg>
-                        </span>
-                        <span className="gate-kicker-label">{item.kicker}</span>
-                      </div>
-
-                      <div className="gate-num">{item.num}</div>
-                      <h3 className="gate-card-title">{item.title}</h3>
-                      <p className="gate-card-desc">{item.desc}</p>
-
-                      <div className="gate-card-footer">
-                        <span className="gate-pill">{item.gate}</span>
-                      </div>
-                      <img src={item.img} alt={item.title} className="gate-card-img" />
-                    </article>
-                  ))}
-                </div>
-              </div>
+          {/* Patronized By Section */}
+          <section id="patrons" className="patrons-section" aria-label="Patronized by">
+            <div className="patrons-container">
+              <ScrollReveal>
+                <h2 className="patrons-title">Patronized <span className="title-red">by</span></h2>
+              </ScrollReveal>
+              <Stagger className="patrons-logos" stagger={0.12}>
+                <StaggerItem className="patron-logo">
+                  <img
+                    src="/aset-college-seal.webp"
+                    alt="ASET College of Science and Technology"
+                  />
+                </StaggerItem>
+                <StaggerItem className="patron-logo">
+                  <img src="/aset-flying-school.webp" alt="ASET Flying School" />
+                </StaggerItem>
+                <StaggerItem className="patron-logo">
+                  <img src="/darlins-production.webp" alt="Darlins Production" />
+                </StaggerItem>
+              </Stagger>
             </div>
           </section>
 
@@ -659,71 +557,84 @@ export function App() {
                 <span className="path-card-panel" aria-hidden="true" />
 
                 <div className="path-pane path-pane-aviation">
-                  <span className="path-pane-label">
-                    <span className="path-tag-dot" aria-hidden="true" />
-                    School of Aviation
-                  </span>
-                  <span className="path-rule" aria-hidden="true" />
-                  <h3 className="path-pane-title">Your Dream Career Takes Flight.</h3>
+                  <div className="path-pane-head">
+                    <span className="path-pane-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" />
+                      </svg>
+                    </span>
+                    <span className="path-pane-label">
+                      <span className="path-tag-dot" aria-hidden="true" />
+                      School of Aviation
+                    </span>
+                  </div>
+                  <h3 className="path-pane-title">Your Dream Career <span className="title-gold">Takes Flight.</span></h3>
                   <ul className="path-pane-list">
                     <li>Cabin Crew Training</li>
                     <li>Commercial Pilot (CPL / DGCA)</li>
                     <li>Professional Grooming</li>
                     <li>Interview Preparation</li>
                   </ul>
-                  <span className="path-rule" aria-hidden="true" />
-                  <div className="path-stats">
-                    <div className="path-stat">
-                      <strong>DGCA</strong>
-                      <span>CPL ground exam preparation</span>
+                  <div className="path-glass">
+                    <div className="path-stats">
+                      <div className="path-stat">
+                        <strong>DGCA</strong>
+                        <span>CPL ground exam preparation</span>
+                      </div>
+                      <div className="path-stat">
+                        <strong>1 Yr</strong>
+                        <span>Cabin crew training programme</span>
+                      </div>
                     </div>
-                    <div className="path-stat">
-                      <strong>1 Yr</strong>
-                      <span>Cabin crew training programme</span>
-                    </div>
+                    <button
+                      type="button"
+                      className="path-pane-cta"
+                      onClick={() => navigateTo('/school-of-aviation')}
+                    >
+                      Explore Aviation <span aria-hidden="true">→</span>
+                    </button>
                   </div>
-                  <span className="path-rule path-rule-last" aria-hidden="true" />
-                  <button
-                    type="button"
-                    className="path-pane-cta"
-                    onClick={() => navigateTo('/school-of-aviation')}
-                  >
-                    Explore Aviation <span aria-hidden="true">→</span>
-                  </button>
                 </div>
 
                 <div className="path-pane path-pane-fashion">
-                  <span className="path-pane-label">
-                    <span className="path-tag-dot" aria-hidden="true" />
-                    School of Fashion
-                  </span>
-                  <span className="path-rule" aria-hidden="true" />
-                  <h3 className="path-pane-title">Your Style Becomes Your Career.</h3>
+                  <div className="path-pane-head">
+                    <span className="path-pane-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z" />
+                        <path d="M19 3v3M17.5 4.5h3M5 17v2.5M3.75 18.25h2.5" />
+                      </svg>
+                    </span>
+                    <span className="path-pane-label">
+                      <span className="path-tag-dot" aria-hidden="true" />
+                      School of Fashion
+                    </span>
+                  </div>
+                  <h3 className="path-pane-title">Your Style Becomes <span className="title-amber">Your Career.</span></h3>
                   <ul className="path-pane-list">
                     <li>Fashion Design</li>
                     <li>Styling and Grooming</li>
                     <li>Runway and Pageant Training</li>
                     <li>Portfolio and Brand Building</li>
                   </ul>
-                  <span className="path-rule" aria-hidden="true" />
-                  <div className="path-stats">
-                    <div className="path-stat">
-                      <strong>10+2</strong>
-                      <span>Eligibility, any stream</span>
+                  <div className="path-glass">
+                    <div className="path-stats">
+                      <div className="path-stat">
+                        <strong>10+2</strong>
+                        <span>Eligibility, any stream</span>
+                      </div>
+                      <div className="path-stat">
+                        <strong>Studio</strong>
+                        <span>Hands-on design and styling</span>
+                      </div>
                     </div>
-                    <div className="path-stat">
-                      <strong>Studio</strong>
-                      <span>Hands-on design and styling</span>
-                    </div>
+                    <button
+                      type="button"
+                      className="path-pane-cta"
+                      onClick={() => navigateTo('/school-of-fashion')}
+                    >
+                      Explore Fashion <span aria-hidden="true">→</span>
+                    </button>
                   </div>
-                  <span className="path-rule path-rule-last" aria-hidden="true" />
-                  <button
-                    type="button"
-                    className="path-pane-cta"
-                    onClick={() => navigateTo('/school-of-fashion')}
-                  >
-                    Explore Fashion <span aria-hidden="true">→</span>
-                  </button>
                 </div>
 
                 <figure className="path-shot path-shot-aviation">
@@ -862,14 +773,14 @@ export function App() {
                       <br />
                       Design sensibility.
                       <br />
-                      <span className="title-red">Career delivery.</span>
+                      <span className="title-red-bright">Career delivery.</span>
                     </h2>
                   </ScrollReveal>
                 </div>
 
                 <div className="hscroll-panel hscroll-light">
                   <ScrollReveal>
-                    <h3 className="hscroll-panel-title">Cabin Crew</h3>
+                    <h3 className="hscroll-panel-title">Cabin <span className="title-red">Crew</span></h3>
                   </ScrollReveal>
                   <img src="/course-2.jpg" alt="Cabin Crew Training" className="hscroll-img" />
                   <div className="hscroll-footer-row">
@@ -888,7 +799,7 @@ export function App() {
 
                 <div className="hscroll-panel hscroll-dark">
                   <ScrollReveal>
-                    <h3 className="hscroll-panel-title">Ground Academy</h3>
+                    <h3 className="hscroll-panel-title">Ground <span className="title-red-bright">Academy</span></h3>
                   </ScrollReveal>
                   <img src="/course-1.jpg" alt="Ground Academy CPL" className="hscroll-img" />
                   <div className="hscroll-footer-row">
@@ -907,7 +818,7 @@ export function App() {
 
                 <div className="hscroll-panel hscroll-light">
                   <ScrollReveal>
-                    <h3 className="hscroll-panel-title">Fashion &amp; Styling</h3>
+                    <h3 className="hscroll-panel-title">Fashion &amp; <span className="title-red">Styling</span></h3>
                   </ScrollReveal>
                   <img src="/fashion-school.jpg" alt="Fashion and Styling" className="hscroll-img" />
                   <div className="hscroll-footer-row">
@@ -926,144 +837,6 @@ export function App() {
               </div>
             </div>
           </section>
-
-          {/* Crimson Split Lady Banner Section */}
-          <section className="split-banner-section">
-            <div className="split-banner-crimson" aria-hidden="true" />
-            <div className="split-banner-container">
-              <div className="split-banner-grid">
-                {/* Left Bold + Outlined Typography */}
-                <div className="split-banner-left">
-                  <ScrollReveal>
-                    <h2 className="split-banner-headline">
-                      <span className="sb-solid">98%</span>
-                      <span className="sb-solid-sub">PLACEMENT</span>
-                      <span className="sb-outline">GUIDED</span>
-                      <span className="sb-outline">CAREER.</span>
-                    </h2>
-                  </ScrollReveal>
-                </div>
-
-                {/* Center Lady Image */}
-                <div className="split-banner-center">
-                  <img
-                    src="/lady.png"
-                    alt="MR International School of Aviation Cabin Crew"
-                    className="split-banner-lady"
-                  />
-                </div>
-
-                {/* Right Info & Icon Boxes */}
-                <div className="split-banner-right">
-                  <ScrollReveal delay={0.05}>
-                    <h3 className="split-banner-title">
-                      Join MR
-                      <br />
-                      International
-                      <br />
-                      Chennai.
-                    </h3>
-                  </ScrollReveal>
-
-                  <Stagger className="split-banner-boxes" stagger={0.1}>
-                    <StaggerItem className="sb-box">
-                      <span className="sb-box-icon" aria-hidden="true">✈</span>
-                      <span className="sb-box-text">INDUSTRY-FOCUSED TRAINING</span>
-                    </StaggerItem>
-                    <StaggerItem className="sb-box">
-                      <span className="sb-box-icon" aria-hidden="true">✦</span>
-                      <span className="sb-box-text">100% INTERVIEW GUIDANCE</span>
-                    </StaggerItem>
-                  </Stagger>
-
-                  <ScrollReveal className="split-banner-brand" delay={0.18}>
-                    <img src="/logo.webp" alt="MR Logo" />
-                    <div className="sb-brand-stat">
-                      <strong>#1</strong>
-                      <span>Chennai</span>
-                    </div>
-                  </ScrollReveal>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* Schools, Vision & Mission Section */}
-          <section id="schools" className="schools-section">
-            <div className="schools-container">
-              <div className="schools-header">
-                <ScrollReveal>
-                  <span className="schools-kicker">EXPLORE OUR SCHOOLS</span>
-                </ScrollReveal>
-                <ScrollReveal delay={0.08}>
-                  <h2 className="schools-title">Two Specialized Schools. <span className="title-red">One Standard of Excellence.</span></h2>
-                </ScrollReveal>
-              </div>
-
-              <div className="schools-grid">
-                <div className="school-card school-aviation">
-                  <span className="school-badge">School of Aviation</span>
-                  <h3>Cabin Crew, MBA &amp; DGCA Ground Academy</h3>
-
-                  <button
-                    type="button"
-                    className="school-btn"
-                    onClick={() => handleCourseEnquiry('Cabin Crew Training', 'School of Aviation')}
-                  >
-                    Apply to Aviation →
-                  </button>
-                </div>
-
-                <div className="school-card school-fashion">
-                  <span className="school-badge">School of Fashion</span>
-                  <h3>Fashion &amp; Styling (University-Approved)</h3>
-
-                  <button
-                    type="button"
-                    className="school-btn"
-                    onClick={() =>
-                      handleCourseEnquiry(
-                        'Fashion & Styling (University-Approved Vocational Programme)',
-                        'School of Fashion'
-                      )
-                    }
-                  >
-                    Apply to Fashion →
-                  </button>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* Editorial Our Vision & Our Mission Section */}
-          <section className="vm-section">
-            <div className="vm-dots" aria-hidden="true" />
-            <div className="vm-stairs" aria-hidden="true" />
-            <div className="vm-container">
-              <Parallax className="vm-block vm-vision" distance={18}>
-                <div className="vm-frame">
-                  <h3>Our Vision</h3>
-                </div>
-                <p>
-                  To be Chennai’s premier academy shaping confident, globally ready professionals in
-                  aviation and fashion through discipline, mentorship, and practical mastery.
-                </p>
-              </Parallax>
-
-              <Parallax className="vm-block vm-mission" distance={28}>
-                <div className="vm-frame">
-                  <h3>Our Mission</h3>
-                </div>
-                <p>
-                  Deliver industry-aligned curricula, modern training facilities, and 100% interview
-                  preparation from classroom to career placement.
-                </p>
-              </Parallax>
-            </div>
-          </section>
-
-          {/* Student Testimonials (auto-sliding quote cards) */}
-          <TestimonialsSection />
 
           {/* Training Facilities & Student Life — Modern Portrait Cards */}
           <section className="facilities-section facilities-cats-section">
@@ -1110,7 +883,12 @@ export function App() {
                           ↗
                         </span>
                         <div className="facilities-cat-body">
-                          <h3>{f.title}</h3>
+                          <h3>
+                            {f.title.split(' ').slice(0, -1).join(' ')}{' '}
+                            <span className="title-red-bright">
+                              {f.title.split(' ').slice(-1)}
+                            </span>
+                          </h3>
                         </div>
                       </article>
                     </Parallax>
@@ -1120,6 +898,144 @@ export function App() {
             </div>
           </section>
 
+          {/* Crimson Split Lady Banner Section */}
+          <section className="split-banner-section">
+            <div className="split-banner-crimson" aria-hidden="true" />
+            <div className="split-banner-container">
+              <div className="split-banner-grid">
+                {/* Left Bold + Outlined Typography */}
+                <div className="split-banner-left">
+                  <ScrollReveal>
+                    <h2 className="split-banner-headline">
+                      <span className="sb-solid">98%</span>
+                      <span className="sb-solid-sub">PLACEMENT</span>
+                      <span className="sb-outline">GUIDED</span>
+                      <span className="sb-outline">CAREER.</span>
+                    </h2>
+                  </ScrollReveal>
+                </div>
+
+                {/* Center Lady Image */}
+                <div className="split-banner-center">
+                  <img
+                    src="/lady.png"
+                    alt="MR International School of Aviation Cabin Crew"
+                    className="split-banner-lady"
+                  />
+                </div>
+
+                {/* Right Info & Icon Boxes */}
+                <div className="split-banner-right">
+                  <ScrollReveal delay={0.05}>
+                    <h3 className="split-banner-title">
+                      Join MR
+                      <br />
+                      International
+                      <br />
+                      <span className="title-gold">Chennai.</span>
+                    </h3>
+                  </ScrollReveal>
+
+                  <Stagger className="split-banner-boxes" stagger={0.1}>
+                    <StaggerItem className="sb-box">
+                      <span className="sb-box-icon" aria-hidden="true">✈</span>
+                      <span className="sb-box-text">INDUSTRY-FOCUSED TRAINING</span>
+                    </StaggerItem>
+                    <StaggerItem className="sb-box">
+                      <span className="sb-box-icon" aria-hidden="true">✦</span>
+                      <span className="sb-box-text">100% INTERVIEW GUIDANCE</span>
+                    </StaggerItem>
+                  </Stagger>
+
+                  <ScrollReveal className="split-banner-brand" delay={0.18}>
+                    <img src="/logo.webp" alt="MR Logo" />
+                    <div className="sb-brand-stat">
+                      <strong>#1</strong>
+                      <span>Chennai</span>
+                    </div>
+                  </ScrollReveal>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Schools, Vision & Mission Section */}
+          <section id="schools" className="schools-section">
+            <div className="schools-container">
+              <div className="schools-header">
+                <ScrollReveal>
+                  <span className="schools-kicker">EXPLORE OUR SCHOOLS</span>
+                </ScrollReveal>
+                <ScrollReveal delay={0.08}>
+                  <h2 className="schools-title">Two Specialized Schools. <span className="title-red">One Standard of Excellence.</span></h2>
+                </ScrollReveal>
+              </div>
+
+              <div className="schools-grid">
+                <div className="school-card school-aviation">
+                  <span className="school-badge">School of Aviation</span>
+                  <h3>Cabin Crew, MBA &amp; <span className="title-gold">DGCA Ground Academy</span></h3>
+
+                  <button
+                    type="button"
+                    className="school-btn"
+                    onClick={() => handleCourseEnquiry('Cabin Crew Training', 'School of Aviation')}
+                  >
+                    Apply to Aviation →
+                  </button>
+                </div>
+
+                <div className="school-card school-fashion">
+                  <span className="school-badge">School of Fashion</span>
+                  <h3><span className="title-red">Fashion &amp; Styling</span> (University-Approved)</h3>
+
+                  <button
+                    type="button"
+                    className="school-btn"
+                    onClick={() =>
+                      handleCourseEnquiry(
+                        'Fashion & Styling (University-Approved Vocational Programme)',
+                        'School of Fashion'
+                      )
+                    }
+                  >
+                    Apply to Fashion →
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Editorial Our Vision & Our Mission Section */}
+          <section className="vm-section">
+            <div className="vm-dots" aria-hidden="true" />
+            <div className="vm-stairs" aria-hidden="true" />
+            <div className="vm-container">
+              <Parallax className="vm-block vm-vision" distance={18}>
+                <div className="vm-frame">
+                  <h3>Our <span className="title-gold">Vision</span></h3>
+                </div>
+                <p>
+                  To be Chennai’s premier academy shaping confident, globally ready professionals in
+                  aviation and fashion through discipline, mentorship, and practical mastery.
+                </p>
+              </Parallax>
+
+              <Parallax className="vm-block vm-mission" distance={28}>
+                <div className="vm-frame">
+                  <h3>Our <span className="title-gold">Mission</span></h3>
+                </div>
+                <p>
+                  Deliver industry-aligned curricula, modern training facilities, and 100% interview
+                  preparation from classroom to career placement.
+                </p>
+              </Parallax>
+            </div>
+          </section>
+
+          {/* Student Testimonials (auto-sliding quote cards) */}
+          <TestimonialsSection />
+
           {/* Admissions & Enquiry Form Section */}
           <section id="admissions-enquiry" className="split-enquiry-section">
             <div className="split-enquiry-container">
@@ -1128,7 +1044,7 @@ export function App() {
                 <div className="split-enquiry-left">
                   <div className="se-left-bottom">
                     <span className="se-pill">Admissions Open 2026</span>
-                    <h2 className="se-giant-title">Start your Journey</h2>
+                    <h2 className="se-giant-title">Start your <span className="title-gold">Journey</span></h2>
                     <p className="se-left-sub">
                       Follow these simple steps to join MR International.
                     </p>
@@ -1152,7 +1068,7 @@ export function App() {
 
                 {/* Right White Form Panel */}
                 <div className="split-enquiry-right">
-                  <h3 className="se-right-title">Join Us</h3>
+                  <h3 className="se-right-title">Join <span className="title-red">Us</span></h3>
 
                   {formSubmitted ? (
                     <div className="enquiry-thankyou">
@@ -1280,7 +1196,7 @@ export function App() {
                       <div className="se-divider">Or</div>
 
                       <a
-                        href="https://wa.me/919176338223"
+                        href="https://wa.me/918015353223"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="se-alt-btn"
@@ -1315,14 +1231,14 @@ export function App() {
           <nav className="avi-footer-col avi-footer-col-explore" aria-label="Explore">
             <span className="avi-footer-col-title">Explore</span>
             <a href="#about">About</a>
-            <a href="#programmes">Programmes</a>
+            <a href="#courses">Programmes</a>
             <a href="#training">Training</a>
             <a href="#gallery">Gallery</a>
           </nav>
 
           <nav className="avi-footer-col avi-footer-col-schools" aria-label="Schools">
             <span className="avi-footer-col-title">Schools</span>
-            <a href="#programmes">Aviation</a>
+            <a href="#schools">Aviation</a>
             <a href="#fashion-couture">Fashion</a>
             <a href="#admissions-enquiry">Admissions</a>
             <a href="#faq">FAQ</a>
@@ -1330,9 +1246,9 @@ export function App() {
 
           <div className="avi-footer-col avi-footer-col-contact">
             <span className="avi-footer-col-title">Contact</span>
-            <a href="tel:+919176338223">+91 91763 38223</a>
-            <a href="mailto:admissions@mraset.in">admissions@mraset.in</a>
-            <span className="avi-footer-addr">Megh Towers, 1st Floor, Maduravoyal, Chennai, India</span>
+            <a href="tel:+918015353223">+91 80153 53223</a>
+            <a href="mailto:admissions@mrschoolofaviation.com">admissions@mrschoolofaviation.com</a>
+            <span className="avi-footer-addr">Megh Towers, 1st Floor, Maduravoyal, Chennai - 600095</span>
           </div>
 
           <a href="#top" className="avi-footer-top-btn">
@@ -1344,43 +1260,10 @@ export function App() {
             </span>
           </a>
 
-          <div className="avi-footer-news">
-            <p className="avi-footer-news-title">
-              MR International
-              <br />
-              in your inbox.
-            </p>
-            <form
-              className="avi-footer-news-form"
-              onSubmit={(event) => {
-                event.preventDefault();
-                const email = footerEmail.trim();
-                if (!email) return;
-                setFooterMsg(`Thanks. Updates will go to ${email}.`);
-                setFooterEmail('');
-              }}
-            >
-              <input
-                type="email"
-                required
-                placeholder="name@example.com"
-                aria-label="Email address"
-                value={footerEmail}
-                onChange={(event) => setFooterEmail(event.target.value)}
-              />
-              <button type="submit" aria-label="Subscribe for updates">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M5 12h14M13 5l7 7-7 7" />
-                </svg>
-              </button>
-            </form>
-            {footerMsg && <p className="avi-footer-news-msg">{footerMsg}</p>}
-          </div>
-
           <div className="avi-footer-meta">
-            <a className="avi-footer-mail" href="mailto:admissions@mraset.in">admissions@mraset.in</a>
+            <a className="avi-footer-mail" href="mailto:admissions@mrschoolofaviation.com">admissions@mrschoolofaviation.com</a>
             <span className="avi-footer-copy">
-              © 2026 MR International School of Aviation &amp; Fashion
+              © 2026. Designed by IndiaFloats
             </span>
           </div>
         </div>
@@ -1388,7 +1271,7 @@ export function App() {
 
       {/* Floating WhatsApp Button */}
       <a
-        href="https://wa.me/919176338223"
+        href="https://wa.me/918015353223"
         target="_blank"
         rel="noopener noreferrer"
         className="whatsapp-float"

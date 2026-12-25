@@ -14,7 +14,7 @@ export const SITE_ROUTES: PageRoute[] = [
     path: '/about',
     title: 'About Us',
     kicker: 'MR INTERNATIONAL SCHOOL OF AVIATION',
-    subtitle: 'Shaping confident aviation and fashion professionals in Maduravoyal, Chennai.',
+    subtitle: 'Shaping confident aviation and fashion professionals in Maduravoyal, Chennai - 600095.',
   },
   {
     path: '/school-of-aviation',
@@ -84,7 +84,7 @@ export const SITE_ROUTES: PageRoute[] = [
     path: '/contact',
     title: 'Contact Us',
     kicker: 'MEGH TOWERS · MADURAVOYAL, CHENNAI',
-    subtitle: 'Visit our campus or call +91 91763 38223 for admissions counselling.',
+    subtitle: 'Visit our campus or call +91 80153 53223 for admissions counselling.',
   },
 ];
 
@@ -117,7 +117,10 @@ export function SubPageView({ route, onNavigate }: SubPageViewProps) {
             ← Back to Home
           </button>
           <span className="schools-kicker">{route.kicker}</span>
-          <h1 className="subpage-title">{route.title}</h1>
+          <h1 className="subpage-title">
+            {route.title.split(' ').slice(0, -1).join(' ')}{' '}
+            <span className="title-red">{route.title.split(' ').slice(-1)}</span>
+          </h1>
           <p className="subpage-subtitle">{route.subtitle}</p>
         </div>
       </section>
@@ -167,7 +170,7 @@ export function SubPageView({ route, onNavigate }: SubPageViewProps) {
                     <strong>Eligibility:</strong> {course.eligibility}
                   </p>
                   <p>
-                    <strong>Campus:</strong> Maduravoyal, Chennai
+                    <strong>Campus:</strong> Maduravoyal, Chennai - 600095
                   </p>
                 </div>
 

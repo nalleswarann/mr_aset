@@ -65,7 +65,7 @@ export function AgencySection() {
             >
               Own the runway.
               <br />{' '}
-              Own the future.
+              Own the <span className="title-amber">future.</span>
             </motion.h2>
             <motion.p
               className="agency-text"

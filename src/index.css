@@ -17,7 +17,7 @@
   --text-secondary: #8c96a4;
   --text-body: #4b5563;
   --accent-red: #ba1b28;
-  --accent-gradient: linear-gradient(90deg, hsla(355, 75%, 42%, 1) 0%, hsla(0, 100%, 57%, 1) 100%, hsla(196, 68%, 38%, 1) 100%);
+  --accent-gradient: linear-gradient(to right top, #ba1b28, #bc1724, #be1321, #c00e1c, #c20818, #c70517, #cc0315, #d10013, #db0014, #e50015, #ef0016, #f90017);
   --watermark: #d6dde6;
   --border-subtle: rgba(17, 19, 21, 0.08);
   --shadow-soft: 0 20px 50px rgba(17, 19, 21, 0.08);

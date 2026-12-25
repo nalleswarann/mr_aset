@@ -7,7 +7,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'How do I apply for admission?',
-    a: 'Fill out the enquiry form on this page or call +91 91763 38223. Our admissions team will guide you through eligibility, documents, and the next batch dates.',
+    a: 'Fill out the enquiry form on this page or call +91 80153 53223. Our admissions team will guide you through eligibility, documents, and the next batch dates.',
   },
   {
     q: 'Do you help with placements and interviews?',
@@ -19,7 +19,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Where is the campus located?',
-    a: 'Our campus is at Megh Towers, 1st Floor, Maduravoyal, Chennai, Tamil Nadu. You can visit us on weekdays to meet the team and see the classrooms.',
+    a: 'Our campus is at Megh Towers, 1st Floor, Maduravoyal, Chennai - 600095, Tamil Nadu. You can visit us on weekdays to meet the team and see the classrooms.',
   },
   {
     q: 'Can I visit the campus before applying?',
@@ -57,7 +57,7 @@ export function FaqSection() {
               matters.
             </p>
             <a
-              href="https://wa.me/919176338223"
+              href="https://wa.me/918015353223"
               target="_blank"
               rel="noopener noreferrer"
               className="home-faq-card-btn"

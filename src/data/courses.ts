@@ -110,7 +110,7 @@ export const FAQS_DATA = [
   },
   {
     q: 'Where is the MR International campus located?',
-    a: 'Our campus is located at Megh Towers, 1st Floor, Maduravoyal, Chennai. You can also reach our admissions desk at +91 91763 38223.',
+    a: 'Our campus is located at Megh Towers, 1st Floor, Maduravoyal, Chennai - 600095. You can also reach our admissions desk at +91 80153 53223.',
   },
 ];
 
