@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState, type FormEvent, type SyntheticEvent } from 'react';
 import { COURSES_DATA, FACILITIES_DATA } from './data/courses';
-import { SITE_ROUTES, SubPageView } from './components/SubPageView';
+import { SITE_ROUTES } from './data/routes';
+import { SubPageView } from './components/SubPageView';
 import { AgencySection } from './components/AgencySection';
 import { TestimonialsSection } from './components/TestimonialsSection';
-import { PlacementSection } from './components/PlacementSection';
 import { FaqSection } from './components/FaqSection';
 import { Parallax, Stagger, StaggerItem } from './components/ScrollFX';
 import SmoothScroll, { ScrollReveal } from './components/SmoothScroll';
@@ -12,6 +12,7 @@ import './App.css';
 const NAV_ITEMS = [
   { label: 'Home', href: '#top' },
   { label: 'About', href: '#about' },
+  { label: 'Aviation', href: '#schools' },
   { label: 'Fashion', href: '#fashion-couture' },
   { label: 'Gallery', href: '#gallery' },
   { label: 'Contact', href: '#contact' },
@@ -746,66 +747,6 @@ export function App() {
             </div>
           </section>
 
-          {/* Crimson Split Lady Banner Section */}
-          <section className="split-banner-section">
-            <div className="split-banner-crimson" aria-hidden="true" />
-            <div className="split-banner-container">
-              <div className="split-banner-grid">
-                {/* Left Bold + Outlined Typography */}
-                <div className="split-banner-left">
-                  <ScrollReveal>
-                    <h2 className="split-banner-headline">
-                      <span className="sb-solid">98%</span>
-                      <span className="sb-solid-sub">PLACEMENT</span>
-                      <span className="sb-outline">GUIDED</span>
-                      <span className="sb-outline">CAREER.</span>
-                    </h2>
-                  </ScrollReveal>
-                </div>
-
-                {/* Center Lady Image */}
-                <div className="split-banner-center">
-                  <img
-                    src="/lady.png"
-                    alt="MR International School of Aviation Cabin Crew"
-                    className="split-banner-lady"
-                  />
-                </div>
-
-                {/* Right Info & Icon Boxes */}
-                <div className="split-banner-right">
-                  <ScrollReveal delay={0.05}>
-                    <h3 className="split-banner-title">
-                      Join MR
-                      <br />
-                      International
-                      <br />
-                      <span className="title-gold">Chennai.</span>
-                    </h3>
-                  </ScrollReveal>
-
-                  <Stagger className="split-banner-boxes" stagger={0.1}>
-                    <StaggerItem className="sb-box">
-                      <span className="sb-box-icon" aria-hidden="true">✈</span>
-                      <span className="sb-box-text">INDUSTRY-FOCUSED TRAINING</span>
-                    </StaggerItem>
-                    <StaggerItem className="sb-box">
-                      <span className="sb-box-icon" aria-hidden="true">✦</span>
-                      <span className="sb-box-text">100% INTERVIEW GUIDANCE</span>
-                    </StaggerItem>
-                  </Stagger>
-
-                  <ScrollReveal className="split-banner-brand" delay={0.18}>
-                    <img src="/logo.webp" alt="MR Logo" />
-                    <div className="sb-brand-stat">
-                      <strong>#1</strong>
-                      <span>Chennai</span>
-                    </div>
-                  </ScrollReveal>
-                </div>
-              </div>
-            </div>
-          </section>
 
           {/* Schools, Vision & Mission Section */}
           <section id="schools" className="schools-section">
@@ -881,9 +822,6 @@ export function App() {
             </div>
           </section>
 
-          {/* Placement stats */}
-          <PlacementSection />
-
           {/* Student Testimonials (auto-sliding quote cards) */}
           <TestimonialsSection />
 
@@ -896,24 +834,6 @@ export function App() {
                   <div className="se-left-bottom">
                     <span className="se-pill">Admissions Open 2026</span>
                     <h2 className="se-giant-title">Start your <span className="title-gold">Journey</span></h2>
-                    <p className="se-left-sub">
-                      Follow these simple steps to join MR International.
-                    </p>
-
-                    <div className="se-steps">
-                      <div className="se-step active">
-                        <span className="se-step-num">1</span>
-                        <span className="se-step-text">Choose your programme</span>
-                      </div>
-                      <div className="se-step">
-                        <span className="se-step-num">2</span>
-                        <span className="se-step-text">Talk to our admissions team</span>
-                      </div>
-                      <div className="se-step">
-                        <span className="se-step-num">3</span>
-                        <span className="se-step-text">Confirm your seat on campus</span>
-                      </div>
-                    </div>
                   </div>
                 </div>
 
@@ -1112,7 +1032,6 @@ export function App() {
           </a>
 
           <div className="avi-footer-meta">
-            <a className="avi-footer-mail" href="mailto:admissions@mrschoolofaviation.com">admissions@mrschoolofaviation.com</a>
             <span className="avi-footer-copy">
               © 2026. Designed by IndiaFloats
             </span>
