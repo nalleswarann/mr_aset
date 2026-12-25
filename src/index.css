@@ -1,3 +1,7 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
 @font-face {
   font-family: 'Nasalization';
   src: url('/fonts/Nasalization-Rg.otf') format('opentype');
@@ -38,6 +42,13 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+}
+
+/* Lenis owns scrolling while active; disable native smooth scroll so the two
+   do not fight on anchor jumps and scroll restoration. */
+html.lenis,
+html.lenis body {
+  scroll-behavior: auto;
 }
 
 body {
@@ -94,17 +105,3 @@ img {
   }
 }
 
-/* Smooth scroll-triggered reveal for all titles & headings */
-.scroll-title-init {
-  opacity: 0;
-  transform: translate3d(0, 26px, 0);
-  transition:
-    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
-}
-
-.scroll-title-init.reveal-in {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-}
