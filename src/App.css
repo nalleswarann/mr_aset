@@ -2279,6 +2279,21 @@
   animation: textRevealUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
 }
 
+.who-paragraph {
+  margin: 16px 0 0;
+  max-width: 720px;
+  font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+  line-height: 1.7;
+  color: #4b5563;
+}
+
+@media (max-width: 767px) {
+  .who-paragraph {
+    max-width: 100%;
+    font-size: 0.95rem;
+  }
+}
+
 .who-numbers-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);

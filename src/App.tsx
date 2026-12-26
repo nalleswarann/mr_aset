@@ -91,6 +91,9 @@ export function App() {
   const [fashionSlots, setFashionSlots] = useState([0, 5, 10]);
   const [fashionTurn, setFashionTurn] = useState(0);
   const [courseDropdownOpen, setCourseDropdownOpen] = useState(false);
+  const [bannerVideoIndex, setBannerVideoIndex] = useState(0);
+  const [bannerVideoOpacity, setBannerVideoOpacity] = useState(1);
+  const bannerVideoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     const id = window.setInterval(() => {
@@ -187,6 +190,13 @@ export function App() {
     }
   };
 
+  useEffect(() => {
+    const video = bannerVideoRef.current;
+    if (video) {
+      video.load();
+    }
+  }, [bannerVideoIndex]);
+
   const handleCourseEnquiry = (courseTitle: string, school: string) => {
     setFormState((prev) => ({ ...prev, course: courseTitle, school }));
     setFormSubmitted(false);
@@ -236,6 +246,15 @@ export function App() {
   }, [activeRoute]);
 
   const isExpanded = scrollProgress > 0.65;
+
+  const bannerSources = bannerVideoIndex === 0 ? (
+    <source src="/banner.mp4" type="video/mp4" />
+  ) : (
+    <>
+      <source src="/banner2-720.mp4" media="(max-width: 767px)" type="video/mp4" />
+      <source src="/banner2-1080.mp4" type="video/mp4" />
+    </>
+  );
 
   return (
     <SmoothScroll>
@@ -351,14 +370,27 @@ export function App() {
                 }}
               >
                 <video
+                  ref={bannerVideoRef}
                   className="video-player"
-                  src="/banner.mp4"
+                  style={{ opacity: bannerVideoOpacity, transition: 'opacity 0.5s ease' }}
                   autoPlay
-                  loop
                   muted
                   playsInline
+                  preload="auto"
                   onTimeUpdate={handleVideoTimeUpdate}
-                />
+                  onCanPlayThrough={() => {
+                    bannerVideoRef.current?.play().catch(() => {});
+                    setBannerVideoOpacity(1);
+                  }}
+                  onEnded={() => {
+                    setBannerVideoOpacity(0);
+                    window.setTimeout(() => {
+                      setBannerVideoIndex((prev) => (prev === 0 ? 1 : 0));
+                    }, 450);
+                  }}
+                >
+                  {bannerSources}
+                </video>
 
                 {/* Darker atmospheric layers (strengthen on scroll) */}
                 <div
@@ -421,6 +453,9 @@ export function App() {
                       <span className="title-red">Chennai</span>
                     </h2>
                   </ScrollReveal>
+                  <p className="who-paragraph">
+                    MR International School of Aviation brings together aviation education and fashion technology under one institution. In association with ASET College and Flying School for aviation, and Darlins Production for fashion, we offer specialised programmes, practical learning and industry-oriented exposure. Our aim is to help students develop professional skills, creativity and the knowledge needed to pursue career opportunities in the aviation and fashion industries.
+                  </p>
                 </div>
               </div>
 
