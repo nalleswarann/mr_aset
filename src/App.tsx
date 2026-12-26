@@ -678,56 +678,41 @@ export function App() {
                         <span className={`tfe-word tfe-red ${tfeStep >= 2 ? 'is-active' : ''}`}>Fly.</span>
                         <span className={`tfe-word ${tfeStep >= 3 ? 'is-active' : ''}`}>Excel.</span>
                       </div>
-                    <p className="tfe-copy">
-                      MR International School of Aviation prepares aspiring professionals for
-                      successful aviation careers with industry-focused training in cabin crew,
-                      grooming, safety, communication, and customer service.
-                    </p>
-                    <p className="tfe-copy">
-                      From your first session to placement interviews, our experienced trainers
-                      guide you at every step.
-                    </p>
-                    <div className="tfe-badge">
-                      <span className="tfe-pill">FLIGHT · 01</span>
-                      <span className="tfe-badge-text">
-                        Your Journey <em>Begins Here.</em> <strong>Your Future Takes Flight.</strong>
-                      </span>
+                    </div>
+
+                    {/* Center */}
+                    <div className="tfe-center">
+                      <div className="tfe-circle" aria-hidden="true" />
+                      <img src="/lady.png" alt="MR International Cabin Crew" className="tfe-lady" />
+                    </div>
+
+                    {/* Right */}
+                    <div className="tfe-right">
+                      <h2 className="tfe-title">
+                        Your Dream Career
+                        <br />
+                        <span className="tfe-red">Starts Here.</span>
+                      </h2>
+                      <ul className="tfe-list">
+                        <li>
+                          <strong>Aviation Programmes</strong> –  Learn airport operations, cabin crew and pilot training.
+                        </li>
+                        <li>
+                          <strong>Fashion Courses </strong> –  Explore fashion technology, styling and merchandising.
+                        </li>
+                        <li>
+                          <strong>Practical Training</strong> – Build industry-relevant skills and confidence.
+                        </li>
+                        <li>
+                          <strong>Career Readiness</strong> – Improve communication and professional skills.
+                        </li>
+                      </ul>
+                      <a href="#admissions-enquiry" className="tfe-cta">
+                        ENROL NOW
+                      </a>
                     </div>
                   </div>
-
-                  {/* Center */}
-                  <div className="tfe-center">
-                    <div className="tfe-circle" aria-hidden="true" />
-                    <img src="/lady.png" alt="MR International Cabin Crew" className="tfe-lady" />
-                  </div>
-
-                  {/* Right */}
-                  <div className="tfe-right">
-                    <h2 className="tfe-title">
-                      Your Dream Career
-                      <br />
-                      <span className="tfe-red">Takes Flight.</span>
-                    </h2>
-                    <ul className="tfe-list">
-                      <li>
-                        <strong>Cabin Crew Training</strong> – Learn professional skills aligned with airline expectations.
-                      </li>
-                      <li>
-                        <strong>Diverse Career Programmes</strong> – Explore Fashion, MBA and Ground Academy programmes.
-                      </li>
-                      <li>
-                        <strong>Professional Grooming</strong> – Develop confidence, communication and presentation skills.
-                      </li>
-                      <li>
-                        <strong>Interview Preparation</strong> – Get guided practice to prepare for aviation career opportunities.
-                      </li>
-                    </ul>
-                    <a href="#admissions-enquiry" className="tfe-cta">
-                      ENROL NOW
-                    </a>
-                  </div>
                 </div>
-              </div>
               </div>
             </section>
 
