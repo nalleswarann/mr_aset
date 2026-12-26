@@ -63,9 +63,9 @@ export function AgencySection() {
               className="agency-title"
               style={reduced ? undefined : { opacity: titleOpacity, y: titleY }}
             >
-              Launching B.F.Tech –
-              <br />{' '}
-              build <span className="title-amber">Bachelor of Fashion Technology</span>
+              Launching B.F.Tech
+              <br />
+              <span className="title-amber">Bachelor of Fashion Technology</span>
             </motion.h2>
             <motion.p
               className="agency-text"

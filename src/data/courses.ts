@@ -97,20 +97,28 @@ export const COURSES_DATA: CourseDetail[] = [
 
 export const FAQS_DATA = [
   {
-    q: 'What is the eligibility for Cabin Crew Training at MR International?',
-    a: 'Candidates who have completed 10+2 in any stream with strong communication skills and a passion for aviation hospitality are eligible to apply.',
+    q: 'What programmes does MR International School of Aviation offer?',
+    a: 'We offer specialised programmes in Aviation and Fashion, including degree and diploma courses.',
   },
   {
-    q: 'Does the Ground Academy prepare students for DGCA examinations?',
-    a: 'Yes. Our 6-month Ground Academy – CPL Preparation programme covers Air Navigation, Aviation Meteorology, Air Regulations, and Technical General with mock tests.',
+    q: 'Does the institution offer aviation and fashion courses?',
+    a: 'Yes. Students can choose between our School of Aviation and School of Fashion.',
   },
   {
-    q: 'Is the Fashion & Styling programme university-approved?',
-    a: 'Yes, our Fashion & Styling programme is a University-Approved Vocational Programme combining practical studio training with industry-ready portfolio development.',
+    q: 'What are the eligibility requirements for admission?',
+    a: 'Most programmes require completion of 12th standard. Eligibility may vary by course.',
   },
   {
-    q: 'Where is the MR International campus located?',
-    a: 'Our campus is located at Megh Towers, 1st Floor, Maduravoyal, Chennai - 600095. You can also reach our admissions desk at +91 80153 53223.',
+    q: 'Does the institution offer pilot training?',
+    a: 'Yes. We offer a Pilot Training Programme with DGCA ground classes.',
+  },
+  {
+    q: 'What career opportunities are available after completing these courses?',
+    a: 'Students can explore career pathways in airlines, airport operations, fashion design, styling, modelling and merchandising.',
+  },
+  {
+    q: 'How can I apply for admission?',
+    a: 'Contact our admissions team by phone or WhatsApp at +91 80153 53223 or visit our campus in Maduravoyal, Chennai.',
   },
 ];
 

@@ -11,64 +11,54 @@ interface Testimonial {
 
 const TESTIMONIALS: Testimonial[] = [
   {
-    name: 'Priya Nair',
-    role: 'Cabin Crew, IndiGo',
-    meta: 'Cabin Crew Training · Batch 2025',
-    img: '/grooming-studio.jpg',
-    quote:
-      'The grooming and interview coaching gave me real confidence. I walked into my airline interview prepared for every round.',
-    body:
-      'From mock interviews to grooming drills, every class felt like the real airline floor. The trainers corrected small details until they became natural habits. I got my first offer within weeks of finishing the course.',
-  },
-  {
-    name: 'Arjun Mehta',
-    role: 'CPL Ground Student',
-    meta: 'DGCA Ground Academy · Chennai',
-    img: '/course-1.jpg',
-    quote:
-      'Air Navigation and Meteorology became simple here. I cleared my DGCA papers with strong scores on the first try.',
-    body:
-      'The faculty broke each subject into clear, practical lessons. Weekly mock tests showed me exactly where I stood. The study material and doubt sessions kept me on track from day one.',
-  },
-  {
-    name: 'Kavya Reddy',
-    role: 'Fashion Stylist',
-    meta: 'Fashion & Styling · University-Approved',
-    img: '/fashion/look-05.jpg',
-    quote:
-      'I learned styling, draping and portfolio building with real hands-on projects. My portfolio got me my first styling job.',
-    body:
-      'Every module was practical. We styled real shoots, worked with real models and built a portfolio that I could show clients. The mentors pushed me to find my own style voice.',
-  },
-  {
-    name: 'Mohammed Faizal',
-    role: 'Airport Operations',
-    meta: 'Industry-Integrated MBA · Batch 2025',
-    img: '/course-3.jpg',
-    quote:
-      'The MBA programme connected classroom theory to real airport operations. I understood the business side of aviation.',
-    body:
-      'Case studies, industry visits and live projects made the concepts stick. The placement team prepared me for interviews and connected me with employers across Chennai.',
-  },
-  {
-    name: 'Sneha Iyer',
-    role: 'Cabin Crew, Air India',
-    meta: 'Cabin Crew Training · Batch 2024',
-    img: '/fashion-model-suit.png',
-    quote:
-      'I started nervous and unsure. Today I work with an international carrier. This academy shaped my whole journey.',
-    body:
-      'Each day of training built my poise and presence. Safety drills, hospitality practice and personal interview coaching made the difference. I am grateful for the discipline I learned here.',
-  },
-  {
-    name: 'Divya Krishnan',
-    role: 'Fashion Entrepreneur',
-    meta: 'Fashion & Styling · Batch 2024',
+    name: 'Behindwoods Esteemed Speaker Award',
+    role: 'Recognition & Honour',
+    meta: 'Leadership & Industry Voice',
     img: '/course-2.jpg',
     quote:
-      'The fashion programme taught me design, fabric and business. I now run my own small label in Chennai.',
+      'Recognised by Behindwoods for impactful leadership and contribution to aviation and fashion education.',
     body:
-      'We worked on live garment projects from sketch to finished piece. The feedback from mentors was honest and useful. It gave me the courage to start my own studio.',
+      'Our academy leadership was honoured on a prestigious stage for mentoring the next generation of confident professionals across aviation, hospitality, and fashion technology.',
+  },
+  {
+    name: 'Miss Universe India 2023 Event',
+    role: 'National Fashion Milestone',
+    meta: 'Pageant & Runway Association',
+    img: '/fashion/look-04.jpg',
+    quote:
+      'Showcasing poise, confidence, and couture styling excellence at the Miss Universe India 2023 event.',
+    body:
+      'Our fashion & grooming community gained national exposure through real backstage, ramp walk, and styling experiences aligned with international pageant standards.',
+  },
+  {
+    name: 'Miss World Event',
+    role: 'Global Stage Presence',
+    meta: 'International Fashion & Poise',
+    img: '/fashion/look-15.jpg',
+    quote:
+      'Representing excellence in presentation, styling, and international stage presence at the Miss World event.',
+    body:
+      'Events of global stature inspire our students to elevate their grooming, communication, and portfolio standards beyond the classroom.',
+  },
+  {
+    name: 'With Miss Universe 2020 3rd Runner Up',
+    role: 'Celebrity Mentorship',
+    meta: 'Fashion & Pageant Collaboration',
+    img: '/grooming-studio.jpg',
+    quote:
+      'A proud moment alongside the Miss Universe 2020 3rd Runner Up, inspiring aspiring models and stylists.',
+    body:
+      'Direct interaction with global pageant icons gives our students rare insights into stage confidence, personal branding, and high-fashion editorial careers.',
+  },
+  {
+    name: 'Union Aviation Minister LOI for ASET Flying School',
+    role: 'Historic Aviation Milestone',
+    meta: 'ASET Flying School · DGCA Pathway',
+    img: '/admissions-open.jpg',
+    quote:
+      'Letter of Intent from the Union Aviation Minister strengthening pilot training pathways with ASET Flying School.',
+    body:
+      'This landmark recognition reinforces our commitment to structured DGCA ground academy training, flight readiness, and world-class aviation careers in India.',
   },
 ];
 
@@ -142,7 +132,7 @@ export function TestimonialsSection() {
                   <div className="tst-card-glow" aria-hidden="true" />
 
                   <div className="tst-top">
-                    <span className="tst-kicker">Student Testimonial</span>
+                    <span className="tst-kicker">Honours &amp; Milestones</span>
                     <span className="tst-index">{String(i + 1).padStart(3, '0')}</span>
                   </div>
 
@@ -159,7 +149,7 @@ export function TestimonialsSection() {
                         </div>
                       </div>
 
-                      <span className="tst-brand">MRASET.IN</span>
+                      <span className="tst-brand">MR INTERNATIONAL</span>
                     </div>
 
                     <div className="tst-quote">
