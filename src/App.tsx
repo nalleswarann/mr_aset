@@ -337,9 +337,9 @@ export function App() {
                   className="intro-logo"
                 />
                 <h1 className="intro-title">
-                  Your Future
+                  Dream Big
                   <br />
-                  <span className="intro-title-accent">Takes Flight Here</span>
+                  <span className="intro-title-accent">Fly High</span>
                 </h1>
               </div>
 
@@ -395,8 +395,8 @@ export function App() {
                   className={`hero-headline-wrap ${showHeadline && isExpanded ? 'visible' : ''}`}
                 >
                   <h2 className="hero-headline">
-                    <span className="hero-headline-top">We are the</span>
-                    <span className="hero-headline-bottom">Leaders</span>
+                    <span className="hero-headline-top">Leading the</span>
+                    <span className="hero-headline-bottom">Future of Aviation</span>
                   </h2>
                 </div>
               </div>

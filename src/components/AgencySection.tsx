@@ -63,9 +63,9 @@ export function AgencySection() {
               className="agency-title"
               style={reduced ? undefined : { opacity: titleOpacity, y: titleY }}
             >
-              Own the runway.
+              Develop your creativity, master industry skills and
               <br />{' '}
-              Own the <span className="title-amber">future.</span>
+              build <span className="title-amber">your future in the world of fashion </span>
             </motion.h2>
             <motion.p
               className="agency-text"
