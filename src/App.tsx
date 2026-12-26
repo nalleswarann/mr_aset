@@ -417,8 +417,8 @@ export function App() {
                   </span>
                   <ScrollReveal delay={0.05}>
                     <h2 className="who-title">
-                      Career-first aviation &amp; fashion programmes for{' '}
-                      <span className="title-red">future leaders.</span>
+                      Career-Focused Aviation and Fashion Institute in{' '}
+                      <span className="title-red">Chennai</span>
                     </h2>
                   </ScrollReveal>
                 </div>

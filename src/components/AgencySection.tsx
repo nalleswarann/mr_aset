@@ -57,21 +57,21 @@ export function AgencySection() {
               className="agency-kicker"
               style={reduced ? undefined : { opacity: kickerOpacity, y: kickerY }}
             >
-              Darlins Fashion
+              India’s Emerging Fashion Institute
             </motion.p>
             <motion.h2
               className="agency-title"
               style={reduced ? undefined : { opacity: titleOpacity, y: titleY }}
             >
-              Develop your creativity, master industry skills and
+              Launching B.F.Tech –
               <br />{' '}
-              build <span className="title-amber">your future in the world of fashion </span>
+              build <span className="title-amber">Bachelor of Fashion Technology</span>
             </motion.h2>
             <motion.p
               className="agency-text"
               style={reduced ? undefined : { opacity: textOpacity, y: textY }}
             >
-              Style that turns heads. Skills that build a fashion career.
+              Explore creative possibilities and build your fashion career with our B.F.Tech programme.
             </motion.p>
           </div>
         </div>
