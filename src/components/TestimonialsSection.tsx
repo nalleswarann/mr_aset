@@ -155,7 +155,6 @@ export function TestimonialsSection() {
                     <div className="tst-quote">
                       <p className="tst-quote-main">{t.quote}</p>
                       <p className="tst-quote-sub">{t.body}</p>
-                      <span className="tst-thanks">Thanks.</span>
                     </div>
                   </div>
 

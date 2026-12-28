@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent, type SyntheticEvent } from 'react';
-import { COURSES_DATA, FACILITIES_DATA } from './data/courses';
+import { COURSES_DATA } from './data/courses';
 import { SITE_ROUTES } from './data/routes';
 import { SubPageView } from './components/SubPageView';
-import { AgencySection } from './components/AgencySection';
-import { TestimonialsSection } from './components/TestimonialsSection';
+// import { TestimonialsSection } from './components/TestimonialsSection';
 import { FaqSection } from './components/FaqSection';
 import { Parallax, Stagger, StaggerItem } from './components/ScrollFX';
 import SmoothScroll, { ScrollReveal } from './components/SmoothScroll';
@@ -59,55 +58,21 @@ const FASHION_LOOKS = Array.from({ length: 15 }, (_, i) => {
   return `/fashion/look-${num}.jpg`;
 });
 
-const AVIATION_PILLARS = [
-  {
-    key: 'CABIN_CREW',
-    label: 'CABIN CREW',
-    text: 'In-flight safety, service poise, and hospitality aligned with global airline standards.',
-    img: '/course-2.jpg',
-    pos: 'center 25%',
-  },
-  {
-    key: 'PILOT_PREP',
-    label: 'PILOT PREP',
-    text: 'Focused DGCA ground training in air navigation, meteorology, and aviation regulations.',
-    img: '/admissions-open.jpg',
-    pos: 'center 30%',
-  },
-  {
-    key: 'GROOMING',
-    label: 'GROOMING',
-    text: 'Airline-standard presentation, communication confidence, and mock interview mastery.',
-    img: '/course-1.jpg',
-    pos: 'center 25%',
-  },
-];
-
 const MARQUEE_ROW_1: Array<{ src: string; alt: string; wide?: boolean }> = [
-  { src: '/course-2.jpg', alt: 'Cabin crew training cohort', wide: true },
+  { src: '/aviation-zip/Aviation%20Academy%20Corridor%20Conversations.png', alt: 'Aviation academy corridor conversations', wide: true },
   { src: '/fashion/look-01.jpg', alt: 'Fashion studio look 01' },
+  { src: '/aviation-zip/Aviation%20Classroom%20Model%20Workshop.png', alt: 'Aviation classroom model workshop', wide: true },
   { src: '/fashion/look-02.jpg', alt: 'Fashion studio look 02' },
-  { src: '/course-1.jpg', alt: 'DGCA ground academy classroom', wide: true },
+  { src: '/aviation-zip/Cadet%20Team%20in%20a%20Modern%20Corridor.png', alt: 'Cadet team in a modern corridor', wide: true },
   { src: '/fashion/look-03.jpg', alt: 'Fashion studio look 03' },
-  { src: '/grooming-studio.jpg', alt: 'Grooming and etiquette studio' },
+  { src: '/aviation-zip/Six-Person%20Pilot%20Uniform%20Portrait.png', alt: 'Six-person pilot uniform portrait', wide: true },
   { src: '/fashion/look-04.jpg', alt: 'Fashion studio look 04' },
+  { src: '/aviation-zip/Coordinated%20Hospitality%20Team%20Portrait.png', alt: 'Coordinated hospitality team portrait', wide: true },
   { src: '/fashion/look-05.jpg', alt: 'Fashion studio look 05' },
+  { src: '/aviation-zip/Engineering%20Students%20Inspecting%20a%20Red%20Propeller%20Engine.png', alt: 'Engineering students inspecting a red propeller engine', wide: true },
   { src: '/fashion-school.jpg', alt: 'School of Fashion showcase', wide: true },
+  { src: '/aviation-zip/Professional%20Uniform%20Team%20Portrait.png', alt: 'Professional uniform team portrait', wide: true },
   { src: '/fashion/look-06.jpg', alt: 'Fashion studio look 06' },
-];
-
-const MARQUEE_ROW_2: Array<{ src: string; alt: string; wide?: boolean }> = [
-  { src: '/fashion/look-07.jpg', alt: 'Fashion studio look 07' },
-  { src: '/course-3.jpg', alt: 'Campus leadership and uniform', wide: true },
-  { src: '/fashion/look-08.jpg', alt: 'Fashion studio look 08' },
-  { src: '/fashion/look-09.jpg', alt: 'Fashion studio look 09' },
-  { src: '/admissions-open.jpg', alt: 'Aviation engine lab training' },
-  { src: '/fashion/look-10.jpg', alt: 'Fashion studio look 10' },
-  { src: '/fashion/look-11.jpg', alt: 'Fashion studio look 11' },
-  { src: '/fashion/look-12.jpg', alt: 'Fashion studio look 12' },
-  { src: '/fashion/look-13.jpg', alt: 'Fashion studio look 13' },
-  { src: '/fashion/look-14.jpg', alt: 'Fashion studio look 14' },
-  { src: '/fashion/look-15.jpg', alt: 'Fashion studio look 15' },
 ];
 
 const SCHOOL_COURSES_DRAWER = {
@@ -159,11 +124,10 @@ export function App() {
   const [showNav, setShowNav] = useState(false);
   const [navHovered, setNavHovered] = useState(false);
   const [activeStat, setActiveStat] = useState(0);
-  const [activeCard, setActiveCard] = useState(0);
+  const [, setActiveCard] = useState(0);
   const [, setCardPhase] = useState<'aviation' | 'fashion'>('aviation');
   const [fashionSlots, setFashionSlots] = useState([0, 5, 10]);
   const [fashionTurn, setFashionTurn] = useState(0);
-  const [activePillar, setActivePillar] = useState(0);
   const [tfeStep, setTfeStep] = useState(1);
   const tfeRef = useRef<HTMLElement>(null);
   const [openSchoolDrawer, setOpenSchoolDrawer] = useState<'fashion' | 'aviation' | null>(null);
@@ -183,12 +147,6 @@ export function App() {
   }, []);
   const [courseDropdownOpen, setCourseDropdownOpen] = useState(false);
 
-  useEffect(() => {
-    const id = window.setInterval(() => {
-      setActivePillar((prev) => (prev + 1) % AVIATION_PILLARS.length);
-    }, 4500);
-    return () => window.clearInterval(id);
-  }, []);
   const [bannerVideoIndex, setBannerVideoIndex] = useState(0);
   const [bannerVideoOpacity, setBannerVideoOpacity] = useState(1);
   const bannerVideoRef = useRef<HTMLVideoElement>(null);
@@ -289,11 +247,22 @@ export function App() {
   };
 
   useEffect(() => {
-    const video = bannerVideoRef.current;
-    if (video) {
-      video.load();
+    if (bannerVideoIndex === 0) {
+      const video = bannerVideoRef.current;
+      if (video) {
+        video.load();
+      }
+      return;
     }
+    setBannerVideoOpacity(1);
   }, [bannerVideoIndex]);
+
+  const toggleBannerSlide = () => {
+    setBannerVideoOpacity(0);
+    window.setTimeout(() => {
+      setBannerVideoIndex((prev) => (prev === 0 ? 1 : 0));
+    }, 300);
+  };
 
   const handleCourseEnquiry = (courseTitle: string, school: string) => {
     setFormState((prev) => ({ ...prev, course: courseTitle, school }));
@@ -345,14 +314,7 @@ export function App() {
 
   const isExpanded = scrollProgress > 0.65;
 
-  const bannerSources = bannerVideoIndex === 0 ? (
-    <source src="/banner.mp4" type="video/mp4" />
-  ) : (
-    <>
-      <source src="/banner2-720.mp4" media="(max-width: 767px)" type="video/mp4" />
-      <source src="/banner2-1080.mp4" type="video/mp4" />
-    </>
-  );
+  const bannerSources = <source src="/banner.mp4" type="video/mp4" />;
 
   return (
     <SmoothScroll>
@@ -467,40 +429,75 @@ export function App() {
                     ['--p' as string]: scrollProgress,
                   }}
                 >
-                  <video
-                    ref={bannerVideoRef}
-                    className="video-player"
-                    style={{ opacity: bannerVideoOpacity, transition: 'opacity 0.5s ease' }}
-                    autoPlay
-                    muted
-                    playsInline
-                    preload="auto"
-                    onTimeUpdate={handleVideoTimeUpdate}
-                    onCanPlayThrough={() => {
-                      bannerVideoRef.current?.play().catch(() => { });
-                      setBannerVideoOpacity(1);
-                    }}
-                    onEnded={() => {
-                      setBannerVideoOpacity(0);
-                      window.setTimeout(() => {
-                        setBannerVideoIndex((prev) => (prev === 0 ? 1 : 0));
-                      }, 450);
-                    }}
-                  >
-                    {bannerSources}
-                  </video>
+                  {bannerVideoIndex === 0 ? (
+                    <video
+                      ref={bannerVideoRef}
+                      className="video-player"
+                      style={{
+                        opacity: bannerVideoOpacity,
+                        transform: bannerVideoOpacity === 1 ? 'scale(1)' : 'scale(1.04)',
+                        filter: bannerVideoOpacity === 1 ? 'blur(0px)' : 'blur(6px)',
+                        transition: 'opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 1.1s cubic-bezier(0.22, 1, 0.36, 1), filter 0.9s ease',
+                      }}
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      preload="auto"
+                      onTimeUpdate={handleVideoTimeUpdate}
+                      onCanPlayThrough={() => {
+                        bannerVideoRef.current?.play().catch(() => { });
+                        setBannerVideoOpacity(1);
+                      }}
+                    >
+                      {bannerSources}
+                    </video>
+                  ) : (
+                    <>
+                      <picture className="hero-fashion-banner-bg" aria-hidden="true">
+                        <source media="(max-width: 767px)" srcSet="/fashion-hero-banner-mobile.jpg" />
+                        <img
+                          src="/fashion-hero-banner.jpg"
+                          alt=""
+                          className="video-player hero-fashion-banner-bg"
+                          style={{
+                            opacity: bannerVideoOpacity,
+                            transition: 'opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1)',
+                          }}
+                        />
+                      </picture>
+                      <picture className="video-player hero-fashion-banner-picture">
+                        <source media="(max-width: 767px)" srcSet="/fashion-hero-banner-mobile.jpg" />
+                        <img
+                          src="/fashion-hero-banner.jpg"
+                          alt="School of Fashion showcase"
+                          className="video-player hero-fashion-banner-img"
+                          style={{
+                            opacity: bannerVideoOpacity,
+                            transform: bannerVideoOpacity === 1 ? 'scale(1)' : 'scale(1.04)',
+                            filter: bannerVideoOpacity === 1 ? 'blur(0px)' : 'blur(6px)',
+                            transition: 'opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 1.1s cubic-bezier(0.22, 1, 0.36, 1), filter 0.9s ease',
+                          }}
+                        />
+                      </picture>
+                    </>
+                  )}
 
-                  {/* Darker atmospheric layers (strengthen on scroll) */}
-                  <div
-                    className="banner-gradient-layer"
-                    style={{ opacity: 0.35 + scrollProgress * 0.65 }}
-                    aria-hidden="true"
-                  />
-                  <div
-                    className="banner-vignette-layer"
-                    style={{ opacity: 0.25 + scrollProgress * 0.75 }}
-                    aria-hidden="true"
-                  />
+                  {/* Darker atmospheric layers (aviation video only) */}
+                  {bannerVideoIndex === 0 && (
+                    <>
+                      <div
+                        className="banner-gradient-layer"
+                        style={{ opacity: 0.35 + scrollProgress * 0.65 }}
+                        aria-hidden="true"
+                      />
+                      <div
+                        className="banner-vignette-layer"
+                        style={{ opacity: 0.25 + scrollProgress * 0.75 }}
+                        aria-hidden="true"
+                      />
+                    </>
+                  )}
 
                   {/* Card Corner Details (visible before zoom) */}
                   {/* Bottom Card Nav Bar (fades out on scroll) */}
@@ -520,23 +517,42 @@ export function App() {
                     ))}
                   </nav>
 
-                  {/* Fullscreen Takeoff Headline (visible after takeoff & zoom) */}
-                  <div
-                    className={`hero-headline-wrap ${showHeadline && isExpanded ? 'visible' : ''}`}
+                  {/* Manual Left / Right Slide Controls */}
+                  <button
+                    type="button"
+                    className="hero-slide-arrow is-prev"
+                    aria-label="Previous banner slide"
+                    onClick={toggleBannerSlide}
                   >
-                    <h2 key={bannerVideoIndex} className="hero-headline">
-                      <span className="hero-headline-top">Leading the</span>
-                      <span className="hero-headline-bottom">
-                        {bannerVideoIndex === 0 ? 'Future of Aviation' : 'Evolution of Style'}
-                      </span>
-                    </h2>
-                  </div>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M15 18L9 12L15 6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    className="hero-slide-arrow is-next"
+                    aria-label="Next banner slide"
+                    onClick={toggleBannerSlide}
+                  >
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M9 18L15 12L9 6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </button>
+
+                  {/* Fullscreen Takeoff Headline (aviation video only) */}
+                  {bannerVideoIndex === 0 && (
+                    <div
+                      className={`hero-headline-wrap ${showHeadline && isExpanded ? 'visible' : ''}`}
+                    >
+                      <h2 className="hero-headline">
+                        <span className="hero-headline-top">Leading the</span>
+                        <span className="hero-headline-bottom">Future of Aviation</span>
+                      </h2>
+                    </div>
+                  )}
                 </div>
               </div>
             </main>
-
-            {/* Digital Agency Banner (pinned scroll section) */}
-            <AgencySection />
 
             {/* About Section (Who We Are + Photo Strip + By The Numbers) */}
             <section id="about" className="who-section">
@@ -582,7 +598,98 @@ export function App() {
               </div>
             </section>
 
+            {/* Horizontal Scroll-Driven Showcase Section */}
+            <section id="courses" ref={hScrollRef} className="hscroll-section">
+              <div className="hscroll-sticky">
+                <div
+                  className="hscroll-track"
+                  style={{
+                    transform: `translateX(-${hScrollProgress * (window.innerWidth <= 900 ? 78 : 56)}%)`,
+                  }}
+                >
+                  <div className="hscroll-panel hscroll-dark hscroll-intro">
+
+                    <ScrollReveal>
+                      <h2 className="hscroll-intro-title">
+                        Explore Your Future
+                        <br />
+                        <span className="title-gold">Career Opportunities in</span>
+                        <br />
+                        <span className="title-red">Aviation </span>
+                      </h2>
+                    </ScrollReveal>
+                  </div>
+
+                  {[
+                    {
+                      title: 'BBA — Airport and Airline Management',
+                      badge: 'Aviation',
+                      img: '/aviation-zip/Aviation%20Academy%20Corridor%20Conversations.png',
+                      desc: '3 Years | +2 (any stream)',
+                      tags: ['UG Programme', '3 Years'],
+                      route: '/industry-integrated-mba',
+                    },
+                    {
+                      title: 'Diploma in Air Hostess and Cabin Crew Management',
+                      badge: 'Aviation',
+                      img: '/aviation-zip/Coordinated%20Hospitality%20Team%20Portrait.png',
+                      desc: '1 Year | +2 (any stream)',
+                      tags: ['Diploma', '1 Year'],
+                      route: '/cabin-crew-training',
+                    },
+                    {
+                      title: 'Diploma in Aviation and Hospitality Management',
+                      badge: 'Aviation',
+                      img: '/aviation-zip/Professional%20Uniform%20Team%20Portrait.png',
+                      desc: '1 Year | +2 (any stream)',
+                      tags: ['Diploma', '1 Year'],
+                      route: '/industry-integrated-mba',
+                    },
+                    {
+                      title: 'Diploma in Aviation Journalism and Industrial Relations',
+                      badge: 'Aviation',
+                      img: '/aviation-zip/Cadet%20Team%20in%20a%20Modern%20Corridor.png',
+                      desc: '1 Year | +2 (any stream)',
+                      tags: ['Diploma', '1 Year'],
+                      route: '/industry-integrated-mba',
+                    },
+                    {
+                      title: 'Pilot Training Program (CPL) — DGCA Ground Classes',
+                      badge: 'Aviation',
+                      img: '/aviation-zip/Six-Person%20Pilot%20Uniform%20Portrait.png',
+                      desc: '6 Months | +2 with Physics & Maths',
+                      tags: ['CPL', '6 Months'],
+                      route: '/ground-academy-cpl',
+                    },
+                  ].map((card) => (
+                    <article key={card.title} className="hscroll-panel hscroll-glass-card">
+                      <img src={card.img} alt={card.title} className="hscroll-glass-bg" />
+                      <div className="hscroll-glass-scrim" aria-hidden="true" />
+                      <div className="hscroll-glass-content">
+                        <div className="hscroll-glass-head">
+                          <h3>{card.title}</h3>
+                          <span className="hscroll-glass-badge">{card.badge}</span>
+                        </div>
+                        <button
+                          type="button"
+                          className="hscroll-glass-btn"
+                          onClick={() => navigateTo(card.route)}
+                        >
+                          Explore Programme
+                        </button>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            </section>
             {/* International School of Fashion — 3-Column Editorial Triptych */}
+
+            <div className="fashion-section-banner">
+              <h2 className="fashion-section-banner-title">
+                School of <span className="fashion-section-banner-accent">Fashion</span>
+              </h2>
+            </div>
             <section
               id="fashion-couture"
               className={`fashion-triptych-section has-school-drawer ${openSchoolDrawer === 'fashion' ? 'is-drawer-open' : ''}`}
@@ -591,229 +698,66 @@ export function App() {
               onMouseLeave={() => setOpenSchoolDrawer(null)}
             >
               <div className="fashion-triptych-grid">
-                {fashionSlots.map((imgIdx, idx) => (
-                  <div key={idx} className="fashion-triptych-panel">
-                    <Parallax className="fx-media" distance={18 + idx * 6}>
-                      <img
-                        key={`trip-${idx}-${imgIdx}`}
-                        src={FASHION_LOOKS[imgIdx]}
-                        alt={`School of Fashion editorial look ${imgIdx + 1}`}
-                        className={`fashion-mag-fade ${fashionTurn % 3 === idx ? 'fashion-triptych-active' : ''}`}
-                      />
-                    </Parallax>
-                  </div>
-                ))}
-              </div>
-              <div className="fashion-triptych-overlay">
-                <div className="fashion-triptych-overlay-inner">
-                  <div>
-                    <ScrollReveal delay={0.05}>
-                      <span className="fashion-triptych-kicker">MR INTERNATIONAL</span>
-                    </ScrollReveal>
-                    <ScrollReveal delay={0.1}>
-                      <h2 className="fashion-triptych-title">School of <span className="title-amber">Fashion</span></h2>
-                    </ScrollReveal>
-                  </div>
-                  <ScrollReveal className="fx-inline" delay={0.2}>
-                    <button
-                      type="button"
-                      className="fashion-triptych-btn"
-                      aria-expanded={openSchoolDrawer === 'fashion'}
-                      onClick={() =>
-                        setOpenSchoolDrawer((prev) => (prev === 'fashion' ? null : 'fashion'))
-                      }
-                    >
-                      {openSchoolDrawer === 'fashion' ? 'Hide Courses' : 'View Courses'}{' '}
-                      <span aria-hidden="true">{openSchoolDrawer === 'fashion' ? '×' : '→'}</span>
-                    </button>
-                  </ScrollReveal>
-                </div>
-              </div>
-
-              <div className="school-overlay-drawer" aria-hidden={openSchoolDrawer !== 'fashion'}>
-                <div className="school-overlay-drawer-inner">
-                  <div className="school-overlay-drawer-head">
-                    <h3>School of Fashion — Programmes</h3>
-                    <button
-                      type="button"
-                      className="school-overlay-close"
-                      aria-label="Close Fashion courses"
-                      onClick={() => setOpenSchoolDrawer(null)}
-                    >
-                      ×
-                    </button>
-                  </div>
-                  <div className="school-overlay-cats">
-                    {SCHOOL_COURSES_DRAWER.fashion.map((cat) => (
-                      <div key={cat.label} className="school-overlay-cat">
-                        <h4>{cat.label}</h4>
-                        <ul>
-                          {cat.courses.map((c) => (
-                            <li key={c.name}>
-                              <span className="sc-name">{c.name}</span>
-                              <div className="sc-meta">
-                                <span>{c.duration}</span>
-                                <span>{c.eligibility}</span>
+                {(() => {
+                  const fashionItems = SCHOOL_COURSES_DRAWER.fashion.flatMap((cat) =>
+                    cat.courses.map((c) => ({ ...c, category: cat.label }))
+                  );
+                  const dotColors = ['#8e8e93', '#f59e0b', '#6366f1'];
+                  return fashionSlots.map((imgIdx, idx) => {
+                    const course = fashionItems[idx];
+                    const dot = dotColors[idx % dotColors.length];
+                    return (
+                      <div key={idx} className="fashion-triptych-panel">
+                        <Parallax className="fx-media" distance={18 + idx * 6}>
+                          <img
+                            key={`trip-${idx}-${imgIdx}`}
+                            src={FASHION_LOOKS[imgIdx]}
+                            alt={`School of Fashion editorial look ${imgIdx + 1}`}
+                            className={`fashion-mag-fade ${fashionTurn % 3 === idx ? 'fashion-triptych-active' : ''}`}
+                          />
+                        </Parallax>
+                        {course && (
+                          <div className="panel-dd-wrap">
+                            <div className="school-dd-menu panel-dd-menu">
+                              <div className="school-dd-item is-active">
+                                <span className="school-dd-left">
+                                  <span className="school-dd-dot" style={{ backgroundColor: dot }} />
+                                  <span className="school-dd-label panel-dd-course-name">{course.name}</span>
+                                </span>
+                                <svg
+                                  className="school-dd-check"
+                                  width="15"
+                                  height="15"
+                                  viewBox="0 0 16 16"
+                                  fill="none"
+                                  aria-hidden="true"
+                                >
+                                  <path
+                                    d="M3.5 8.5L6.5 11.5L12.5 4.5"
+                                    stroke="currentColor"
+                                    strokeWidth="1.7"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                  />
+                                </svg>
                               </div>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            {/* Train. Fly. Excel. — Pinned Scroll-Step 3-Column Aviation Highlight */}
-            <section id="train-fly-excel" ref={tfeRef} className="tfe-section" aria-label="Train Fly Excel">
-              <div className="tfe-sticky">
-                <div className="tfe-glow" aria-hidden="true" />
-                <div className="tfe-container">
-                  <div className="tfe-grid">
-                    {/* Left */}
-                    <div className="tfe-left">
-                      <div className="tfe-trio">
-                        <span className={`tfe-word ${tfeStep >= 1 ? 'is-active' : ''}`}>Train.</span>
-                        <span className={`tfe-word tfe-red ${tfeStep >= 2 ? 'is-active' : ''}`}>Fly.</span>
-                        <span className={`tfe-word ${tfeStep >= 3 ? 'is-active' : ''}`}>Excel.</span>
-                      </div>
-                    </div>
-
-                    {/* Center */}
-                    <div className="tfe-center">
-                      <div className="tfe-circle" aria-hidden="true" />
-                      <img src="/lady.png" alt="MR International Cabin Crew" className="tfe-lady" />
-                    </div>
-
-                    {/* Right */}
-                    <div className="tfe-right">
-                      <h2 className="tfe-title">
-                        Your Dream Career
-                        <br />
-                        <span className="tfe-red">Starts Here.</span>
-                      </h2>
-                      <ul className="tfe-list">
-                        <li>
-                          <strong>Aviation Programmes</strong> –  Learn airport operations, cabin crew and pilot training.
-                        </li>
-                        <li>
-                          <strong>Fashion Courses </strong> –  Explore fashion technology, styling and merchandising.
-                        </li>
-                        <li>
-                          <strong>Practical Training</strong> – Build industry-relevant skills and confidence.
-                        </li>
-                        <li>
-                          <strong>Career Readiness</strong> – Improve communication and professional skills.
-                        </li>
-                      </ul>
-                      <a href="#admissions-enquiry" className="tfe-cta">
-                        ENROL NOW
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            {/* Aviation Vision / Mission / Strategy Showcase */}
-            <section
-              id="aviation-showcase"
-              className={`avi-pillars-section has-school-drawer ${openSchoolDrawer === 'aviation' ? 'is-drawer-open' : ''}`}
-              aria-label="Aviation vision, mission, and strategy"
-              onMouseEnter={() => setOpenSchoolDrawer('aviation')}
-              onMouseLeave={() => setOpenSchoolDrawer(null)}
-            >
-              {/* Crossfading Ken Burns Background Images */}
-              <div className="avi-pillars-bgs" aria-hidden="true">
-                {AVIATION_PILLARS.map((pillar, idx) => (
-                  <div
-                    key={pillar.key}
-                    className={`avi-pillars-bg ${activePillar === idx ? 'is-active' : ''}`}
-                  >
-                    <img
-                      src={pillar.img}
-                      alt=""
-                      style={{ objectPosition: pillar.pos }}
-                    />
-                  </div>
-                ))}
-              </div>
-              <div className="avi-pillars-scrim" aria-hidden="true" />
-
-              <div className="avi-pillars-inner">
-                <div className="avi-pillars-grid">
-                  {/* Left Stacked Words */}
-                  <div className="avi-pillars-left">
-                    <span className="avi-pillars-our">AVIATION</span>
-                    <div className="avi-pillars-words" role="tablist" aria-label="Aviation pillars">
-                      {AVIATION_PILLARS.map((pillar, idx) => (
-                        <button
-                          key={`${pillar.key}-${activePillar === idx ? 'on' : 'off'}`}
-                          type="button"
-                          role="tab"
-                          aria-selected={activePillar === idx}
-                          className={`avi-pillar-word ${activePillar === idx ? 'is-active' : ''}`}
-                          onClick={() => setActivePillar(idx)}
-                        >
-                          {pillar.label}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Right Animated Copy */}
-                  <div className="avi-pillars-right">
-                    <p key={`pcopy-${activePillar}`} className="avi-pillars-text">
-                      {AVIATION_PILLARS[activePillar].text}
-                    </p>
-                    <button
-                      type="button"
-                      className="fashion-triptych-btn avi-drawer-trigger"
-                      aria-expanded={openSchoolDrawer === 'aviation'}
-                      onClick={() =>
-                        setOpenSchoolDrawer((prev) => (prev === 'aviation' ? null : 'aviation'))
-                      }
-                    >
-                      {openSchoolDrawer === 'aviation' ? 'Hide Courses' : 'View Courses'}{' '}
-                      <span aria-hidden="true">{openSchoolDrawer === 'aviation' ? '×' : '→'}</span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              <div className="school-overlay-drawer" aria-hidden={openSchoolDrawer !== 'aviation'}>
-                <div className="school-overlay-drawer-inner">
-                  <div className="school-overlay-drawer-head">
-                    <h3>School of Aviation — Programmes</h3>
-                    <button
-                      type="button"
-                      className="school-overlay-close"
-                      aria-label="Close Aviation courses"
-                      onClick={() => setOpenSchoolDrawer(null)}
-                    >
-                      ×
-                    </button>
-                  </div>
-                  <div className="school-overlay-cats">
-                    {SCHOOL_COURSES_DRAWER.aviation.map((cat) => (
-                      <div key={cat.label} className="school-overlay-cat">
-                        <h4>{cat.label}</h4>
-                        <ul>
-                          {cat.courses.map((c) => (
-                            <li key={c.name}>
-                              <span className="sc-name">{c.name}</span>
-                              <div className="sc-meta">
-                                <span>{c.duration}</span>
-                                <span>{c.eligibility}</span>
+                              <div className="school-dd-item panel-dd-meta-row">
+                                <span className="panel-dd-meta-chip">
+                                  <span className="school-dd-dot" style={{ backgroundColor: '#10b981' }} />
+                                  <span>{course.duration}</span>
+                                </span>
+                                <span className="panel-dd-meta-chip">
+                                  <span className="school-dd-dot" style={{ backgroundColor: '#f59e0b' }} />
+                                  <span>{course.eligibility}</span>
+                                </span>
                               </div>
-                            </li>
-                          ))}
-                        </ul>
+                            </div>
+                          </div>
+                        )}
                       </div>
-                    ))}
-                  </div>
-                </div>
+                    );
+                  });
+                })()}
               </div>
             </section>
 
@@ -860,18 +804,93 @@ export function App() {
                 </div>
               </div>
 
-              <div className="ref-marquee-viewport">
-                <div className="ref-marquee-track ref-marquee-rtl">
-                  {[...MARQUEE_ROW_2, ...MARQUEE_ROW_2].map((item, idx) => (
-                    <figure
-                      key={`r2-${idx}`}
-                      tabIndex={0}
-                      className={`ref-marquee-card ${item.wide ? 'is-wide' : 'is-portrait'}`}
+            </section>
+
+            {/* Unified Side-by-Side: Train. Fly. Excel. (Aviation) & Launching B.F.Tech (Fashion) */}
+            <section
+              id="train-fly-excel"
+              ref={tfeRef}
+              className="dual-feature-section"
+              aria-label="Aviation and Fashion Highlights"
+            >
+              <div className="dual-feature-grid">
+                {/* Left Half: Aviation — Train. Fly. Excel. */}
+                <article className="dual-feature-panel is-aviation">
+                  <div className="dual-feature-content">
+                    <span className="dual-feature-kicker">School of Aviation</span>
+                    <div className="dual-feature-trio">
+                      <span className={tfeStep >= 1 ? 'is-on' : ''}>Train.</span>{' '}
+                      <span className={`accent-red ${tfeStep >= 2 ? 'is-on' : ''}`}>Fly.</span>{' '}
+                      <span className={tfeStep >= 3 ? 'is-on' : ''}>Excel.</span>
+                    </div>
+                    <h2 className="dual-feature-title">Your Dream Career Starts Here.</h2>
+                    <a href="#admissions-enquiry" className="dual-feature-cta is-red">
+                      Enrol Now →
+                    </a>
+                  </div>
+                  <div className="dual-feature-media">
+                    <img src="/lady.png" alt="MR International Cabin Crew" />
+                  </div>
+                </article>
+
+                {/* Right Half: Fashion — India's Emerging Fashion Institute */}
+                <article className="dual-feature-panel is-fashion">
+                  <div className="dual-feature-content">
+                    <span className="dual-feature-kicker is-amber">
+                      India’s Emerging Hub for Aviation and Fashion
+                    </span>
+                    <h2 className="dual-feature-title is-lg">
+                      Launching first time in
+                      <br />
+                      <span className="accent-amber">Chennai</span>
+                    </h2>
+                    <button
+                      type="button"
+                      className="dual-feature-cta is-amber"
+                      onClick={() => navigateTo('/school-of-fashion')}
                     >
-                      <img src={item.src} alt={item.alt} loading="lazy" />
-                    </figure>
-                  ))}
+                      Explore Fashion →
+                    </button>
+                  </div>
+                  <div className="dual-feature-media">
+                    <img src="/fashion-cutout.png" alt="Bachelor of Fashion Technology" />
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            {/* Hands-on Pilot Training Section */}
+            <section
+              id="pilot-hands-on"
+              className="pilot-handson-section"
+              aria-label="Hands on training for pilot training"
+            >
+              <div className="pilot-handson-inner">
+                <div className="pilot-handson-copy">
+                  <ScrollReveal>
+                    <span className="pilot-handson-kicker">PILOT TRAINING PROGRAMME</span>
+                  </ScrollReveal>
+                  <ScrollReveal delay={0.08}>
+                    <h2 className="pilot-handson-title">
+                      Hands-On Training for <span className="title-red">Pilot Training</span>
+                    </h2>
+                  </ScrollReveal>
+                  <ScrollReveal delay={0.14}>
+                    <p className="pilot-handson-desc">
+                      Structured DGCA ground classes, cockpit familiarisation, and flight readiness
+                      mentoring designed to prepare aspiring pilots for commercial aviation careers.
+                    </p>
+                  </ScrollReveal>
                 </div>
+
+                <ScrollReveal delay={0.18} className="pilot-handson-media-wrap">
+                  <div className="pilot-handson-media">
+                    <img
+                      src="/pilot-hands-on.jpg"
+                      alt="Hands-on pilot training with ASET Flying School"
+                    />
+                  </div>
+                </ScrollReveal>
               </div>
             </section>
 
@@ -894,7 +913,6 @@ export function App() {
                             <strong className="readiness-item-title">{stat.pct}</strong>
                             <span className="readiness-connector" aria-hidden="true" />
                           </div>
-                          <p>{stat.desc}</p>
                           <span className="readiness-tag">{stat.tag}</span>
                         </div>
                       ))}
@@ -921,13 +939,13 @@ export function App() {
                         {FASHION_STATS.map((stat, idx) => (
                           <div
                             key={stat.pct}
-                            className={`readiness-stat ${activeCard === idx ? 'is-focused' : 'is-blurred'}`}
+                            className={`readiness-stat ${activeStat === idx ? 'is-focused' : 'is-blurred'}`}
+                            onClick={() => setActiveStat(idx)}
                           >
                             <div className="readiness-stat-row">
                               <strong className="readiness-item-title">{stat.pct}</strong>
                               <span className="readiness-connector" aria-hidden="true" />
                             </div>
-                            <p>{stat.desc}</p>
                             <span className="readiness-tag">{stat.tag}</span>
                           </div>
                         ))}
@@ -938,105 +956,6 @@ export function App() {
               </div>
             </section>
 
-            {/* Horizontal Scroll-Driven Showcase Section */}
-            <section id="courses" ref={hScrollRef} className="hscroll-section">
-              <div className="hscroll-sticky">
-                <div
-                  className="hscroll-track"
-                  style={{
-                    transform: `translateX(-${hScrollProgress * (window.innerWidth <= 900 ? 78 : 56)}%)`,
-                  }}
-                >
-                  <div className="hscroll-panel hscroll-dark hscroll-intro">
-
-                    <ScrollReveal>
-                      <h2 className="hscroll-intro-title">
-                        Explore Your Future
-                        <br />
-                        <span className="title-gold">Career Opportunities in</span>
-                        <br />
-                        <span className="title-red">Aviation & Fashion </span>
-                      </h2>
-                    </ScrollReveal>
-                  </div>
-
-                  {[
-                    {
-                      title: 'Pilot',
-                      badge: 'Aviation',
-                      img: '/admissions-open.jpg',
-                      desc: 'Build a career in aircraft operations after completing the required DGCA training and licensing.',
-                      tags: ['DGCA Pathway', 'CPL Ground'],
-                      route: '/ground-academy-cpl',
-                    },
-                    {
-                      title: 'Air Hostess / Cabin Crew',
-                      badge: 'Aviation',
-                      img: '/course-2.jpg',
-                      desc: 'Work with airlines in passenger service, in-flight safety and hospitality.',
-                      tags: ['In-Flight Safety', '1 Year'],
-                      route: '/cabin-crew-training',
-                    },
-                    {
-                      title: 'Airport Operations Executive',
-                      badge: 'Aviation',
-                      img: '/course-1.jpg',
-                      desc: 'Support airport operations, passenger handling and ground services.',
-                      tags: ['Ground Services', 'UG / Diploma'],
-                      route: '/industry-integrated-mba',
-                    },
-                    {
-                      title: 'Fashion Designer',
-                      badge: 'Fashion',
-                      img: '/fashion-school.jpg',
-                      desc: 'Create clothing concepts, designs and garment collections.',
-                      tags: ['B.F.Tech', 'Design Studio'],
-                      route: '/fashion-and-styling',
-                    },
-                    {
-                      title: 'Fashion Stylist & Model',
-                      badge: 'Fashion',
-                      img: '/fashion/look-04.jpg',
-                      desc: 'Explore styling, modelling, fashion shows and photoshoots.',
-                      tags: ['Runway', 'Portfolio'],
-                      route: '/fashion-and-styling',
-                    },
-                    {
-                      title: 'Fashion Merchandiser',
-                      badge: 'Fashion',
-                      img: '/fashion/look-08.jpg',
-                      desc: 'Coordinate fashion products, collections and retail merchandising.',
-                      tags: ['Retail Ops', '2 Years'],
-                      route: '/school-of-fashion',
-                    },
-                  ].map((card) => (
-                    <article key={card.title} className="hscroll-panel hscroll-glass-card">
-                      <img src={card.img} alt={card.title} className="hscroll-glass-bg" />
-                      <div className="hscroll-glass-scrim" aria-hidden="true" />
-                      <div className="hscroll-glass-content">
-                        <div className="hscroll-glass-head">
-                          <h3>{card.title}</h3>
-                          <span className="hscroll-glass-badge">{card.badge}</span>
-                        </div>
-                        <p>{card.desc}</p>
-                        <div className="hscroll-glass-tags">
-                          {card.tags.map((t) => (
-                            <span key={t}>{t}</span>
-                          ))}
-                        </div>
-                        <button
-                          type="button"
-                          className="hscroll-glass-btn"
-                          onClick={() => navigateTo(card.route)}
-                        >
-                          Explore Programme
-                        </button>
-                      </div>
-                    </article>
-                  ))}
-                </div>
-              </div>
-            </section>
 
             {/* Schools, Vision & Mission Section */}
             <section id="schools" className="schools-section">
@@ -1117,7 +1036,7 @@ export function App() {
                 <div className="facilities-cats-header">
                   <ScrollReveal>
                     <h2>
-                      Built for Practical Mastery &amp; <span>Industry Exposure.</span>
+                      Student <span>Life</span>
                     </h2>
                   </ScrollReveal>
                   <ScrollReveal className="fx-inline" delay={0.1}>
@@ -1126,53 +1045,54 @@ export function App() {
                       className="facilities-cats-pill"
                       onClick={() => navigateTo('/student-life')}
                     >
-                      Explore campus
+                      Explore student life
                     </button>
                   </ScrollReveal>
                 </div>
 
-                <div className="facilities-cats-grid">
-                  {FACILITIES_DATA.slice(0, 3).map((f, idx) => {
-                    const imgs = [
-                      { src: '/grooming-studio.jpg', pos: 'center top', bg: '#141416' },
-                      { src: '/course-1.jpg', pos: 'center center', bg: '#141416' },
-                      { src: '/fashion/look-08.jpg', pos: 'center top', bg: '#141416' },
-                    ];
-                    return (
-                      <Parallax key={f.num} className="fx-cell" distance={[26, 12, 20][idx]}>
-                        <article
-                          className="facilities-cat-card"
-                          style={{ backgroundColor: imgs[idx].bg }}
-                          onClick={() => navigateTo('/student-life')}
-                        >
-                          <img
-                            src={imgs[idx].src}
-                            alt={f.title}
-                            className="facilities-cat-img"
-                            style={{ objectPosition: imgs[idx].pos }}
-                          />
-                          <div className="facilities-cat-scrim" aria-hidden="true" />
-                          <span className="facilities-cat-arrow" aria-hidden="true">
-                            ↗
-                          </span>
-                          <div className="facilities-cat-body">
-                            <h3>
-                              {f.title.split(' ').slice(0, -1).join(' ')}{' '}
-                              <span className="title-red-bright">
-                                {f.title.split(' ').slice(-1)}
-                              </span>
-                            </h3>
-                          </div>
-                        </article>
-                      </Parallax>
-                    );
-                  })}
+                <div className="facilities-cats-grid student-life-grid">
+                  {[
+                    { num: '01', title: 'Industrial Visits & Training', src: '/aviation-zip/Engineering%20Students%20Inspecting%20a%20Red%20Propeller%20Engine.png', pos: 'center top' },
+                    { num: '02', title: 'ATC Visits', src: '/aviation-zip/Aviation%20Engineering%20Lab%20Team.png', pos: 'center top' },
+                    { num: '03', title: 'Real Time Fashion Show Exposures', src: '/fashion/look-15.jpg', pos: 'center top' },
+                    { num: '04', title: 'Styling Assignments', src: '/fashion/look-04.jpg', pos: 'center top' },
+                    { num: '05', title: 'Culturals', src: '/fashion/look-09.jpg', pos: 'center top' },
+                    { num: '06', title: 'Events and Symposium', src: '/aviation-zip/Confident%20Team%20Portrait%20with%20Thumbs-Up.png', pos: 'center top' },
+                    { num: '07', title: 'Education Trip', src: '/aviation-zip/Aviation%20Classroom%20Model%20Workshop.png', pos: 'center top' },
+                    { num: '08', title: 'Sports', src: '/fashion/look-06.jpg', pos: 'center top' },
+                  ].map((item, idx) => (
+                    <Parallax key={item.num} className="fx-cell" distance={[18, 10, 16, 12][idx % 4]}>
+                      <article
+                        className="facilities-cat-card"
+                        style={{ backgroundColor: '#141416' }}
+                        onClick={() => navigateTo('/student-life')}
+                      >
+                        <img
+                          src={item.src}
+                          alt={item.title}
+                          className="facilities-cat-img"
+                          style={{ objectPosition: item.pos }}
+                        />
+                        <div className="facilities-cat-scrim" aria-hidden="true" />
+                        <span className="facilities-cat-arrow" aria-hidden="true">
+                          ↗
+                        </span>
+                        <div className="facilities-cat-body">
+                          <h3>{item.title}</h3>
+                        </div>
+                      </article>
+                    </Parallax>
+                  ))}
                 </div>
               </div>
             </section>
 
             {/* Honours & Milestones (auto-sliding quote cards) */}
-            <TestimonialsSection />
+            {/* Honours & Milestones — temporarily hidden (restore anytime) */}
+            {/* <TestimonialsSection /> */}
+
+            {/* Frequently Asked Questions */}
+            <FaqSection />
 
             {/* Admissions & Enquiry Form Section */}
             <section id="admissions-enquiry" className="split-enquiry-section">
@@ -1335,18 +1255,16 @@ export function App() {
               </div>
             </section>
 
-            {/* Frequently Asked Questions */}
-            <FaqSection />
           </>
         )}
         <footer id="contact" className="avi-footer">
           <div className="avi-footer-card">
-            <div className="avi-footer-brand-col">
-              <a href="#top" className="avi-footer-brand" aria-label="MR International School of Aviation">
-                <img src="/logo.webp" alt="MR International School of Aviation" />
-              </a>
-            </div>
-
+            <img
+              src="/footer-aeroplane.png"
+              alt=""
+              aria-hidden="true"
+              className="avi-footer-plane"
+            />
             <nav className="avi-footer-col avi-footer-col-explore" aria-label="Explore">
               <span className="avi-footer-col-title">Explore</span>
               <a href="#about">About</a>
@@ -1380,7 +1298,7 @@ export function App() {
 
             <div className="avi-footer-meta">
               <span className="avi-footer-copy">
-                © 2026. Designed by IndiaFloats
+                &copy; 2026. Designed by IndiaFloats
               </span>
             </div>
           </div>

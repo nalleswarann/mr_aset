@@ -522,7 +522,7 @@
 
 .patron-logo {
   flex: 0 0 auto;
-  height: clamp(72px, 8vw, 116px);
+  height: clamp(96px, 12vw, 180px);
   aspect-ratio: 1 / 1;
 }
 
@@ -578,7 +578,7 @@
   position: relative;
   z-index: 23;
   background: #f6f7f9;
-  height: 240vh;
+  height: 180vh;
   color: #111315;
 }
 
@@ -4858,7 +4858,7 @@
 }
 
 .readiness-cards .readiness-col-heading {
-  color: #ff4d5a;
+  color: #ffb24d;
   text-shadow: none;
 }
 
@@ -4871,11 +4871,11 @@
 }
 
 .readiness-cards .readiness-connector {
-  background: rgba(255, 77, 90, 0.78) !important;
+  background: rgba(255, 178, 77, 0.85) !important;
 }
 
 .readiness-cards .readiness-connector::after {
-  background: #ff4d5a;
+  background: #ffb24d;
 }
 
 @media (max-width: 900px) {
@@ -5608,20 +5608,319 @@
   }
 }
 
-/* Desktop hover clearance so lifted titles sit cleanly above the course card */
-@media (min-width: 769px) {
-  .has-school-drawer:hover .avi-pillars-inner {
-    transform: translate3d(0, -420px, 0) !important;
+/* Single-screen School of Fashion: full-width white header + 3-column carousel */
+#fashion-couture.fashion-triptych-section {
+  background: #ffffff !important;
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100dvh !important;
+  min-height: 540px !important;
+  overflow: hidden !important;
+}
+
+#fashion-couture .fashion-triptych-top-header {
+  position: relative !important;
+  z-index: 6 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  flex-shrink: 0 !important;
+  background: #ffffff !important;
+  padding: clamp(42px, 5vw, 68px) clamp(20px, 4vw, 56px) clamp(32px, 4vw, 52px) !important;
+}
+
+#fashion-couture .fashion-triptych-grid {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  height: auto !important;
+}
+
+#fashion-couture .fashion-triptych-panel {
+  aspect-ratio: auto !important;
+  height: 100% !important;
+}
+
+@media (max-width: 768px) {
+  #fashion-couture.fashion-triptych-section {
+    height: auto !important;
+    min-height: 0 !important;
   }
 
-  .has-school-drawer:hover .fashion-triptych-overlay {
-    transform: translate3d(0, -340px, 0) !important;
+  #fashion-couture .fashion-triptych-panel:first-child {
+    aspect-ratio: 4 / 3.8 !important;
   }
 
-  .has-school-drawer:not(:hover) .school-overlay-drawer {
-    opacity: 0 !important;
-    visibility: hidden !important;
-    pointer-events: none !important;
+  #fashion-couture .fashion-triptych-panel:not(:first-child) {
+    aspect-ratio: 1 / 1.15 !important;
+  }
+}
+
+/* ================= UNIFIED SIDE-BY-SIDE DUAL FEATURE SECTION ================= */
+.dual-feature-section {
+  position: relative;
+  z-index: 24;
+  background: #09090b;
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.dual-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  min-height: 100dvh;
+}
+
+.dual-feature-panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+  align-items: end;
+  gap: 16px;
+  padding: clamp(32px, 4vw, 56px) clamp(20px, 3vw, 40px) 0;
+  overflow: hidden;
+}
+
+.dual-feature-panel.is-aviation {
+  order: 1;
+  background: transparent;
+  border-right: none !important;
+  border-bottom: none !important;
+}
+
+.dual-feature-panel.is-fashion {
+  order: -1;
+  background: transparent;
+}
+
+.dual-feature-panel.is-fashion .dual-feature-media {
+  order: -1;
+  align-self: start;
+  justify-content: flex-start;
+  margin-top: 0;
+}
+
+.dual-feature-panel.is-fashion .dual-feature-content {
+  align-self: end;
+  align-items: flex-end;
+  text-align: right;
+  padding-bottom: clamp(24px, 3.5vw, 48px);
+}
+
+.dual-feature-panel.is-aviation .dual-feature-content {
+  align-self: start;
+  align-items: flex-start;
+  text-align: left;
+  padding-top: clamp(12px, 2vw, 24px);
+}
+
+.dual-feature-panel.is-aviation .dual-feature-media {
+  order: 0;
+  align-self: end;
+  justify-content: flex-end;
+}
+
+@media (max-width: 980px) {
+
+  .dual-feature-panel.is-fashion .dual-feature-media,
+  .dual-feature-panel.is-aviation .dual-feature-media {
+    order: 0;
+    align-self: center;
+    justify-content: center;
+  }
+
+  .dual-feature-panel.is-fashion .dual-feature-content,
+  .dual-feature-panel.is-aviation .dual-feature-content {
+    align-self: stretch;
+    align-items: flex-start;
+    text-align: left;
+  }
+}
+
+.dual-feature-section {
+  background:
+    radial-gradient(circle at 18% 22%, rgba(186, 27, 40, 0.48) 0%, rgba(186, 27, 40, 0.12) 34%, transparent 56%),
+    radial-gradient(circle at 82% 24%, rgba(255, 178, 77, 0.34) 0%, rgba(216, 92, 46, 0.14) 34%, transparent 58%),
+    linear-gradient(160deg, #0d0b0d 0%, #09090b 100%) !important;
+}
+
+.dual-feature-content {
+  position: relative;
+  z-index: 2;
+  max-width: 540px;
+  min-height: 250px;
+  align-self: center;
+  padding-bottom: clamp(28px, 4vw, 56px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.dual-feature-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(186, 27, 40, 0.16);
+  border: 1px solid rgba(255, 77, 90, 0.32);
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #ff6b76;
+}
+
+.dual-feature-kicker.is-amber {
+  background: rgba(255, 178, 77, 0.14);
+  border-color: rgba(255, 178, 77, 0.34);
+  color: #ffb24d;
+}
+
+.dual-feature-panel.is-aviation::before,
+.dual-feature-panel.is-fashion::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 3;
+}
+
+.dual-feature-panel.is-aviation::before {
+  background: linear-gradient(90deg, #ba1b28 0%, transparent 80%);
+}
+
+.dual-feature-panel.is-fashion::before {
+  background: linear-gradient(90deg, #ffb24d 0%, transparent 80%);
+}
+
+.dual-feature-trio {
+  font-family: var(--font-heading);
+  font-size: clamp(1.9rem, 3.3vw, 3rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+
+.dual-feature-trio .accent-red {
+  color: #ff3b4a;
+}
+
+.dual-feature-title {
+  margin: 0 0 12px;
+  font-family: var(--font-heading);
+  font-size: clamp(1.15rem, 1.8vw, 1.55rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.dual-feature-title.is-lg {
+  font-size: clamp(1.45rem, 2.5vw, 2.25rem);
+  line-height: 1.15;
+}
+
+.accent-amber {
+  color: #ffb24d;
+}
+
+.dual-feature-text {
+  margin: 0 0 22px;
+  font-family: var(--font-body);
+  font-size: clamp(0.88rem, 1vw, 0.98rem);
+  line-height: 1.62;
+  color: rgba(255, 255, 255, 0.78);
+  max-width: 460px;
+}
+
+.dual-feature-cta {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: none;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.dual-feature-cta.is-red {
+  background: linear-gradient(90deg, #ba1b28 0%, #ff2b2b 100%);
+  color: #ffffff;
+  box-shadow: 0 10px 26px rgba(186, 27, 40, 0.34);
+}
+
+.dual-feature-cta.is-amber {
+  background: linear-gradient(90deg, #d85c2e 0%, #ffb24d 100%);
+  color: #140d05;
+  box-shadow: 0 10px 26px rgba(255, 178, 77, 0.28);
+}
+
+.dual-feature-cta:hover {
+  transform: translateY(-2px);
+}
+
+.dual-feature-media {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  margin-top: 0;
+  height: clamp(340px, 52dvh, 520px);
+}
+
+.dual-feature-media img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 18px 18px 0 0;
+  display: block;
+}
+
+.dual-feature-panel.is-aviation .dual-feature-media img,
+.dual-feature-panel.is-fashion .dual-feature-media img {
+  width: auto;
+  max-width: 120%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  border-radius: 0;
+  transform: scale(1.48);
+  transform-origin: center bottom;
+  filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.45));
+}
+
+@media (max-width: 980px) {
+  .dual-feature-grid {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .dual-feature-panel {
+    padding: 36px 20px 0;
+  }
+
+  .dual-feature-panel.is-aviation {
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .dual-feature-media {
+    height: 260px;
   }
 }
 
@@ -5633,24 +5932,902 @@
 
   .has-school-drawer:hover .fashion-triptych-overlay {
     transform: translate3d(0, -340px, 0) !important;
+    background: transparent !important;
   }
 
   .has-school-drawer:not(:hover) .school-overlay-drawer {
-    opacity: 0 !important;
-    visibility: hidden !important;
-    pointer-events: none !important;
+    display: none !important;
+  }
+
+  .has-school-drawer:hover .school-overlay-drawer {
+    display: flex !important;
   }
 }
 
-/* Slightly smaller Patronized by heading & logos */
-.patrons-title {
-  font-size: clamp(1.35rem, 2.2vw, 2rem) !important;
+/* ================= DETAILED CAMPUS & FACILITIES BREAKDOWN ================= */
+/* 4-column responsive Student Life image title cards */
+.fashion-triptych-overlay {
+  display: none !important;
 }
 
-.patron-logo img {
-  max-height: clamp(64px, 7.5vw, 96px) !important;
-  width: auto !important;
+.fashion-triptych-top-header {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(32px, 4.5vw, 56px) clamp(20px, 5vw, 64px) clamp(18px, 2.5vw, 28px);
+  background: #ffffff;
 }
+
+.fashion-triptych-top-header .fashion-triptych-kicker {
+  color: #ba1b28;
+  margin-bottom: 6px;
+}
+
+.fashion-triptych-top-header .fashion-triptych-title {
+  color: #111111;
+  text-shadow: none;
+}
+
+.fashion-triptych-top-header .fashion-triptych-title .title-red {
+  color: #ba1b28;
+}
+
+.student-life-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: clamp(14px, 1.6vw, 22px) !important;
+}
+
+@media (max-width: 1100px) {
+  .fashion-triptych-overlay {
+    display: none !important;
+  }
+
+  .fashion-triptych-top-header {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: clamp(32px, 4.5vw, 56px) clamp(20px, 5vw, 64px) clamp(18px, 2.5vw, 28px);
+    background: #ffffff;
+  }
+
+  .fashion-triptych-top-header .fashion-triptych-kicker {
+    color: #ba1b28;
+    margin-bottom: 6px;
+  }
+
+  .fashion-triptych-top-header .fashion-triptych-title {
+    color: #111111;
+    text-shadow: none;
+  }
+
+  .fashion-triptych-top-header .fashion-triptych-title .title-red {
+    color: #ba1b28;
+  }
+
+  .student-life-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .fashion-triptych-overlay {
+    display: none !important;
+  }
+
+  .fashion-triptych-top-header {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: clamp(32px, 4.5vw, 56px) clamp(20px, 5vw, 64px) clamp(18px, 2.5vw, 28px);
+    background: #ffffff;
+  }
+
+  .fashion-triptych-top-header .fashion-triptych-kicker {
+    color: #ba1b28;
+    margin-bottom: 6px;
+  }
+
+  .fashion-triptych-top-header .fashion-triptych-title {
+    color: #111111;
+    text-shadow: none;
+  }
+
+  .fashion-triptych-top-header .fashion-triptych-title .title-red {
+    color: #ba1b28;
+  }
+
+  .student-life-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+.facilities-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+  margin-top: clamp(28px, 3.6vw, 48px);
+}
+
+.facilities-detail-card {
+  padding: clamp(20px, 2.4vw, 28px);
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 14% 96%, rgba(186, 27, 40, 0.28) 0%, transparent 62%),
+    linear-gradient(155deg, #121216 0%, #0b0b0e 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.18);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+}
+
+.facilities-detail-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 77, 90, 0.42);
+}
+
+.facilities-detail-kicker {
+  display: inline-block;
+  margin-bottom: 8px;
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #ffb24d;
+}
+
+.facilities-detail-card h3 {
+  margin: 0 0 16px;
+  font-family: var(--font-heading);
+  font-size: clamp(1.05rem, 1.35vw, 1.25rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.facilities-detail-card ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.facilities-detail-card li {
+  position: relative;
+  padding-left: 14px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.facilities-detail-card li::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ff4d5a;
+}
+
+.facilities-detail-card li strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+@media (max-width: 1024px) {
+
+  /* 4-column responsive Student Life image title cards */
+  .fashion-triptych-overlay {
+    display: none !important;
+  }
+
+  .fashion-triptych-top-header {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: clamp(32px, 4.5vw, 56px) clamp(20px, 5vw, 64px) clamp(18px, 2.5vw, 28px);
+    background: #ffffff;
+  }
+
+  .fashion-triptych-top-header .fashion-triptych-kicker {
+    color: #ba1b28;
+    margin-bottom: 6px;
+  }
+
+  .fashion-triptych-top-header .fashion-triptych-title {
+    color: #111111;
+    text-shadow: none;
+  }
+
+  .fashion-triptych-top-header .fashion-triptych-title .title-red {
+    color: #ba1b28;
+  }
+
+  .student-life-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: clamp(14px, 1.6vw, 22px) !important;
+  }
+
+  @media (max-width: 1100px) {
+    .fashion-triptych-overlay {
+      display: none !important;
+    }
+
+    .fashion-triptych-top-header {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: clamp(32px, 4.5vw, 56px) clamp(20px, 5vw, 64px) clamp(18px, 2.5vw, 28px);
+      background: #ffffff;
+    }
+
+    .fashion-triptych-top-header .fashion-triptych-kicker {
+      color: #ba1b28;
+      margin-bottom: 6px;
+    }
+
+    .fashion-triptych-top-header .fashion-triptych-title {
+      color: #111111;
+      text-shadow: none;
+    }
+
+    .fashion-triptych-top-header .fashion-triptych-title .title-red {
+      color: #ba1b28;
+    }
+
+    .student-life-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .fashion-triptych-overlay {
+      display: none !important;
+    }
+
+    .fashion-triptych-top-header {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: clamp(32px, 4.5vw, 56px) clamp(20px, 5vw, 64px) clamp(18px, 2.5vw, 28px);
+      background: #ffffff;
+    }
+
+    .fashion-triptych-top-header .fashion-triptych-kicker {
+      color: #ba1b28;
+      margin-bottom: 6px;
+    }
+
+    .fashion-triptych-top-header .fashion-triptych-title {
+      color: #111111;
+      text-shadow: none;
+    }
+
+    .fashion-triptych-top-header .fashion-triptych-title .title-red {
+      color: #ba1b28;
+    }
+
+    .student-life-grid {
+      grid-template-columns: 1fr !important;
+    }
+  }
+
+  .facilities-detail-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .facilities-detail-card:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 680px) {
+
+  /* 4-column responsive Student Life image title cards */
+  .fashion-triptych-overlay {
+    display: none !important;
+  }
+
+  .fashion-triptych-top-header {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: clamp(32px, 4.5vw, 56px) clamp(20px, 5vw, 64px) clamp(18px, 2.5vw, 28px);
+    background: #ffffff;
+  }
+
+  .fashion-triptych-top-header .fashion-triptych-kicker {
+    color: #ba1b28;
+    margin-bottom: 6px;
+  }
+
+  .fashion-triptych-top-header .fashion-triptych-title {
+    color: #111111;
+    text-shadow: none;
+  }
+
+  .fashion-triptych-top-header .fashion-triptych-title .title-red {
+    color: #ba1b28;
+  }
+
+  .student-life-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: clamp(14px, 1.6vw, 22px) !important;
+  }
+
+  @media (max-width: 1100px) {
+    .fashion-triptych-overlay {
+      display: none !important;
+    }
+
+    .fashion-triptych-top-header {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: clamp(32px, 4.5vw, 56px) clamp(20px, 5vw, 64px) clamp(18px, 2.5vw, 28px);
+      background: #ffffff;
+    }
+
+    .fashion-triptych-top-header .fashion-triptych-kicker {
+      color: #ba1b28;
+      margin-bottom: 6px;
+    }
+
+    .fashion-triptych-top-header .fashion-triptych-title {
+      color: #111111;
+      text-shadow: none;
+    }
+
+    .fashion-triptych-top-header .fashion-triptych-title .title-red {
+      color: #ba1b28;
+    }
+
+    .student-life-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .fashion-triptych-overlay {
+      display: none !important;
+    }
+
+    .fashion-triptych-top-header {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: clamp(32px, 4.5vw, 56px) clamp(20px, 5vw, 64px) clamp(18px, 2.5vw, 28px);
+      background: #ffffff;
+    }
+
+    .fashion-triptych-top-header .fashion-triptych-kicker {
+      color: #ba1b28;
+      margin-bottom: 6px;
+    }
+
+    .fashion-triptych-top-header .fashion-triptych-title {
+      color: #111111;
+      text-shadow: none;
+    }
+
+    .fashion-triptych-top-header .fashion-triptych-title .title-red {
+      color: #ba1b28;
+    }
+
+    .student-life-grid {
+      grid-template-columns: 1fr !important;
+    }
+  }
+
+  .facilities-detail-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .facilities-detail-card {
+    padding: 20px 18px;
+  }
+}
+
+/* Smooth staggered text animations for Honours & Milestones / Testimonials cards */
+@keyframes tstTextCascade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.tst-card.is-active .tst-kicker,
+.tst-card.is-active .tst-index {
+  animation: tstTextCascade 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+}
+
+.tst-card.is-active .tst-name {
+  animation: tstTextCascade 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+}
+
+.tst-card.is-active .tst-role {
+  animation: tstTextCascade 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+}
+
+.tst-card.is-active .tst-meta,
+.tst-card.is-active .tst-brand {
+  animation: tstTextCascade 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+}
+
+.tst-card.is-active .tst-quote>p:first-child {
+  animation: tstTextCascade 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+.tst-card.is-active .tst-quote>p:nth-child(2) {
+  animation: tstTextCascade 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .tst-card.is-active .tst-kicker,
+  .tst-card.is-active .tst-index,
+  .tst-card.is-active .tst-name,
+  .tst-card.is-active .tst-role,
+  .tst-card.is-active .tst-meta,
+  .tst-card.is-active .tst-brand,
+  .tst-card.is-active .tst-quote>p {
+    animation: none !important;
+  }
+}
+
+/* Desktop hover clearance so lifted titles sit cleanly above the course card */
+@media (min-width: 769px) {
+  .has-school-drawer:hover .avi-pillars-inner {
+    transform: translate3d(0, -420px, 0) !important;
+  }
+
+  .has-school-drawer:hover .fashion-triptych-overlay {
+    transform: translate3d(0, -340px, 0) !important;
+    background: transparent !important;
+  }
+
+  .has-school-drawer:not(:hover) .school-overlay-drawer {
+    display: none !important;
+  }
+
+  .has-school-drawer:hover .school-overlay-drawer {
+    display: flex !important;
+  }
+}
+
+/* ================= DETAILED CAMPUS & FACILITIES BREAKDOWN ================= */
+/* 4-column responsive Student Life image title cards */
+.fashion-triptych-overlay {
+  display: none !important;
+}
+
+.fashion-triptych-top-header {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(32px, 4.5vw, 56px) clamp(20px, 5vw, 64px) clamp(18px, 2.5vw, 28px);
+  background: #ffffff;
+}
+
+.fashion-triptych-top-header .fashion-triptych-kicker {
+  color: #ba1b28;
+  margin-bottom: 6px;
+}
+
+.fashion-triptych-top-header .fashion-triptych-title {
+  color: #111111;
+  text-shadow: none;
+}
+
+.fashion-triptych-top-header .fashion-triptych-title .title-red {
+  color: #ba1b28;
+}
+
+.student-life-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: clamp(14px, 1.6vw, 22px) !important;
+}
+
+@media (max-width: 1100px) {
+  .fashion-triptych-overlay {
+    display: none !important;
+  }
+
+  .fashion-triptych-top-header {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: clamp(32px, 4.5vw, 56px) clamp(20px, 5vw, 64px) clamp(18px, 2.5vw, 28px);
+    background: #ffffff;
+  }
+
+  .fashion-triptych-top-header .fashion-triptych-kicker {
+    color: #ba1b28;
+    margin-bottom: 6px;
+  }
+
+  .fashion-triptych-top-header .fashion-triptych-title {
+    color: #111111;
+    text-shadow: none;
+  }
+
+  .fashion-triptych-top-header .fashion-triptych-title .title-red {
+    color: #ba1b28;
+  }
+
+  .student-life-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .fashion-triptych-overlay {
+    display: none !important;
+  }
+
+  .fashion-triptych-top-header {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: clamp(32px, 4.5vw, 56px) clamp(20px, 5vw, 64px) clamp(18px, 2.5vw, 28px);
+    background: #ffffff;
+  }
+
+  .fashion-triptych-top-header .fashion-triptych-kicker {
+    color: #ba1b28;
+    margin-bottom: 6px;
+  }
+
+  .fashion-triptych-top-header .fashion-triptych-title {
+    color: #111111;
+    text-shadow: none;
+  }
+
+  .fashion-triptych-top-header .fashion-triptych-title .title-red {
+    color: #ba1b28;
+  }
+
+  .student-life-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+.facilities-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+  margin-top: clamp(28px, 3.6vw, 48px);
+}
+
+.facilities-detail-card {
+  padding: clamp(20px, 2.4vw, 28px);
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 14% 96%, rgba(186, 27, 40, 0.28) 0%, transparent 62%),
+    linear-gradient(155deg, #121216 0%, #0b0b0e 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.18);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+}
+
+.facilities-detail-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 77, 90, 0.42);
+}
+
+.facilities-detail-kicker {
+  display: inline-block;
+  margin-bottom: 8px;
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #ffb24d;
+}
+
+.facilities-detail-card h3 {
+  margin: 0 0 16px;
+  font-family: var(--font-heading);
+  font-size: clamp(1.05rem, 1.35vw, 1.25rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.facilities-detail-card ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.facilities-detail-card li {
+  position: relative;
+  padding-left: 14px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.facilities-detail-card li::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ff4d5a;
+}
+
+.facilities-detail-card li strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+@media (max-width: 1024px) {
+
+  /* 4-column responsive Student Life image title cards */
+  .fashion-triptych-overlay {
+    display: none !important;
+  }
+
+  .fashion-triptych-top-header {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: clamp(32px, 4.5vw, 56px) clamp(20px, 5vw, 64px) clamp(18px, 2.5vw, 28px);
+    background: #ffffff;
+  }
+
+  .fashion-triptych-top-header .fashion-triptych-kicker {
+    color: #ba1b28;
+    margin-bottom: 6px;
+  }
+
+  .fashion-triptych-top-header .fashion-triptych-title {
+    color: #111111;
+    text-shadow: none;
+  }
+
+  .fashion-triptych-top-header .fashion-triptych-title .title-red {
+    color: #ba1b28;
+  }
+
+  .student-life-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: clamp(14px, 1.6vw, 22px) !important;
+  }
+
+  @media (max-width: 1100px) {
+    .fashion-triptych-overlay {
+      display: none !important;
+    }
+
+    .fashion-triptych-top-header {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: clamp(32px, 4.5vw, 56px) clamp(20px, 5vw, 64px) clamp(18px, 2.5vw, 28px);
+      background: #ffffff;
+    }
+
+    .fashion-triptych-top-header .fashion-triptych-kicker {
+      color: #ba1b28;
+      margin-bottom: 6px;
+    }
+
+    .fashion-triptych-top-header .fashion-triptych-title {
+      color: #111111;
+      text-shadow: none;
+    }
+
+    .fashion-triptych-top-header .fashion-triptych-title .title-red {
+      color: #ba1b28;
+    }
+
+    .student-life-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .fashion-triptych-overlay {
+      display: none !important;
+    }
+
+    .fashion-triptych-top-header {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: clamp(32px, 4.5vw, 56px) clamp(20px, 5vw, 64px) clamp(18px, 2.5vw, 28px);
+      background: #ffffff;
+    }
+
+    .fashion-triptych-top-header .fashion-triptych-kicker {
+      color: #ba1b28;
+      margin-bottom: 6px;
+    }
+
+    .fashion-triptych-top-header .fashion-triptych-title {
+      color: #111111;
+      text-shadow: none;
+    }
+
+    .fashion-triptych-top-header .fashion-triptych-title .title-red {
+      color: #ba1b28;
+    }
+
+    .student-life-grid {
+      grid-template-columns: 1fr !important;
+    }
+  }
+
+  .facilities-detail-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .facilities-detail-card:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 680px) {
+
+  /* 4-column responsive Student Life image title cards */
+  .fashion-triptych-overlay {
+    display: none !important;
+  }
+
+  .fashion-triptych-top-header {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: clamp(32px, 4.5vw, 56px) clamp(20px, 5vw, 64px) clamp(18px, 2.5vw, 28px);
+    background: #ffffff;
+  }
+
+  .fashion-triptych-top-header .fashion-triptych-kicker {
+    color: #ba1b28;
+    margin-bottom: 6px;
+  }
+
+  .fashion-triptych-top-header .fashion-triptych-title {
+    color: #111111;
+    text-shadow: none;
+  }
+
+  .fashion-triptych-top-header .fashion-triptych-title .title-red {
+    color: #ba1b28;
+  }
+
+  .student-life-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: clamp(14px, 1.6vw, 22px) !important;
+  }
+
+  @media (max-width: 1100px) {
+    .fashion-triptych-overlay {
+      display: none !important;
+    }
+
+    .fashion-triptych-top-header {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: clamp(32px, 4.5vw, 56px) clamp(20px, 5vw, 64px) clamp(18px, 2.5vw, 28px);
+      background: #ffffff;
+    }
+
+    .fashion-triptych-top-header .fashion-triptych-kicker {
+      color: #ba1b28;
+      margin-bottom: 6px;
+    }
+
+    .fashion-triptych-top-header .fashion-triptych-title {
+      color: #111111;
+      text-shadow: none;
+    }
+
+    .fashion-triptych-top-header .fashion-triptych-title .title-red {
+      color: #ba1b28;
+    }
+
+    .student-life-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .fashion-triptych-overlay {
+      display: none !important;
+    }
+
+    .fashion-triptych-top-header {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: clamp(32px, 4.5vw, 56px) clamp(20px, 5vw, 64px) clamp(18px, 2.5vw, 28px);
+      background: #ffffff;
+    }
+
+    .fashion-triptych-top-header .fashion-triptych-kicker {
+      color: #ba1b28;
+      margin-bottom: 6px;
+    }
+
+    .fashion-triptych-top-header .fashion-triptych-title {
+      color: #111111;
+      text-shadow: none;
+    }
+
+    .fashion-triptych-top-header .fashion-triptych-title .title-red {
+      color: #ba1b28;
+    }
+
+    .student-life-grid {
+      grid-template-columns: 1fr !important;
+    }
+  }
+
+  .facilities-detail-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .facilities-detail-card {
+    padding: 20px 18px;
+  }
+}
+
+/* Smooth staggered text animations for Honours & Milestones / Testimonials cards */
+@keyframes tstTextCascade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.tst-card.is-active .tst-kicker,
+.tst-card.is-active .tst-index {
+  animation: tstTextCascade 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+}
+
+.tst-card.is-active .tst-name {
+  animation: tstTextCascade 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+}
+
+.tst-card.is-active .tst-role {
+  animation: tstTextCascade 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+}
+
+.tst-card.is-active .tst-meta,
+.tst-card.is-active .tst-brand {
+  animation: tstTextCascade 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+}
+
+.tst-card.is-active .tst-quote>p:first-child {
+  animation: tstTextCascade 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+.tst-card.is-active .tst-quote>p:nth-child(2) {
+  animation: tstTextCascade 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .tst-card.is-active .tst-kicker,
+  .tst-card.is-active .tst-index,
+  .tst-card.is-active .tst-name,
+  .tst-card.is-active .tst-role,
+  .tst-card.is-active .tst-meta,
+  .tst-card.is-active .tst-brand,
+  .tst-card.is-active .tst-quote>p {
+    animation: none !important;
+  }
+}
+
 
 /* Compact career opportunity cards inside horizontal scroll panels */
 .hscroll-panel {
@@ -6546,6 +7723,322 @@
   }
 }
 
+/* Single-screen School of Fashion: full-width white header + 3-column carousel */
+#fashion-couture.fashion-triptych-section {
+  background: #ffffff !important;
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100dvh !important;
+  min-height: 540px !important;
+  overflow: hidden !important;
+}
+
+#fashion-couture .fashion-triptych-top-header {
+  position: relative !important;
+  z-index: 6 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  flex-shrink: 0 !important;
+  background: #ffffff !important;
+  padding: clamp(42px, 5vw, 68px) clamp(20px, 4vw, 56px) clamp(32px, 4vw, 52px) !important;
+}
+
+#fashion-couture .fashion-triptych-grid {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  height: auto !important;
+}
+
+#fashion-couture .fashion-triptych-panel {
+  aspect-ratio: auto !important;
+  height: 100% !important;
+}
+
+@media (max-width: 768px) {
+  #fashion-couture.fashion-triptych-section {
+    height: auto !important;
+    min-height: 0 !important;
+  }
+
+  #fashion-couture .fashion-triptych-panel:first-child {
+    aspect-ratio: 4 / 3.8 !important;
+  }
+
+  #fashion-couture .fashion-triptych-panel:not(:first-child) {
+    aspect-ratio: 1 / 1.15 !important;
+  }
+}
+
+/* ================= UNIFIED SIDE-BY-SIDE DUAL FEATURE SECTION ================= */
+.dual-feature-section {
+  position: relative;
+  z-index: 24;
+  background: #09090b;
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.dual-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  min-height: 100dvh;
+}
+
+.dual-feature-panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+  align-items: end;
+  gap: 16px;
+  padding: clamp(32px, 4vw, 56px) clamp(20px, 3vw, 40px) 0;
+  overflow: hidden;
+}
+
+.dual-feature-panel.is-aviation {
+  order: 1;
+  background: transparent;
+  border-right: none !important;
+  border-bottom: none !important;
+}
+
+.dual-feature-panel.is-fashion {
+  order: -1;
+  background: transparent;
+}
+
+.dual-feature-panel.is-fashion .dual-feature-media {
+  order: -1;
+  align-self: start;
+  justify-content: flex-start;
+  margin-top: 0;
+}
+
+.dual-feature-panel.is-fashion .dual-feature-content {
+  align-self: end;
+  align-items: flex-end;
+  text-align: right;
+  padding-bottom: clamp(24px, 3.5vw, 48px);
+}
+
+.dual-feature-panel.is-aviation .dual-feature-content {
+  align-self: start;
+  align-items: flex-start;
+  text-align: left;
+  padding-top: clamp(12px, 2vw, 24px);
+}
+
+.dual-feature-panel.is-aviation .dual-feature-media {
+  order: 0;
+  align-self: end;
+  justify-content: flex-end;
+}
+
+@media (max-width: 980px) {
+
+  .dual-feature-panel.is-fashion .dual-feature-media,
+  .dual-feature-panel.is-aviation .dual-feature-media {
+    order: 0;
+    align-self: center;
+    justify-content: center;
+  }
+
+  .dual-feature-panel.is-fashion .dual-feature-content,
+  .dual-feature-panel.is-aviation .dual-feature-content {
+    align-self: stretch;
+    align-items: flex-start;
+    text-align: left;
+  }
+}
+
+.dual-feature-section {
+  background:
+    radial-gradient(circle at 18% 22%, rgba(186, 27, 40, 0.48) 0%, rgba(186, 27, 40, 0.12) 34%, transparent 56%),
+    radial-gradient(circle at 82% 24%, rgba(255, 178, 77, 0.34) 0%, rgba(216, 92, 46, 0.14) 34%, transparent 58%),
+    linear-gradient(160deg, #0d0b0d 0%, #09090b 100%) !important;
+}
+
+.dual-feature-content {
+  position: relative;
+  z-index: 2;
+  max-width: 540px;
+  min-height: 250px;
+  align-self: center;
+  padding-bottom: clamp(28px, 4vw, 56px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.dual-feature-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(186, 27, 40, 0.16);
+  border: 1px solid rgba(255, 77, 90, 0.32);
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #ff6b76;
+}
+
+.dual-feature-kicker.is-amber {
+  background: rgba(255, 178, 77, 0.14);
+  border-color: rgba(255, 178, 77, 0.34);
+  color: #ffb24d;
+}
+
+.dual-feature-panel.is-aviation::before,
+.dual-feature-panel.is-fashion::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 3;
+}
+
+.dual-feature-panel.is-aviation::before {
+  background: linear-gradient(90deg, #ba1b28 0%, transparent 80%);
+}
+
+.dual-feature-panel.is-fashion::before {
+  background: linear-gradient(90deg, #ffb24d 0%, transparent 80%);
+}
+
+.dual-feature-trio {
+  font-family: var(--font-heading);
+  font-size: clamp(1.9rem, 3.3vw, 3rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+
+.dual-feature-trio .accent-red {
+  color: #ff3b4a;
+}
+
+.dual-feature-title {
+  margin: 0 0 12px;
+  font-family: var(--font-heading);
+  font-size: clamp(1.15rem, 1.8vw, 1.55rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.dual-feature-title.is-lg {
+  font-size: clamp(1.45rem, 2.5vw, 2.25rem);
+  line-height: 1.15;
+}
+
+.accent-amber {
+  color: #ffb24d;
+}
+
+.dual-feature-text {
+  margin: 0 0 22px;
+  font-family: var(--font-body);
+  font-size: clamp(0.88rem, 1vw, 0.98rem);
+  line-height: 1.62;
+  color: rgba(255, 255, 255, 0.78);
+  max-width: 460px;
+}
+
+.dual-feature-cta {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: none;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.dual-feature-cta.is-red {
+  background: linear-gradient(90deg, #ba1b28 0%, #ff2b2b 100%);
+  color: #ffffff;
+  box-shadow: 0 10px 26px rgba(186, 27, 40, 0.34);
+}
+
+.dual-feature-cta.is-amber {
+  background: linear-gradient(90deg, #d85c2e 0%, #ffb24d 100%);
+  color: #140d05;
+  box-shadow: 0 10px 26px rgba(255, 178, 77, 0.28);
+}
+
+.dual-feature-cta:hover {
+  transform: translateY(-2px);
+}
+
+.dual-feature-media {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  margin-top: 0;
+  height: clamp(340px, 52dvh, 520px);
+}
+
+.dual-feature-media img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 18px 18px 0 0;
+  display: block;
+}
+
+.dual-feature-panel.is-aviation .dual-feature-media img,
+.dual-feature-panel.is-fashion .dual-feature-media img {
+  width: auto;
+  max-width: 120%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  border-radius: 0;
+  transform: scale(1.48);
+  transform-origin: center bottom;
+  filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.45));
+}
+
+@media (max-width: 980px) {
+  .dual-feature-grid {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .dual-feature-panel {
+    padding: 36px 20px 0;
+  }
+
+  .dual-feature-panel.is-aviation {
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .dual-feature-media {
+    height: 260px;
+  }
+}
+
 /* Desktop hover clearance so lifted titles sit cleanly above the course card */
 @media (min-width: 769px) {
   .has-school-drawer:hover .avi-pillars-inner {
@@ -6554,38 +8047,3246 @@
 
   .has-school-drawer:hover .fashion-triptych-overlay {
     transform: translate3d(0, -340px, 0) !important;
+    background: transparent !important;
   }
 
   .has-school-drawer:not(:hover) .school-overlay-drawer {
-    opacity: 0 !important;
-    visibility: hidden !important;
-    pointer-events: none !important;
+    display: none !important;
+  }
+
+  .has-school-drawer:hover .school-overlay-drawer {
+    display: flex !important;
   }
 }
 
-/* Slightly smaller Patronized by heading & logos */
-.patrons-title {
-  font-size: clamp(1.35rem, 2.2vw, 2rem) !important;
+/* ================= DETAILED CAMPUS & FACILITIES BREAKDOWN ================= */
+/* 4-column responsive Student Life image title cards */
+.fashion-triptych-overlay {
+  display: none !important;
 }
 
-.patron-logo img {
-  max-height: clamp(64px, 7.5vw, 96px) !important;
+.fashion-triptych-top-header {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(32px, 4.5vw, 56px) clamp(20px, 5vw, 64px) clamp(18px, 2.5vw, 28px);
+  background: #ffffff;
+}
+
+.fashion-triptych-top-header .fashion-triptych-kicker {
+  color: #ba1b28;
+  margin-bottom: 6px;
+}
+
+.fashion-triptych-top-header .fashion-triptych-title {
+  color: #111111;
+  text-shadow: none;
+}
+
+.fashion-triptych-top-header .fashion-triptych-title .title-red {
+  color: #ba1b28;
+}
+
+.student-life-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: clamp(14px, 1.6vw, 22px) !important;
+}
+
+@media (max-width: 1100px) {
+  .fashion-triptych-overlay {
+    display: none !important;
+  }
+
+  .fashion-triptych-top-header {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: clamp(32px, 4.5vw, 56px) clamp(20px, 5vw, 64px) clamp(18px, 2.5vw, 28px);
+    background: #ffffff;
+  }
+
+  .fashion-triptych-top-header .fashion-triptych-kicker {
+    color: #ba1b28;
+    margin-bottom: 6px;
+  }
+
+  .fashion-triptych-top-header .fashion-triptych-title {
+    color: #111111;
+    text-shadow: none;
+  }
+
+  .fashion-triptych-top-header .fashion-triptych-title .title-red {
+    color: #ba1b28;
+  }
+
+  .student-life-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .fashion-triptych-overlay {
+    display: none !important;
+  }
+
+  .fashion-triptych-top-header {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: clamp(32px, 4.5vw, 56px) clamp(20px, 5vw, 64px) clamp(18px, 2.5vw, 28px);
+    background: #ffffff;
+  }
+
+  .fashion-triptych-top-header .fashion-triptych-kicker {
+    color: #ba1b28;
+    margin-bottom: 6px;
+  }
+
+  .fashion-triptych-top-header .fashion-triptych-title {
+    color: #111111;
+    text-shadow: none;
+  }
+
+  .fashion-triptych-top-header .fashion-triptych-title .title-red {
+    color: #ba1b28;
+  }
+
+  .student-life-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+.facilities-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+  margin-top: clamp(28px, 3.6vw, 48px);
+}
+
+.facilities-detail-card {
+  padding: clamp(20px, 2.4vw, 28px);
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 14% 96%, rgba(186, 27, 40, 0.28) 0%, transparent 62%),
+    linear-gradient(155deg, #121216 0%, #0b0b0e 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.18);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+}
+
+.facilities-detail-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 77, 90, 0.42);
+}
+
+.facilities-detail-kicker {
+  display: inline-block;
+  margin-bottom: 8px;
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #ffb24d;
+}
+
+.facilities-detail-card h3 {
+  margin: 0 0 16px;
+  font-family: var(--font-heading);
+  font-size: clamp(1.05rem, 1.35vw, 1.25rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.facilities-detail-card ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.facilities-detail-card li {
+  position: relative;
+  padding-left: 14px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.facilities-detail-card li::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ff4d5a;
+}
+
+.facilities-detail-card li strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+@media (max-width: 1024px) {
+
+  /* 4-column responsive Student Life image title cards */
+  .fashion-triptych-overlay {
+    display: none !important;
+  }
+
+  .fashion-triptych-top-header {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: clamp(32px, 4.5vw, 56px) clamp(20px, 5vw, 64px) clamp(18px, 2.5vw, 28px);
+    background: #ffffff;
+  }
+
+  .fashion-triptych-top-header .fashion-triptych-kicker {
+    color: #ba1b28;
+    margin-bottom: 6px;
+  }
+
+  .fashion-triptych-top-header .fashion-triptych-title {
+    color: #111111;
+    text-shadow: none;
+  }
+
+  .fashion-triptych-top-header .fashion-triptych-title .title-red {
+    color: #ba1b28;
+  }
+
+  .student-life-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: clamp(14px, 1.6vw, 22px) !important;
+  }
+
+  @media (max-width: 1100px) {
+    .fashion-triptych-overlay {
+      display: none !important;
+    }
+
+    .fashion-triptych-top-header {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: clamp(32px, 4.5vw, 56px) clamp(20px, 5vw, 64px) clamp(18px, 2.5vw, 28px);
+      background: #ffffff;
+    }
+
+    .fashion-triptych-top-header .fashion-triptych-kicker {
+      color: #ba1b28;
+      margin-bottom: 6px;
+    }
+
+    .fashion-triptych-top-header .fashion-triptych-title {
+      color: #111111;
+      text-shadow: none;
+    }
+
+    .fashion-triptych-top-header .fashion-triptych-title .title-red {
+      color: #ba1b28;
+    }
+
+    .student-life-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .fashion-triptych-overlay {
+      display: none !important;
+    }
+
+    .fashion-triptych-top-header {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: clamp(32px, 4.5vw, 56px) clamp(20px, 5vw, 64px) clamp(18px, 2.5vw, 28px);
+      background: #ffffff;
+    }
+
+    .fashion-triptych-top-header .fashion-triptych-kicker {
+      color: #ba1b28;
+      margin-bottom: 6px;
+    }
+
+    .fashion-triptych-top-header .fashion-triptych-title {
+      color: #111111;
+      text-shadow: none;
+    }
+
+    .fashion-triptych-top-header .fashion-triptych-title .title-red {
+      color: #ba1b28;
+    }
+
+    .student-life-grid {
+      grid-template-columns: 1fr !important;
+    }
+  }
+
+  .facilities-detail-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .facilities-detail-card:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 680px) {
+
+  /* 4-column responsive Student Life image title cards */
+  .fashion-triptych-overlay {
+    display: none !important;
+  }
+
+  .fashion-triptych-top-header {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: clamp(32px, 4.5vw, 56px) clamp(20px, 5vw, 64px) clamp(18px, 2.5vw, 28px);
+    background: #ffffff;
+  }
+
+  .fashion-triptych-top-header .fashion-triptych-kicker {
+    color: #ba1b28;
+    margin-bottom: 6px;
+  }
+
+  .fashion-triptych-top-header .fashion-triptych-title {
+    color: #111111;
+    text-shadow: none;
+  }
+
+  .fashion-triptych-top-header .fashion-triptych-title .title-red {
+    color: #ba1b28;
+  }
+
+  .student-life-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: clamp(14px, 1.6vw, 22px) !important;
+  }
+
+  @media (max-width: 1100px) {
+    .fashion-triptych-overlay {
+      display: none !important;
+    }
+
+    .fashion-triptych-top-header {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: clamp(32px, 4.5vw, 56px) clamp(20px, 5vw, 64px) clamp(18px, 2.5vw, 28px);
+      background: #ffffff;
+    }
+
+    .fashion-triptych-top-header .fashion-triptych-kicker {
+      color: #ba1b28;
+      margin-bottom: 6px;
+    }
+
+    .fashion-triptych-top-header .fashion-triptych-title {
+      color: #111111;
+      text-shadow: none;
+    }
+
+    .fashion-triptych-top-header .fashion-triptych-title .title-red {
+      color: #ba1b28;
+    }
+
+    .student-life-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .fashion-triptych-overlay {
+      display: none !important;
+    }
+
+    .fashion-triptych-top-header {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: clamp(32px, 4.5vw, 56px) clamp(20px, 5vw, 64px) clamp(18px, 2.5vw, 28px);
+      background: #ffffff;
+    }
+
+    .fashion-triptych-top-header .fashion-triptych-kicker {
+      color: #ba1b28;
+      margin-bottom: 6px;
+    }
+
+    .fashion-triptych-top-header .fashion-triptych-title {
+      color: #111111;
+      text-shadow: none;
+    }
+
+    .fashion-triptych-top-header .fashion-triptych-title .title-red {
+      color: #ba1b28;
+    }
+
+    .student-life-grid {
+      grid-template-columns: 1fr !important;
+    }
+  }
+
+  .facilities-detail-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .facilities-detail-card {
+    padding: 20px 18px;
+  }
+}
+
+/* Smooth staggered text animations for Honours & Milestones / Testimonials cards */
+@keyframes tstTextCascade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.tst-card.is-active .tst-kicker,
+.tst-card.is-active .tst-index {
+  animation: tstTextCascade 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+}
+
+.tst-card.is-active .tst-name {
+  animation: tstTextCascade 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+}
+
+.tst-card.is-active .tst-role {
+  animation: tstTextCascade 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+}
+
+.tst-card.is-active .tst-meta,
+.tst-card.is-active .tst-brand {
+  animation: tstTextCascade 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+}
+
+.tst-card.is-active .tst-quote>p:first-child {
+  animation: tstTextCascade 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+.tst-card.is-active .tst-quote>p:nth-child(2) {
+  animation: tstTextCascade 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .tst-card.is-active .tst-kicker,
+  .tst-card.is-active .tst-index,
+  .tst-card.is-active .tst-name,
+  .tst-card.is-active .tst-role,
+  .tst-card.is-active .tst-meta,
+  .tst-card.is-active .tst-brand,
+  .tst-card.is-active .tst-quote>p {
+    animation: none !important;
+  }
+}
+
+
+/* Desktop hover clearance so lifted titles sit cleanly above the course card */
+@media (min-width: 769px) {
+  .has-school-drawer:hover .avi-pillars-inner {
+    transform: translate3d(0, -420px, 0) !important;
+  }
+
+  .has-school-drawer:hover .fashion-triptych-overlay {
+    transform: translate3d(0, -340px, 0) !important;
+    background: transparent !important;
+  }
+
+  .has-school-drawer:not(:hover) .school-overlay-drawer {
+    display: none !important;
+  }
+
+  .has-school-drawer:hover .school-overlay-drawer {
+    display: flex !important;
+  }
+}
+
+/* ================= DETAILED CAMPUS & FACILITIES BREAKDOWN ================= */
+/* 4-column responsive Student Life image title cards */
+.fashion-triptych-overlay {
+  display: none !important;
+}
+
+.fashion-triptych-top-header {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(32px, 4.5vw, 56px) clamp(20px, 5vw, 64px) clamp(18px, 2.5vw, 28px);
+  background: #ffffff;
+}
+
+.fashion-triptych-top-header .fashion-triptych-kicker {
+  color: #ba1b28;
+  margin-bottom: 6px;
+}
+
+.fashion-triptych-top-header .fashion-triptych-title {
+  color: #111111;
+  text-shadow: none;
+}
+
+.fashion-triptych-top-header .fashion-triptych-title .title-red {
+  color: #ba1b28;
+}
+
+.student-life-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: clamp(14px, 1.6vw, 22px) !important;
+}
+
+@media (max-width: 1100px) {
+  .fashion-triptych-overlay {
+    display: none !important;
+  }
+
+  .fashion-triptych-top-header {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: clamp(32px, 4.5vw, 56px) clamp(20px, 5vw, 64px) clamp(18px, 2.5vw, 28px);
+    background: #ffffff;
+  }
+
+  .fashion-triptych-top-header .fashion-triptych-kicker {
+    color: #ba1b28;
+    margin-bottom: 6px;
+  }
+
+  .fashion-triptych-top-header .fashion-triptych-title {
+    color: #111111;
+    text-shadow: none;
+  }
+
+  .fashion-triptych-top-header .fashion-triptych-title .title-red {
+    color: #ba1b28;
+  }
+
+  .student-life-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .fashion-triptych-overlay {
+    display: none !important;
+  }
+
+  .fashion-triptych-top-header {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: clamp(32px, 4.5vw, 56px) clamp(20px, 5vw, 64px) clamp(18px, 2.5vw, 28px);
+    background: #ffffff;
+  }
+
+  .fashion-triptych-top-header .fashion-triptych-kicker {
+    color: #ba1b28;
+    margin-bottom: 6px;
+  }
+
+  .fashion-triptych-top-header .fashion-triptych-title {
+    color: #111111;
+    text-shadow: none;
+  }
+
+  .fashion-triptych-top-header .fashion-triptych-title .title-red {
+    color: #ba1b28;
+  }
+
+  .student-life-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+.facilities-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+  margin-top: clamp(28px, 3.6vw, 48px);
+}
+
+.facilities-detail-card {
+  padding: clamp(20px, 2.4vw, 28px);
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 14% 96%, rgba(186, 27, 40, 0.28) 0%, transparent 62%),
+    linear-gradient(155deg, #121216 0%, #0b0b0e 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.18);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+}
+
+.facilities-detail-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 77, 90, 0.42);
+}
+
+.facilities-detail-kicker {
+  display: inline-block;
+  margin-bottom: 8px;
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #ffb24d;
+}
+
+.facilities-detail-card h3 {
+  margin: 0 0 16px;
+  font-family: var(--font-heading);
+  font-size: clamp(1.05rem, 1.35vw, 1.25rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.facilities-detail-card ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.facilities-detail-card li {
+  position: relative;
+  padding-left: 14px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.facilities-detail-card li::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ff4d5a;
+}
+
+.facilities-detail-card li strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+@media (max-width: 1024px) {
+
+  /* 4-column responsive Student Life image title cards */
+  .fashion-triptych-overlay {
+    display: none !important;
+  }
+
+  .fashion-triptych-top-header {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: clamp(32px, 4.5vw, 56px) clamp(20px, 5vw, 64px) clamp(18px, 2.5vw, 28px);
+    background: #ffffff;
+  }
+
+  .fashion-triptych-top-header .fashion-triptych-kicker {
+    color: #ba1b28;
+    margin-bottom: 6px;
+  }
+
+  .fashion-triptych-top-header .fashion-triptych-title {
+    color: #111111;
+    text-shadow: none;
+  }
+
+  .fashion-triptych-top-header .fashion-triptych-title .title-red {
+    color: #ba1b28;
+  }
+
+  .student-life-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: clamp(14px, 1.6vw, 22px) !important;
+  }
+
+  @media (max-width: 1100px) {
+    .fashion-triptych-overlay {
+      display: none !important;
+    }
+
+    .fashion-triptych-top-header {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: clamp(32px, 4.5vw, 56px) clamp(20px, 5vw, 64px) clamp(18px, 2.5vw, 28px);
+      background: #ffffff;
+    }
+
+    .fashion-triptych-top-header .fashion-triptych-kicker {
+      color: #ba1b28;
+      margin-bottom: 6px;
+    }
+
+    .fashion-triptych-top-header .fashion-triptych-title {
+      color: #111111;
+      text-shadow: none;
+    }
+
+    .fashion-triptych-top-header .fashion-triptych-title .title-red {
+      color: #ba1b28;
+    }
+
+    .student-life-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .fashion-triptych-overlay {
+      display: none !important;
+    }
+
+    .fashion-triptych-top-header {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: clamp(32px, 4.5vw, 56px) clamp(20px, 5vw, 64px) clamp(18px, 2.5vw, 28px);
+      background: #ffffff;
+    }
+
+    .fashion-triptych-top-header .fashion-triptych-kicker {
+      color: #ba1b28;
+      margin-bottom: 6px;
+    }
+
+    .fashion-triptych-top-header .fashion-triptych-title {
+      color: #111111;
+      text-shadow: none;
+    }
+
+    .fashion-triptych-top-header .fashion-triptych-title .title-red {
+      color: #ba1b28;
+    }
+
+    .student-life-grid {
+      grid-template-columns: 1fr !important;
+    }
+  }
+
+  .facilities-detail-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .facilities-detail-card:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 680px) {
+
+  /* 4-column responsive Student Life image title cards */
+  .fashion-triptych-overlay {
+    display: none !important;
+  }
+
+  .fashion-triptych-top-header {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: clamp(32px, 4.5vw, 56px) clamp(20px, 5vw, 64px) clamp(18px, 2.5vw, 28px);
+    background: #ffffff;
+  }
+
+  .fashion-triptych-top-header .fashion-triptych-kicker {
+    color: #ba1b28;
+    margin-bottom: 6px;
+  }
+
+  .fashion-triptych-top-header .fashion-triptych-title {
+    color: #111111;
+    text-shadow: none;
+  }
+
+  .fashion-triptych-top-header .fashion-triptych-title .title-red {
+    color: #ba1b28;
+  }
+
+  .student-life-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: clamp(14px, 1.6vw, 22px) !important;
+  }
+
+  @media (max-width: 1100px) {
+    .fashion-triptych-overlay {
+      display: none !important;
+    }
+
+    .fashion-triptych-top-header {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: clamp(32px, 4.5vw, 56px) clamp(20px, 5vw, 64px) clamp(18px, 2.5vw, 28px);
+      background: #ffffff;
+    }
+
+    .fashion-triptych-top-header .fashion-triptych-kicker {
+      color: #ba1b28;
+      margin-bottom: 6px;
+    }
+
+    .fashion-triptych-top-header .fashion-triptych-title {
+      color: #111111;
+      text-shadow: none;
+    }
+
+    .fashion-triptych-top-header .fashion-triptych-title .title-red {
+      color: #ba1b28;
+    }
+
+    .student-life-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .fashion-triptych-overlay {
+      display: none !important;
+    }
+
+    .fashion-triptych-top-header {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: clamp(32px, 4.5vw, 56px) clamp(20px, 5vw, 64px) clamp(18px, 2.5vw, 28px);
+      background: #ffffff;
+    }
+
+    .fashion-triptych-top-header .fashion-triptych-kicker {
+      color: #ba1b28;
+      margin-bottom: 6px;
+    }
+
+    .fashion-triptych-top-header .fashion-triptych-title {
+      color: #111111;
+      text-shadow: none;
+    }
+
+    .fashion-triptych-top-header .fashion-triptych-title .title-red {
+      color: #ba1b28;
+    }
+
+    .student-life-grid {
+      grid-template-columns: 1fr !important;
+    }
+  }
+
+  .facilities-detail-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .facilities-detail-card {
+    padding: 20px 18px;
+  }
+}
+
+/* Smooth staggered text animations for Honours & Milestones / Testimonials cards */
+@keyframes tstTextCascade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.tst-card.is-active .tst-kicker,
+.tst-card.is-active .tst-index {
+  animation: tstTextCascade 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+}
+
+.tst-card.is-active .tst-name {
+  animation: tstTextCascade 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+}
+
+.tst-card.is-active .tst-role {
+  animation: tstTextCascade 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+}
+
+.tst-card.is-active .tst-meta,
+.tst-card.is-active .tst-brand {
+  animation: tstTextCascade 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+}
+
+.tst-card.is-active .tst-quote>p:first-child {
+  animation: tstTextCascade 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+.tst-card.is-active .tst-quote>p:nth-child(2) {
+  animation: tstTextCascade 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .tst-card.is-active .tst-kicker,
+  .tst-card.is-active .tst-index,
+  .tst-card.is-active .tst-name,
+  .tst-card.is-active .tst-role,
+  .tst-card.is-active .tst-meta,
+  .tst-card.is-active .tst-brand,
+  .tst-card.is-active .tst-quote>p {
+    animation: none !important;
+  }
+}
+
+/* Single-screen full-width layout for School of Fashion header + 3-column carousel */
+.fashion-triptych-section {
+  height: 100dvh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  background: #ffffff !important;
+}
+
+.fashion-triptych-top-header {
+  width: 100% !important;
+  max-width: 100% !important;
+  flex-shrink: 0 !important;
+  padding: clamp(18px, 2.6vw, 32px) clamp(20px, 5vw, 64px) clamp(12px, 1.8vw, 20px) !important;
+  background: #ffffff !important;
+}
+
+.fashion-triptych-grid {
+  flex: 1 !important;
+  min-height: 0 !important;
+  height: 100% !important;
+}
+
+.fashion-triptych-panel {
+  height: 100% !important;
+  aspect-ratio: auto !important;
+}
+
+@media (max-width: 768px) {
+  .fashion-triptych-section {
+    height: auto !important;
+    min-height: 76dvh !important;
+  }
+
+  .fashion-triptych-panel:first-child {
+    aspect-ratio: 4 / 3.4 !important;
+  }
+
+  .fashion-triptych-panel:not(:first-child) {
+    aspect-ratio: 1 / 1.05 !important;
+  }
+}
+
+/* =========================================================
+   SCHOOL OF FASHION — LINEAR-STYLE HOVER DROPDOWN
+   ========================================================= */
+.school-dd-wrap {
+  position: absolute;
+  bottom: clamp(20px, 4vw, 44px);
+  left: 50%;
+  transform: translateX(-50%) translateY(16px) scale(0.96);
+  z-index: 12;
+  width: min(360px, calc(100% - 32px));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.has-school-drawer:hover .school-dd-wrap,
+.has-school-drawer.is-drawer-open .school-dd-wrap {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+
+.school-dd-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(24, 24, 27, 0.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  color: #f4f4f5;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.25s ease;
+}
+
+.school-dd-trigger:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(30, 30, 34, 0.97);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+.school-dd-menu {
+  width: 100%;
+  padding: 6px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(20, 20, 22, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transform-origin: top center;
+  opacity: 0;
+  transform: translateY(-10px) scale(0.96);
+  transition:
+    opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1) 0.06s,
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0.06s;
+}
+
+.has-school-drawer:hover .school-dd-menu,
+.has-school-drawer.is-drawer-open .school-dd-menu {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.school-dd-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 12px;
+  border-radius: 10px;
+  border: 0;
+  background: transparent;
+  color: #e4e4e7;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 450;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.16s ease,
+    color 0.16s ease;
+}
+
+.has-school-drawer:hover .school-dd-item,
+.has-school-drawer.is-drawer-open .school-dd-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.has-school-drawer:hover .school-dd-item:nth-child(1),
+.has-school-drawer.is-drawer-open .school-dd-item:nth-child(1) {
+  transition-delay: 0.08s;
+}
+
+.has-school-drawer:hover .school-dd-item:nth-child(2),
+.has-school-drawer.is-drawer-open .school-dd-item:nth-child(2) {
+  transition-delay: 0.13s;
+}
+
+.has-school-drawer:hover .school-dd-item:nth-child(3),
+.has-school-drawer.is-drawer-open .school-dd-item:nth-child(3) {
+  transition-delay: 0.18s;
+}
+
+.has-school-drawer:hover .school-dd-item:nth-child(4),
+.has-school-drawer.is-drawer-open .school-dd-item:nth-child(4) {
+  transition-delay: 0.23s;
+}
+
+.school-dd-item:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: #ffffff;
+  transform: translateX(3px);
+}
+
+.school-dd-item.is-active {
+  background: rgba(255, 255, 255, 0.09);
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.school-dd-left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  flex: 1;
+}
+
+.school-dd-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.school-dd-item:hover .school-dd-dot {
+  transform: scale(1.25);
+  box-shadow: 0 0 8px currentColor;
+}
+
+.school-dd-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.school-dd-chevron {
+  color: #a1a1aa;
+  flex-shrink: 0;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+}
+
+.has-school-drawer:hover .school-dd-chevron,
+.has-school-drawer.is-drawer-open .school-dd-chevron {
+  transform: rotate(180deg);
+  color: #f4f4f5;
+}
+
+.school-dd-check {
+  color: #f4f4f5;
+  flex-shrink: 0;
+  animation: dd-check-pop 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes dd-check-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 640px) {
+  .school-dd-wrap {
+    width: calc(100% - 24px);
+    bottom: 16px;
+  }
+
+  .school-dd-trigger,
+  .school-dd-item {
+    font-size: 0.85rem;
+    padding: 10px 12px;
+  }
+}
+
+/* =========================================================
+   PER-IMAGE-CARD HOVER DROPDOWN (SCHOOL OF FASHION)
+   ========================================================= */
+.fashion-triptych-panel {
+  position: relative;
+  overflow: hidden;
+}
+
+.panel-dd-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(14px, 2.4vw, 28px);
+  width: min(320px, calc(100% - 24px));
+  transform: translateX(-50%) translateY(14px) scale(0.96);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 8;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fashion-triptych-panel:hover .panel-dd-wrap,
+.fashion-triptych-panel:focus-within .panel-dd-wrap,
+.fashion-triptych-panel:active .panel-dd-wrap {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+
+.panel-dd-menu {
+  opacity: 0;
+  max-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  overflow: hidden;
+  transform: translateY(-10px) scale(0.96);
+  transform-origin: top center;
+  transition:
+    opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1) 0.06s,
+    max-height 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.04s,
+    padding 0.3s cubic-bezier(0.22, 1, 0.36, 1) 0.04s,
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0.06s;
+}
+
+.fashion-triptych-panel:hover .panel-dd-menu,
+.fashion-triptych-panel:focus-within .panel-dd-menu,
+.fashion-triptych-panel:active .panel-dd-menu {
+  opacity: 1;
+  max-height: 260px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+  transform: translateY(0) scale(1);
+}
+
+.fashion-triptych-panel .school-dd-item {
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.16s ease,
+    color 0.16s ease;
+}
+
+.fashion-triptych-panel:hover .school-dd-item,
+.fashion-triptych-panel:focus-within .school-dd-item,
+.fashion-triptych-panel:active .school-dd-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fashion-triptych-panel:hover .school-dd-item:nth-child(1),
+.fashion-triptych-panel:focus-within .school-dd-item:nth-child(1) {
+  transition-delay: 0.1s;
+}
+
+.fashion-triptych-panel:hover .school-dd-item:nth-child(2),
+.fashion-triptych-panel:focus-within .school-dd-item:nth-child(2) {
+  transition-delay: 0.16s;
+}
+
+.fashion-triptych-panel:hover .school-dd-item:nth-child(3),
+.fashion-triptych-panel:focus-within .school-dd-item:nth-child(3) {
+  transition-delay: 0.22s;
+}
+
+.fashion-triptych-panel:hover .school-dd-chevron,
+.fashion-triptych-panel:focus-within .school-dd-chevron {
+  transform: rotate(180deg);
+  color: #f4f4f5;
+}
+
+.panel-dd-course-name {
+  white-space: normal;
+  line-height: 1.35;
+}
+
+.panel-dd-meta-row {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 14px !important;
+  padding: 8px 12px !important;
+  color: #a1a1aa;
+  font-size: 0.76rem !important;
+  white-space: nowrap;
+}
+
+.panel-dd-meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.panel-dd-meta-chip .school-dd-dot {
+  width: 7px;
+  height: 7px;
+}
+
+.panel-dd-meta-item {
+  color: #a1a1aa;
+  font-size: 0.76rem;
+}
+
+@media (max-width: 768px) {
+  .panel-dd-wrap {
+    width: calc(100% - 20px);
+    bottom: 12px;
+  }
+
+  .panel-dd-trigger,
+  .fashion-triptych-panel .school-dd-item {
+    font-size: 0.82rem;
+    padding: 9px 11px;
+  }
+
+  .panel-dd-meta-item {
+    font-size: 0.78rem;
+  }
+}
+
+/* =========================================================
+   FASHION IMAGE CARDS — FIT FULL SCREEN HEIGHT
+   ========================================================= */
+#fashion-couture.fashion-triptych-section {
+  height: 100dvh !important;
+  min-height: 100dvh !important;
+  max-height: 100dvh !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  background: #ffffff !important;
+}
+
+#fashion-couture .fashion-triptych-top-header {
+  padding: 10px clamp(20px, 5vw, 64px) 10px !important;
+  flex-shrink: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  background: #ffffff !important;
+  line-height: 1.05 !important;
+}
+
+#fashion-couture .fashion-triptych-top-header .fashion-triptych-title {
+  margin-top: 2px !important;
+  margin-bottom: 0 !important;
+}
+
+#fashion-couture .fashion-triptych-grid {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  height: 100% !important;
+  max-height: none !important;
+  width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 0 !important;
+  align-items: stretch !important;
+}
+
+#fashion-couture .fashion-triptych-panel {
+  position: relative !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  aspect-ratio: auto !important;
+  overflow: hidden !important;
+}
+
+#fashion-couture .fashion-triptych-panel .fx-media {
+  position: absolute !important;
+  top: -36px !important;
+  bottom: -36px !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  height: auto !important;
+}
+
+#fashion-couture .fashion-triptych-panel img {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  display: block !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+}
+
+@media (max-width: 768px) {
+  #fashion-couture.fashion-triptych-section {
+    height: auto !important;
+    min-height: 100dvh !important;
+    max-height: none !important;
+  }
+
+  #fashion-couture .fashion-triptych-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  #fashion-couture .fashion-triptych-panel {
+    height: clamp(340px, 50dvh, 520px) !important;
+  }
+}
+
+/* =========================================================
+   DUAL FEATURE SECTION — EXPAND CUTOUT IMAGES
+   ========================================================= */
+#train-fly-excel .dual-feature-visual {
+  display: flex !important;
+  align-items: flex-end !important;
+  justify-content: center !important;
+}
+
+#train-fly-excel .dual-feature-img,
+#train-fly-excel .dual-feature-visual img {
+  width: 100% !important;
+  max-width: min(640px, 100%) !important;
+  height: auto !important;
+  max-height: 92% !important;
+  object-fit: contain !important;
+  transform: scale(1.12);
+  transform-origin: center bottom;
+}
+
+@media (max-width: 768px) {
+
+  #train-fly-excel .dual-feature-img,
+  #train-fly-excel .dual-feature-visual img {
+    max-width: 100% !important;
+    transform: scale(1.04);
+  }
+}
+
+/* =========================================================
+   READINESS SECTION — BALANCED TITLE SPACING
+   ========================================================= */
+.readiness-col-heading {
+  margin-bottom: clamp(28px, 3.5vw, 44px) !important;
+}
+
+.readiness-stats,
+.readiness-card-set {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: clamp(32px, 4vw, 52px) !important;
+}
+
+.readiness-stat {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  padding: 6px 0 !important;
+}
+
+.readiness-stat-row {
+  gap: 16px !important;
+}
+
+.readiness-tag {
+  margin-top: 2px !important;
+}
+
+/* =========================================================
+   SCHOOL OF FASHION — CLEAN TOP TITLE BANNER
+   ========================================================= */
+.fashion-section-banner {
+  width: 100%;
+  background: #ffffff;
+  padding: clamp(44px, 5.5vw, 72px) clamp(20px, 5vw, 64px);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin: 0;
+  border: 0;
+}
+
+.fashion-section-banner-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 3.6vw, 3.1rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: #111315;
+}
+
+.fashion-section-banner-accent {
+  color: #c81e2b;
+}
+
+@media (max-width: 640px) {
+  .fashion-section-banner {
+    padding: 36px 20px;
+  }
+
+  .fashion-section-banner-title {
+    font-size: clamp(1.45rem, 6.2vw, 2rem);
+  }
+}
+
+/* =========================================================
+   SCHOOL OF FASHION DROPDOWN — RED GRADIENT THEME
+   ========================================================= */
+.panel-dd-trigger {
+  background: linear-gradient(135deg, rgba(168, 22, 34, 0.92), rgba(74, 10, 18, 0.94)) !important;
+  border: 1px solid rgba(255, 190, 196, 0.24) !important;
+  color: #ffffff !important;
+  box-shadow: 0 12px 30px rgba(45, 4, 10, 0.5) !important;
+}
+
+.panel-dd-trigger:hover {
+  background: linear-gradient(135deg, rgba(190, 28, 42, 0.96), rgba(92, 12, 22, 0.97)) !important;
+  border-color: rgba(255, 210, 215, 0.36) !important;
+}
+
+.panel-dd-menu {
+  background: linear-gradient(155deg, rgba(138, 18, 28, 0.94), rgba(52, 7, 13, 0.96)) !important;
+  border: 1px solid rgba(255, 190, 196, 0.22) !important;
+  box-shadow: 0 18px 42px rgba(40, 4, 9, 0.58) !important;
+}
+
+.panel-dd-wrap .school-dd-item.is-active {
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #ffffff !important;
+}
+
+.panel-dd-wrap .school-dd-item:hover {
+  background: rgba(255, 255, 255, 0.18) !important;
+}
+
+.panel-dd-wrap .panel-dd-meta-row {
+  color: rgba(255, 232, 234, 0.88) !important;
+}
+
+.panel-dd-wrap .school-dd-chevron,
+.panel-dd-wrap .school-dd-check {
+  color: #ffd7aa !important;
+}
+
+/* =========================================================
+   DUAL FEATURE FASHION CUTOUT — FULL SIZE
+   ========================================================= */
+#train-fly-excel .dual-feature-panel.is-fashion .dual-feature-media {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 100% !important;
+  width: 100% !important;
+  overflow: visible !important;
+}
+
+#train-fly-excel .dual-feature-panel.is-fashion .dual-feature-media img {
+  width: 100% !important;
+  max-width: none !important;
+  height: 100% !important;
+  max-height: 92dvh !important;
+  object-fit: contain !important;
+  object-position: center bottom !important;
+  transform: scale(1.18) !important;
+  transform-origin: center bottom !important;
+}
+
+@media (max-width: 768px) {
+  #train-fly-excel .dual-feature-panel.is-fashion .dual-feature-media img {
+    max-height: 52dvh !important;
+    transform: scale(1.06) !important;
+  }
+}
+
+/* =========================================================
+   HANDS-ON PILOT TRAINING SECTION
+   ========================================================= */
+.pilot-handson-section {
+  position: relative;
+  width: 100%;
+  background: linear-gradient(110deg, #f3f7fc 0%, #e6effa 48%, #dbe7f6 100%);
+  color: #111315;
+  padding: 0;
+  overflow: hidden;
+}
+
+.pilot-handson-inner {
+  max-width: 100%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.25fr);
+  align-items: center;
+  gap: 0;
+}
+
+.pilot-handson-copy {
+  min-width: 0;
+  padding: clamp(44px, 6vw, 84px) clamp(24px, 5vw, 72px);
+}
+
+.pilot-handson-media-wrap {
+  min-width: 0;
+  width: 100%;
+}
+
+.pilot-handson-kicker {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #c81e2b;
+  margin-bottom: 14px;
+}
+
+.pilot-handson-title {
+  margin: 0 0 16px;
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.12;
+  color: #111315;
+}
+
+.pilot-handson-desc {
+  margin: 0;
+  max-width: 520px;
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 1.15vw, 1.05rem);
+  line-height: 1.65;
+  color: #3f4752;
+}
+
+@media (max-width: 900px) {
+  .pilot-handson-inner {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+.pilot-handson-media {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  overflow: hidden;
+  border: 0;
+  box-shadow: none;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 18%, #000 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 18%, #000 100%);
+}
+
+.pilot-handson-media img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+@media (max-width: 640px) {
+  .pilot-handson-media {
+    border-radius: 0;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 100%);
+  }
+}
+
+/* =========================================================
+   DUAL FEATURE — AVIATION LEFT / FASHION RIGHT (BOTTOM-CENTER IMAGES)
+   ========================================================= */
+#train-fly-excel .dual-feature-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  align-items: stretch !important;
+}
+
+#train-fly-excel .dual-feature-panel.is-aviation {
+  order: 0 !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-end !important;
+  justify-content: space-between !important;
+  gap: clamp(16px, 2vw, 28px) !important;
+  text-align: left !important;
+  padding: clamp(36px, 4vw, 60px) 0 0 clamp(24px, 4vw, 56px) !important;
+}
+
+#train-fly-excel .dual-feature-panel.is-fashion {
+  order: 1 !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-end !important;
+  justify-content: space-between !important;
+  gap: clamp(16px, 2vw, 28px) !important;
+  text-align: right !important;
+  padding: clamp(36px, 4vw, 60px) clamp(24px, 4vw, 56px) 0 0 !important;
+}
+
+#train-fly-excel .dual-feature-panel.is-fashion .dual-feature-media {
+  order: 0 !important;
+}
+
+#train-fly-excel .dual-feature-panel.is-fashion .dual-feature-content {
+  order: 1 !important;
+}
+
+#train-fly-excel .dual-feature-panel.is-aviation .dual-feature-content,
+#train-fly-excel .dual-feature-panel.is-fashion .dual-feature-content {
+  flex: 1 1 52% !important;
+  max-width: none !important;
+  align-self: center !important;
+  padding-bottom: clamp(32px, 4vw, 56px) !important;
+}
+
+#train-fly-excel .dual-feature-panel.is-aviation .dual-feature-media,
+#train-fly-excel .dual-feature-panel.is-fashion .dual-feature-media {
+  flex: 0 0 46% !important;
+  width: 46% !important;
+  margin: 0 !important;
+  overflow: visible !important;
+}
+
+@media (max-width: 960px) {
+
+  #train-fly-excel .dual-feature-panel.is-aviation,
+  #train-fly-excel .dual-feature-panel.is-fashion {
+    flex-direction: column !important;
+    align-items: center !important;
+    padding: 36px 24px 0 !important;
+  }
+
+  #train-fly-excel .dual-feature-panel.is-aviation .dual-feature-content,
+  #train-fly-excel .dual-feature-panel.is-fashion .dual-feature-content {
+    align-items: center !important;
+    text-align: center !important;
+    padding-bottom: 16px !important;
+    margin: 0 auto !important;
+  }
+
+  #train-fly-excel .dual-feature-panel.is-aviation .dual-feature-media,
+  #train-fly-excel .dual-feature-panel.is-fashion .dual-feature-media {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+}
+
+#train-fly-excel .dual-feature-panel.is-aviation .dual-feature-content {
+  position: relative !important;
+  inset: auto !important;
+  max-width: 520px !important;
+  margin: 0 auto 0 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  text-align: left !important;
+}
+
+#train-fly-excel .dual-feature-panel.is-fashion .dual-feature-content {
+  position: relative !important;
+  inset: auto !important;
+  max-width: 520px !important;
+  margin: 0 0 0 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-end !important;
+  text-align: right !important;
+}
+
+#train-fly-excel .dual-feature-panel.is-aviation .dual-feature-media {
+  position: relative !important;
+  inset: auto !important;
+  width: 100% !important;
+  height: auto !important;
+  margin: auto 0 0 !important;
+  display: flex !important;
+  align-items: flex-end !important;
+  justify-content: flex-end !important;
+}
+
+#train-fly-excel .dual-feature-panel.is-fashion .dual-feature-media {
+  position: relative !important;
+  inset: auto !important;
+  width: 100% !important;
+  height: auto !important;
+  margin: auto 0 0 !important;
+  display: flex !important;
+  align-items: flex-end !important;
+  justify-content: flex-start !important;
+}
+
+#train-fly-excel .dual-feature-panel.is-aviation .dual-feature-media img {
+  position: relative !important;
+  inset: auto !important;
   width: auto !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: 82dvh !important;
+  object-fit: contain !important;
+  object-position: right bottom !important;
+  transform: scale(1.22) !important;
+  transform-origin: right bottom !important;
+  display: block !important;
+  margin: 0 0 0 auto !important;
 }
 
-/* Desktop hover clearance so lifted titles sit cleanly above the course card */
-@media (min-width: 769px) {
-  .has-school-drawer:hover .avi-pillars-inner {
-    transform: translate3d(0, -420px, 0) !important;
+#train-fly-excel .dual-feature-panel.is-aviation,
+#train-fly-excel .dual-feature-panel.is-fashion {
+  border: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  overflow: visible !important;
+}
+
+#train-fly-excel .dual-feature-panel.is-aviation::before,
+#train-fly-excel .dual-feature-panel.is-aviation::after,
+#train-fly-excel .dual-feature-panel.is-fashion::before,
+#train-fly-excel .dual-feature-panel.is-fashion::after {
+  display: none !important;
+  content: none !important;
+  border: 0 !important;
+}
+
+#train-fly-excel .dual-feature-panel.is-fashion .dual-feature-media img {
+  position: relative !important;
+  inset: auto !important;
+  width: auto !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: 92dvh !important;
+  object-fit: contain !important;
+  object-position: left bottom !important;
+  transform: translate(-140px, 34px) scale(2.45) !important;
+  transform-origin: left bottom !important;
+  display: block !important;
+  margin: 0 auto 0 0 !important;
+}
+
+/* =========================================================
+   MARQUEE CARDS — CENTER FIT, NO OVERFLOW
+   ========================================================= */
+.ref-marquee-card {
+  overflow: hidden !important;
+}
+
+.ref-marquee-card img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  display: block !important;
+}
+
+/* =========================================================
+   CAREER OPPORTUNITIES CARDS — CENTER FIT, NO OVERFLOW
+   ========================================================= */
+.hscroll-glass-card {
+  overflow: hidden !important;
+}
+
+.hscroll-glass-bg {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+}
+
+/* =========================================================
+   HERO FASHION BANNER IMAGE — SEAMLESS AMBIENT BLEND
+   ========================================================= */
+.hero-fashion-banner-bg {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  filter: blur(42px) saturate(1.25) brightness(0.9) !important;
+  transform: scale(1.12) !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+}
+
+.hero-fashion-banner-picture {
+  position: relative !important;
+  z-index: 1 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* =========================================================
+   HERO BANNER LEFT / RIGHT SLIDE ARROWS
+   ========================================================= */
+.hero-slide-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 14;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(16, 16, 20, 0.52);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.hero-slide-arrow:hover {
+  background: rgba(200, 30, 43, 0.85);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.hero-slide-arrow.is-prev {
+  left: clamp(12px, 2.2vw, 28px);
+}
+
+.hero-slide-arrow.is-next {
+  right: clamp(12px, 2.2vw, 28px);
+}
+
+@media (max-width: 640px) {
+  .hero-slide-arrow {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+/* =========================================================
+   FOOTER — FAQ-STYLE GLASS EFFECT (NO LOGO, RESPONSIVE)
+   ========================================================= */
+#contact.avi-footer {
+  background:
+    radial-gradient(circle at 15% 15%, rgba(186, 27, 40, 0.24), transparent 52%),
+    radial-gradient(circle at 88% 85%, rgba(255, 178, 77, 0.14), transparent 48%),
+    #0b0b0e !important;
+  padding: clamp(32px, 4vw, 56px) clamp(16px, 4vw, 48px) !important;
+}
+
+#contact .avi-footer-card {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 22px !important;
+  backdrop-filter: blur(22px) saturate(135%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(135%) !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45) !important;
+  color: #f4f4f5 !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  padding: clamp(28px, 4vw, 48px) clamp(22px, 4vw, 44px) !important;
+  gap: clamp(24px, 3vw, 40px) !important;
+}
+
+#contact .avi-footer-col-title {
+  color: #ffb24d !important;
+}
+
+#contact .avi-footer-col a {
+  color: #f4f4f5 !important;
+  transition: color 0.2s ease !important;
+}
+
+#contact .avi-footer-col a:hover {
+  color: #ffb24d !important;
+}
+
+#contact .avi-footer-addr,
+#contact .avi-footer-copy {
+  color: rgba(244, 244, 245, 0.68) !important;
+}
+
+@media (max-width: 768px) {
+  #contact .avi-footer-card {
+    grid-template-columns: 1fr 1fr !important;
+    border-radius: 18px !important;
   }
 
-  .has-school-drawer:hover .fashion-triptych-overlay {
-    transform: translate3d(0, -340px, 0) !important;
+  #contact .avi-footer-col-contact {
+    grid-column: 1 / -1 !important;
+  }
+}
+
+/* =========================================================
+   FOOTER — FAQ-STYLE GLASS EFFECT (NO LOGO, RESPONSIVE)
+   ========================================================= */
+/* =========================================================
+   DUAL FEATURE — MOBILE VIEW FIX (NO OVERLAP)
+   ========================================================= */
+@media (max-width: 960px) {
+  #train-fly-excel .dual-feature-grid {
+    grid-template-columns: 1fr !important;
+    gap: 0 !important;
   }
 
-  .has-school-drawer:not(:hover) .school-overlay-drawer {
-    opacity: 0 !important;
-    visibility: hidden !important;
-    pointer-events: none !important;
+  #train-fly-excel .dual-feature-panel.is-aviation,
+  #train-fly-excel .dual-feature-panel.is-fashion {
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    text-align: center !important;
+    padding: 40px 20px 0 !important;
+    overflow: hidden !important;
+    gap: 16px !important;
+  }
+
+  #train-fly-excel .dual-feature-panel.is-aviation .dual-feature-content,
+  #train-fly-excel .dual-feature-panel.is-fashion .dual-feature-content {
+    order: 0 !important;
+    flex: none !important;
+    width: 100% !important;
+    max-width: 520px !important;
+    margin: 0 auto !important;
+    padding-bottom: 12px !important;
+    align-items: center !important;
+    text-align: center !important;
+  }
+
+  #train-fly-excel .dual-feature-panel.is-aviation .dual-feature-media,
+  #train-fly-excel .dual-feature-panel.is-fashion .dual-feature-media {
+    order: 1 !important;
+    flex: none !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 auto !important;
+    justify-content: center !important;
+    align-items: flex-end !important;
+    overflow: hidden !important;
+  }
+}
+
+/* =========================================================
+   DUAL FEATURE FASHION PANEL — MOBILE GRADIENT POLISH
+   ========================================================= */
+@media (max-width: 960px) {
+  #train-fly-excel .dual-feature-panel.is-aviation {
+    background:
+      radial-gradient(circle at 50% 25%, rgba(186, 27, 40, 0.24), transparent 58%),
+      linear-gradient(180deg, #1b0c10 0%, #160a0d 100%) !important;
+    border-bottom: 0 !important;
+  }
+
+  #train-fly-excel .dual-feature-panel.is-fashion {
+    background:
+      radial-gradient(circle at 50% 62%, rgba(255, 178, 77, 0.22), transparent 58%),
+      linear-gradient(180deg, #160a0d 0%, #241008 58%, #120806 100%) !important;
+    border-top: 0 !important;
+    padding: 48px 20px 0 !important;
+    gap: 20px !important;
+  }
+
+  #train-fly-excel .dual-feature-panel.is-fashion .dual-feature-media {
+    margin-top: 8px !important;
+    display: flex !important;
+    align-items: flex-end !important;
+    justify-content: center !important;
+  }
+
+  #train-fly-excel .dual-feature-panel.is-fashion .dual-feature-media img {
+    max-width: 100% !important;
+    max-height: 60dvh !important;
+    transform: scale(1.22) !important;
+    transform-origin: center bottom !important;
+    filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.55));
+  }
+}
+
+/* =========================================================
+   DUAL FEATURE — DESKTOP TOP CONTENT & LARGER IMAGES
+   ========================================================= */
+@media (min-width: 961px) {
+  #train-fly-excel .dual-feature-panel.is-aviation .dual-feature-content,
+  #train-fly-excel .dual-feature-panel.is-fashion .dual-feature-content {
+    align-self: flex-start !important;
+    padding-top: clamp(28px, 4vw, 52px) !important;
+    padding-bottom: 0 !important;
+  }
+
+  #train-fly-excel .dual-feature-panel.is-aviation .dual-feature-media img {
+    max-height: 88dvh !important;
+    transform: scale(1.34) !important;
+    transform-origin: right bottom !important;
+  }
+
+  #train-fly-excel .dual-feature-panel.is-fashion .dual-feature-media img {
+    max-height: 92dvh !important;
+    transform: translate(-140px, 34px) scale(2.68) !important;
+    transform-origin: left bottom !important;
+  }
+}
+
+/* =========================================================
+   FOOTER — RED GRADIENT GLASS + TRANSPARENT AEROPLANE
+   ========================================================= */
+#contact.avi-footer {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: linear-gradient(125deg, #c81e2b 0%, #991420 50%, #5c0a12 100%) !important;
+}
+
+#contact.avi-footer {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: linear-gradient(125deg, #c81e2b 0%, #991420 50%, #5c0a12 100%) !important;
+}
+
+#contact .avi-footer-card {
+  position: relative !important;
+  overflow: hidden !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  display: grid !important;
+  grid-template-columns: minmax(220px, 1.25fr) repeat(3, minmax(0, 1fr)) !important;
+  align-items: center !important;
+  justify-items: start !important;
+  padding: clamp(44px, 5vw, 72px) clamp(24px, 5vw, 64px) !important;
+  gap: clamp(20px, 3vw, 44px) !important;
+}
+
+#contact .avi-footer-col,
+#contact .avi-footer-top-btn,
+#contact .avi-footer-meta {
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+#contact .avi-footer-col-explore {
+  grid-column: 2 !important;
+  align-self: start !important;
+}
+
+#contact .avi-footer-col-schools {
+  grid-column: 3 !important;
+  align-self: start !important;
+}
+
+#contact .avi-footer-col-contact {
+  grid-column: 4 !important;
+  align-self: start !important;
+}
+
+#contact .avi-footer-meta {
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+  border-top: 0 !important;
+  padding-top: 10px !important;
+  margin-top: 6px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+#contact .avi-footer-top-btn {
+  grid-column: 4 !important;
+  justify-self: end !important;
+  align-self: end !important;
+  margin-right: clamp(0px, 5vw, 76px) !important;
+  margin-bottom: 4px !important;
+  white-space: nowrap !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  color: #ffffff !important;
+  backdrop-filter: blur(8px) !important;
+  padding: 10px 16px 10px 18px !important;
+  border-radius: 999px !important;
+}
+
+#contact .avi-footer-top-btn:hover {
+  background: rgba(255, 255, 255, 0.25) !important;
+}
+
+.avi-footer-plane {
+  position: relative !important;
+  grid-column: 1 !important;
+  align-self: end !important;
+  left: auto !important;
+  right: auto !important;
+  top: 72px !important;
+  bottom: auto !important;
+  width: 100% !important;
+  max-width: 560px !important;
+  height: auto !important;
+  opacity: 0.96 !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
+  transform: scale(1.42) rotate(-4deg) !important;
+  transform-origin: left center !important;
+  object-fit: contain !important;
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.3));
+}
+
+@media (max-width: 768px) {
+  #contact .avi-footer-card {
+    grid-template-columns: 1fr 1fr !important;
+    padding: 36px 20px 28px !important;
+    gap: 22px 18px !important;
+  }
+  .avi-footer-plane {
+    grid-column: 1 / -1 !important;
+    top: 0 !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: 100% !important;
+    max-width: min(340px, 90%) !important;
+    margin: 0 auto 12px !important;
+    transform: rotate(-4deg) !important;
+    transform-origin: center center !important;
+  }
+  #contact .avi-footer-col-explore {
+    grid-column: 1 !important;
+  }
+  #contact .avi-footer-col-schools {
+    grid-column: 2 !important;
+  }
+  #contact .avi-footer-col-contact {
+    grid-column: 1 / -1 !important;
+  }
+  #contact .avi-footer-top-btn {
+    grid-column: 1 / -1 !important;
+    justify-self: start !important;
+    margin-right: 0 !important;
+    margin-top: 6px !important;
+  }
+  #contact .avi-footer-meta {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+    padding-top: 16px !important;
+  }
+  #contact .avi-footer-col-contact a {
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+  }
+}
+
+/* =========================================================
+   FOOTER — FAQ-STYLE GLASS EFFECT (NO LOGO, RESPONSIVE)
+   ========================================================= */
+#contact.avi-footer {
+  background:
+    radial-gradient(circle at 15% 15%, rgba(186, 27, 40, 0.24), transparent 52%),
+    radial-gradient(circle at 88% 85%, rgba(255, 178, 77, 0.14), transparent 48%),
+    #0b0b0e !important;
+  padding: clamp(32px, 4vw, 56px) clamp(16px, 4vw, 48px) !important;
+}
+
+#contact .avi-footer-card {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 22px !important;
+  backdrop-filter: blur(22px) saturate(135%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(135%) !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45) !important;
+  color: #f4f4f5 !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  padding: clamp(28px, 4vw, 48px) clamp(22px, 4vw, 44px) !important;
+  gap: clamp(24px, 3vw, 40px) !important;
+}
+
+#contact .avi-footer-col-title {
+  color: #ffb24d !important;
+}
+
+#contact .avi-footer-col a {
+  color: #f4f4f5 !important;
+  transition: color 0.2s ease !important;
+}
+
+#contact .avi-footer-col a:hover {
+  color: #ffb24d !important;
+}
+
+#contact .avi-footer-addr,
+#contact .avi-footer-copy {
+  color: rgba(244, 244, 245, 0.68) !important;
+}
+
+@media (max-width: 768px) {
+  #contact .avi-footer-card {
+    grid-template-columns: 1fr 1fr !important;
+    border-radius: 18px !important;
+  }
+
+  #contact .avi-footer-col-contact {
+    grid-column: 1 / -1 !important;
+  }
+}
+
+/* =========================================================
+   DUAL FEATURE — MOBILE VIEW FIX (NO OVERLAP)
+   ========================================================= */
+@media (max-width: 960px) {
+  #train-fly-excel .dual-feature-grid {
+    grid-template-columns: 1fr !important;
+    gap: 0 !important;
+  }
+
+  #train-fly-excel .dual-feature-panel.is-aviation,
+  #train-fly-excel .dual-feature-panel.is-fashion {
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    text-align: center !important;
+    padding: 40px 20px 0 !important;
+    overflow: hidden !important;
+    gap: 16px !important;
+  }
+
+  #train-fly-excel .dual-feature-panel.is-aviation .dual-feature-content,
+  #train-fly-excel .dual-feature-panel.is-fashion .dual-feature-content {
+    order: 0 !important;
+    flex: none !important;
+    width: 100% !important;
+    max-width: 520px !important;
+    margin: 0 auto !important;
+    padding-bottom: 12px !important;
+    align-items: center !important;
+    text-align: center !important;
+  }
+
+  #train-fly-excel .dual-feature-panel.is-aviation .dual-feature-media,
+  #train-fly-excel .dual-feature-panel.is-fashion .dual-feature-media {
+    order: 1 !important;
+    flex: none !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 auto !important;
+    justify-content: center !important;
+    align-items: flex-end !important;
+    overflow: hidden !important;
+  }
+}
+
+/* =========================================================
+   DUAL FEATURE FASHION PANEL — MOBILE GRADIENT POLISH
+   ========================================================= */
+@media (max-width: 960px) {
+  #train-fly-excel .dual-feature-panel.is-aviation {
+    background:
+      radial-gradient(circle at 50% 25%, rgba(186, 27, 40, 0.24), transparent 58%),
+      linear-gradient(180deg, #1b0c10 0%, #160a0d 100%) !important;
+    border-bottom: 0 !important;
+  }
+
+  #train-fly-excel .dual-feature-panel.is-fashion {
+    background:
+      radial-gradient(circle at 50% 62%, rgba(255, 178, 77, 0.22), transparent 58%),
+      linear-gradient(180deg, #160a0d 0%, #241008 58%, #120806 100%) !important;
+    border-top: 0 !important;
+    padding: 48px 20px 0 !important;
+    gap: 20px !important;
+  }
+
+  #train-fly-excel .dual-feature-panel.is-fashion .dual-feature-media {
+    margin-top: 8px !important;
+    display: flex !important;
+    align-items: flex-end !important;
+    justify-content: center !important;
+  }
+
+  #train-fly-excel .dual-feature-panel.is-fashion .dual-feature-media img {
+    max-width: 100% !important;
+    max-height: 60dvh !important;
+    transform: scale(1.22) !important;
+    transform-origin: center bottom !important;
+    filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.55));
+  }
+}
+
+/* =========================================================
+   DUAL FEATURE — DESKTOP TOP CONTENT & LARGER IMAGES
+   ========================================================= */
+@media (min-width: 961px) {
+  #train-fly-excel .dual-feature-panel.is-aviation .dual-feature-content,
+  #train-fly-excel .dual-feature-panel.is-fashion .dual-feature-content {
+    align-self: flex-start !important;
+    padding-top: clamp(28px, 4vw, 52px) !important;
+    padding-bottom: 0 !important;
+  }
+
+  #train-fly-excel .dual-feature-panel.is-aviation .dual-feature-media img {
+    max-height: 88dvh !important;
+    transform: scale(1.34) !important;
+    transform-origin: right bottom !important;
+  }
+
+  #train-fly-excel .dual-feature-panel.is-fashion .dual-feature-media img {
+    max-height: 92dvh !important;
+    transform: translate(-140px, 34px) scale(2.68) !important;
+    transform-origin: left bottom !important;
+  }
+}
+
+/* =========================================================
+   FOOTER — RED GRADIENT GLASS + TRANSPARENT AEROPLANE
+   ========================================================= */
+#contact.avi-footer {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: linear-gradient(125deg, #c81e2b 0%, #991420 50%, #5c0a12 100%) !important;
+}
+
+#contact.avi-footer {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: linear-gradient(125deg, #c81e2b 0%, #991420 50%, #5c0a12 100%) !important;
+}
+
+#contact .avi-footer-card {
+  position: relative !important;
+  overflow: hidden !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  display: grid !important;
+  grid-template-columns: minmax(220px, 1.25fr) repeat(3, minmax(0, 1fr)) !important;
+  align-items: center !important;
+  justify-items: start !important;
+  padding: clamp(44px, 5vw, 72px) clamp(24px, 5vw, 64px) !important;
+  gap: clamp(20px, 3vw, 44px) !important;
+}
+
+#contact .avi-footer-col,
+#contact .avi-footer-top-btn,
+#contact .avi-footer-meta {
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+#contact .avi-footer-col-explore {
+  grid-column: 2 !important;
+  align-self: start !important;
+}
+
+#contact .avi-footer-col-schools {
+  grid-column: 3 !important;
+  align-self: start !important;
+}
+
+#contact .avi-footer-col-contact {
+  grid-column: 4 !important;
+  align-self: start !important;
+}
+
+#contact .avi-footer-meta {
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+  border-top: 0 !important;
+  padding-top: 10px !important;
+  margin-top: 6px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+#contact .avi-footer-top-btn {
+  grid-column: 4 !important;
+  justify-self: end !important;
+  align-self: end !important;
+  margin-right: clamp(0px, 5vw, 76px) !important;
+  margin-bottom: 4px !important;
+  white-space: nowrap !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  color: #ffffff !important;
+  backdrop-filter: blur(8px) !important;
+  padding: 10px 16px 10px 18px !important;
+  border-radius: 999px !important;
+}
+
+#contact .avi-footer-top-btn:hover {
+  background: rgba(255, 255, 255, 0.25) !important;
+}
+
+.avi-footer-plane {
+  position: relative !important;
+  grid-column: 1 !important;
+  align-self: end !important;
+  left: auto !important;
+  right: auto !important;
+  top: 72px !important;
+  bottom: auto !important;
+  width: 100% !important;
+  max-width: 560px !important;
+  height: auto !important;
+  opacity: 0.96 !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
+  transform: scale(1.42) rotate(-4deg) !important;
+  transform-origin: left center !important;
+  object-fit: contain !important;
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.3));
+}
+
+@media (max-width: 768px) {
+  #contact .avi-footer-card {
+    grid-template-columns: 1fr 1fr !important;
+    padding: 36px 20px 28px !important;
+    gap: 22px 18px !important;
+  }
+  .avi-footer-plane {
+    grid-column: 1 / -1 !important;
+    top: 0 !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: 100% !important;
+    max-width: min(340px, 90%) !important;
+    margin: 0 auto 12px !important;
+    transform: rotate(-4deg) !important;
+    transform-origin: center center !important;
+  }
+  #contact .avi-footer-col-explore {
+    grid-column: 1 !important;
+  }
+  #contact .avi-footer-col-schools {
+    grid-column: 2 !important;
+  }
+  #contact .avi-footer-col-contact {
+    grid-column: 1 / -1 !important;
+  }
+  #contact .avi-footer-top-btn {
+    grid-column: 1 / -1 !important;
+    justify-self: start !important;
+    margin-right: 0 !important;
+    margin-top: 6px !important;
+  }
+  #contact .avi-footer-meta {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+    padding-top: 16px !important;
+  }
+  #contact .avi-footer-col-contact a {
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+  }
+}
+
+.hero-fashion-banner-img {
+  position: relative !important;
+  z-index: 1 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  background: transparent !important;
+  display: block;
+}
+
+@media (max-width: 1024px) {
+  .hero-fashion-banner-picture {
+    position: relative !important;
+    z-index: 1 !important;
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  /* =========================================================
+   HERO BANNER LEFT / RIGHT SLIDE ARROWS
+   ========================================================= */
+  .hero-slide-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 14;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(16, 16, 20, 0.52);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  .hero-slide-arrow:hover {
+    background: rgba(200, 30, 43, 0.85);
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: translateY(-50%) scale(1.06);
+  }
+
+  .hero-slide-arrow.is-prev {
+    left: clamp(12px, 2.2vw, 28px);
+  }
+
+  .hero-slide-arrow.is-next {
+    right: clamp(12px, 2.2vw, 28px);
+  }
+
+  @media (max-width: 640px) {
+    .hero-slide-arrow {
+      width: 38px;
+      height: 38px;
+    }
+  }
+
+  /* =========================================================
+   FOOTER — FAQ-STYLE GLASS EFFECT (NO LOGO, RESPONSIVE)
+   ========================================================= */
+  #contact.avi-footer {
+    background:
+      radial-gradient(circle at 15% 15%, rgba(186, 27, 40, 0.24), transparent 52%),
+      radial-gradient(circle at 88% 85%, rgba(255, 178, 77, 0.14), transparent 48%),
+      #0b0b0e !important;
+    padding: clamp(32px, 4vw, 56px) clamp(16px, 4vw, 48px) !important;
+  }
+
+  #contact .avi-footer-card {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 22px !important;
+    backdrop-filter: blur(22px) saturate(135%) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(135%) !important;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45) !important;
+    color: #f4f4f5 !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    padding: clamp(28px, 4vw, 48px) clamp(22px, 4vw, 44px) !important;
+    gap: clamp(24px, 3vw, 40px) !important;
+  }
+
+  #contact .avi-footer-col-title {
+    color: #ffb24d !important;
+  }
+
+  #contact .avi-footer-col a {
+    color: #f4f4f5 !important;
+    transition: color 0.2s ease !important;
+  }
+
+  #contact .avi-footer-col a:hover {
+    color: #ffb24d !important;
+  }
+
+  #contact .avi-footer-addr,
+  #contact .avi-footer-copy {
+    color: rgba(244, 244, 245, 0.68) !important;
+  }
+
+  @media (max-width: 768px) {
+    #contact .avi-footer-card {
+      grid-template-columns: 1fr 1fr !important;
+      border-radius: 18px !important;
+    }
+
+    #contact .avi-footer-col-contact {
+      grid-column: 1 / -1 !important;
+    }
+  }
+
+  /* =========================================================
+   FOOTER — FAQ-STYLE GLASS EFFECT (NO LOGO, RESPONSIVE)
+   ========================================================= */
+  /* =========================================================
+   DUAL FEATURE — MOBILE VIEW FIX (NO OVERLAP)
+   ========================================================= */
+  @media (max-width: 960px) {
+    #train-fly-excel .dual-feature-grid {
+      grid-template-columns: 1fr !important;
+      gap: 0 !important;
+    }
+
+    #train-fly-excel .dual-feature-panel.is-aviation,
+    #train-fly-excel .dual-feature-panel.is-fashion {
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      text-align: center !important;
+      padding: 40px 20px 0 !important;
+      overflow: hidden !important;
+      gap: 16px !important;
+    }
+
+    #train-fly-excel .dual-feature-panel.is-aviation .dual-feature-content,
+    #train-fly-excel .dual-feature-panel.is-fashion .dual-feature-content {
+      order: 0 !important;
+      flex: none !important;
+      width: 100% !important;
+      max-width: 520px !important;
+      margin: 0 auto !important;
+      padding-bottom: 12px !important;
+      align-items: center !important;
+      text-align: center !important;
+    }
+
+    #train-fly-excel .dual-feature-panel.is-aviation .dual-feature-media,
+    #train-fly-excel .dual-feature-panel.is-fashion .dual-feature-media {
+      order: 1 !important;
+      flex: none !important;
+      width: 100% !important;
+      height: auto !important;
+      margin: 0 auto !important;
+      justify-content: center !important;
+      align-items: flex-end !important;
+      overflow: hidden !important;
+    }
+
+    #train-fly-excel .dual-feature-panel.is-aviation .dual-feature-media img,
+    #train-fly-excel .dual-feature-panel.is-fashion .dual-feature-media img {
+      transform: none !important;
+      margin: 0 auto !important;
+      width: auto !important;
+      max-width: min(360px, 92%) !important;
+      height: auto !important;
+      max-height: 44dvh !important;
+      object-fit: contain !important;
+      object-position: center bottom !important;
+    }
+  }
+
+  /* =========================================================
+   FOOTER — FAQ-STYLE GLASS EFFECT (NO LOGO, RESPONSIVE)
+   ========================================================= */
+  #contact.avi-footer {
+    background:
+      radial-gradient(circle at 15% 15%, rgba(186, 27, 40, 0.24), transparent 52%),
+      radial-gradient(circle at 88% 85%, rgba(255, 178, 77, 0.14), transparent 48%),
+      #0b0b0e !important;
+    padding: clamp(32px, 4vw, 56px) clamp(16px, 4vw, 48px) !important;
+  }
+
+  #contact .avi-footer-card {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 22px !important;
+    backdrop-filter: blur(22px) saturate(135%) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(135%) !important;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45) !important;
+    color: #f4f4f5 !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    padding: clamp(28px, 4vw, 48px) clamp(22px, 4vw, 44px) !important;
+    gap: clamp(24px, 3vw, 40px) !important;
+  }
+
+  #contact .avi-footer-col-title {
+    color: #ffb24d !important;
+  }
+
+  #contact .avi-footer-col a {
+    color: #f4f4f5 !important;
+    transition: color 0.2s ease !important;
+  }
+
+  #contact .avi-footer-col a:hover {
+    color: #ffb24d !important;
+  }
+
+  #contact .avi-footer-addr,
+  #contact .avi-footer-copy {
+    color: rgba(244, 244, 245, 0.68) !important;
+  }
+
+  @media (max-width: 768px) {
+    #contact .avi-footer-card {
+      grid-template-columns: 1fr 1fr !important;
+      border-radius: 18px !important;
+    }
+
+    #contact .avi-footer-col-contact {
+      grid-column: 1 / -1 !important;
+    }
+  }
+
+  /* =========================================================
+   DUAL FEATURE — MOBILE VIEW FIX (NO OVERLAP)
+   ========================================================= */
+  @media (max-width: 960px) {
+    #train-fly-excel .dual-feature-grid {
+      grid-template-columns: 1fr !important;
+      gap: 0 !important;
+    }
+
+    #train-fly-excel .dual-feature-panel.is-aviation,
+    #train-fly-excel .dual-feature-panel.is-fashion {
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      text-align: center !important;
+      padding: 40px 20px 0 !important;
+      overflow: hidden !important;
+      gap: 16px !important;
+    }
+
+    #train-fly-excel .dual-feature-panel.is-aviation .dual-feature-content,
+    #train-fly-excel .dual-feature-panel.is-fashion .dual-feature-content {
+      order: 0 !important;
+      flex: none !important;
+      width: 100% !important;
+      max-width: 520px !important;
+      margin: 0 auto !important;
+      padding-bottom: 12px !important;
+      align-items: center !important;
+      text-align: center !important;
+    }
+
+    #train-fly-excel .dual-feature-panel.is-aviation .dual-feature-media,
+    #train-fly-excel .dual-feature-panel.is-fashion .dual-feature-media {
+      order: 1 !important;
+      flex: none !important;
+      width: 100% !important;
+      height: auto !important;
+      margin: 0 auto !important;
+      justify-content: center !important;
+      align-items: flex-end !important;
+      overflow: hidden !important;
+    }
+
+    #train-fly-excel .dual-feature-panel.is-aviation .dual-feature-media img,
+    #train-fly-excel .dual-feature-panel.is-fashion .dual-feature-media img {
+      transform: none !important;
+      margin: 0 auto !important;
+      width: auto !important;
+      max-width: min(360px, 92%) !important;
+      height: auto !important;
+      max-height: 44dvh !important;
+      object-fit: contain !important;
+      object-position: center bottom !important;
+    }
+  }
+
+  .hero-fashion-banner-img {
+    object-fit: contain !important;
+    object-position: center center !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-fashion-banner-picture {
+    position: relative !important;
+    z-index: 1 !important;
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  /* =========================================================
+   HERO BANNER LEFT / RIGHT SLIDE ARROWS
+   ========================================================= */
+  .hero-slide-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 14;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(16, 16, 20, 0.52);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  .hero-slide-arrow:hover {
+    background: rgba(200, 30, 43, 0.85);
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: translateY(-50%) scale(1.06);
+  }
+
+  .hero-slide-arrow.is-prev {
+    left: clamp(12px, 2.2vw, 28px);
+  }
+
+  .hero-slide-arrow.is-next {
+    right: clamp(12px, 2.2vw, 28px);
+  }
+
+  @media (max-width: 640px) {
+    .hero-slide-arrow {
+      width: 38px;
+      height: 38px;
+    }
+  }
+
+  /* =========================================================
+   FOOTER — FAQ-STYLE GLASS EFFECT (NO LOGO, RESPONSIVE)
+   ========================================================= */
+  #contact.avi-footer {
+    background:
+      radial-gradient(circle at 15% 15%, rgba(186, 27, 40, 0.24), transparent 52%),
+      radial-gradient(circle at 88% 85%, rgba(255, 178, 77, 0.14), transparent 48%),
+      #0b0b0e !important;
+    padding: clamp(32px, 4vw, 56px) clamp(16px, 4vw, 48px) !important;
+  }
+
+  #contact .avi-footer-card {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 22px !important;
+    backdrop-filter: blur(22px) saturate(135%) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(135%) !important;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45) !important;
+    color: #f4f4f5 !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    padding: clamp(28px, 4vw, 48px) clamp(22px, 4vw, 44px) !important;
+    gap: clamp(24px, 3vw, 40px) !important;
+  }
+
+  #contact .avi-footer-col-title {
+    color: #ffb24d !important;
+  }
+
+  #contact .avi-footer-col a {
+    color: #f4f4f5 !important;
+    transition: color 0.2s ease !important;
+  }
+
+  #contact .avi-footer-col a:hover {
+    color: #ffb24d !important;
+  }
+
+  #contact .avi-footer-addr,
+  #contact .avi-footer-copy {
+    color: rgba(244, 244, 245, 0.68) !important;
+  }
+
+  @media (max-width: 768px) {
+    #contact .avi-footer-card {
+      grid-template-columns: 1fr 1fr !important;
+      border-radius: 18px !important;
+    }
+
+    #contact .avi-footer-col-contact {
+      grid-column: 1 / -1 !important;
+    }
+  }
+
+  /* =========================================================
+   FOOTER — FAQ-STYLE GLASS EFFECT (NO LOGO, RESPONSIVE)
+   ========================================================= */
+  /* =========================================================
+   DUAL FEATURE — MOBILE VIEW FIX (NO OVERLAP)
+   ========================================================= */
+  @media (max-width: 960px) {
+    #train-fly-excel .dual-feature-grid {
+      grid-template-columns: 1fr !important;
+      gap: 0 !important;
+    }
+
+    #train-fly-excel .dual-feature-panel.is-aviation,
+    #train-fly-excel .dual-feature-panel.is-fashion {
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      text-align: center !important;
+      padding: 40px 20px 0 !important;
+      overflow: hidden !important;
+      gap: 16px !important;
+    }
+
+    #train-fly-excel .dual-feature-panel.is-aviation .dual-feature-content,
+    #train-fly-excel .dual-feature-panel.is-fashion .dual-feature-content {
+      order: 0 !important;
+      flex: none !important;
+      width: 100% !important;
+      max-width: 520px !important;
+      margin: 0 auto !important;
+      padding-bottom: 12px !important;
+      align-items: center !important;
+      text-align: center !important;
+    }
+
+    #train-fly-excel .dual-feature-panel.is-aviation .dual-feature-media,
+    #train-fly-excel .dual-feature-panel.is-fashion .dual-feature-media {
+      order: 1 !important;
+      flex: none !important;
+      width: 100% !important;
+      height: auto !important;
+      margin: 0 auto !important;
+      justify-content: center !important;
+      align-items: flex-end !important;
+      overflow: hidden !important;
+    }
+
+    #train-fly-excel .dual-feature-panel.is-aviation .dual-feature-media img,
+    #train-fly-excel .dual-feature-panel.is-fashion .dual-feature-media img {
+      transform: none !important;
+      margin: 0 auto !important;
+      width: auto !important;
+      max-width: min(360px, 92%) !important;
+      height: auto !important;
+      max-height: 44dvh !important;
+      object-fit: contain !important;
+      object-position: center bottom !important;
+    }
+  }
+
+  /* =========================================================
+   FOOTER — FAQ-STYLE GLASS EFFECT (NO LOGO, RESPONSIVE)
+   ========================================================= */
+  #contact.avi-footer {
+    background:
+      radial-gradient(circle at 15% 15%, rgba(186, 27, 40, 0.24), transparent 52%),
+      radial-gradient(circle at 88% 85%, rgba(255, 178, 77, 0.14), transparent 48%),
+      #0b0b0e !important;
+    padding: clamp(32px, 4vw, 56px) clamp(16px, 4vw, 48px) !important;
+  }
+
+  #contact .avi-footer-card {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 22px !important;
+    backdrop-filter: blur(22px) saturate(135%) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(135%) !important;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45) !important;
+    color: #f4f4f5 !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    padding: clamp(28px, 4vw, 48px) clamp(22px, 4vw, 44px) !important;
+    gap: clamp(24px, 3vw, 40px) !important;
+  }
+
+  #contact .avi-footer-col-title {
+    color: #ffb24d !important;
+  }
+
+  #contact .avi-footer-col a {
+    color: #f4f4f5 !important;
+    transition: color 0.2s ease !important;
+  }
+
+  #contact .avi-footer-col a:hover {
+    color: #ffb24d !important;
+  }
+
+  #contact .avi-footer-addr,
+  #contact .avi-footer-copy {
+    color: rgba(244, 244, 245, 0.68) !important;
+  }
+
+  @media (max-width: 768px) {
+    #contact .avi-footer-card {
+      grid-template-columns: 1fr 1fr !important;
+      border-radius: 18px !important;
+    }
+
+    #contact .avi-footer-col-contact {
+      grid-column: 1 / -1 !important;
+    }
+  }
+
+  /* =========================================================
+   DUAL FEATURE — MOBILE VIEW FIX (NO OVERLAP)
+   ========================================================= */
+  @media (max-width: 960px) {
+    #train-fly-excel .dual-feature-grid {
+      grid-template-columns: 1fr !important;
+      gap: 0 !important;
+    }
+
+    #train-fly-excel .dual-feature-panel.is-aviation,
+    #train-fly-excel .dual-feature-panel.is-fashion {
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      text-align: center !important;
+      padding: 40px 20px 0 !important;
+      overflow: hidden !important;
+      gap: 16px !important;
+    }
+
+    #train-fly-excel .dual-feature-panel.is-aviation .dual-feature-content,
+    #train-fly-excel .dual-feature-panel.is-fashion .dual-feature-content {
+      order: 0 !important;
+      flex: none !important;
+      width: 100% !important;
+      max-width: 520px !important;
+      margin: 0 auto !important;
+      padding-bottom: 12px !important;
+      align-items: center !important;
+      text-align: center !important;
+    }
+
+    #train-fly-excel .dual-feature-panel.is-aviation .dual-feature-media,
+    #train-fly-excel .dual-feature-panel.is-fashion .dual-feature-media {
+      order: 1 !important;
+      flex: none !important;
+      width: 100% !important;
+      height: auto !important;
+      margin: 0 auto !important;
+      justify-content: center !important;
+      align-items: flex-end !important;
+      overflow: hidden !important;
+    }
+
+    #train-fly-excel .dual-feature-panel.is-aviation .dual-feature-media img,
+    #train-fly-excel .dual-feature-panel.is-fashion .dual-feature-media img {
+      transform: none !important;
+      margin: 0 auto !important;
+      width: auto !important;
+      max-width: min(360px, 92%) !important;
+      height: auto !important;
+      max-height: 44dvh !important;
+      object-fit: contain !important;
+      object-position: center bottom !important;
+    }
+  }
+
+  .hero-fashion-banner-img {
+    object-fit: contain !important;
+    object-position: center center !important;
+  }
+}
+
+@media (max-width: 900px) {
+  #train-fly-excel .dual-feature-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  #train-fly-excel .dual-feature-panel.is-aviation .dual-feature-media img,
+  #train-fly-excel .dual-feature-panel.is-fashion .dual-feature-media img {
+    max-height: 42dvh !important;
+  }
+}
+/* =========================================================
+   MOBILE FOOTER — FINAL AUTHORITATIVE OVERRIDE
+   ========================================================= */
+@media (max-width: 768px) {
+  #contact.avi-footer {
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: linear-gradient(155deg, #c81e2b 0%, #991420 55%, #5c0a12 100%) !important;
+  }
+
+  #contact .avi-footer-card {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    width: 100% !important;
+    padding: 36px 20px 28px !important;
+    gap: 24px 16px !important;
+    align-items: start !important;
+    justify-items: start !important;
+    border-radius: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+  }
+
+  #contact .avi-footer-plane {
+    grid-column: 1 / -1 !important;
+    position: relative !important;
+    top: 0 !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: 100% !important;
+    max-width: min(300px, 86%) !important;
+    margin: 0 auto 8px !important;
+    transform: rotate(-4deg) !important;
+    transform-origin: center center !important;
+  }
+
+  #contact .avi-footer-col-explore {
+    grid-column: 1 !important;
+    width: 100% !important;
+  }
+
+  #contact .avi-footer-col-schools {
+    grid-column: 2 !important;
+    width: 100% !important;
+  }
+
+  #contact .avi-footer-col-contact {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+  }
+
+  #contact .avi-footer-col-contact a {
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+  }
+
+  #contact .avi-footer-top-btn {
+    grid-column: 1 / -1 !important;
+    justify-self: start !important;
+    margin: 4px 0 0 !important;
+  }
+
+  #contact .avi-footer-meta {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 6px !important;
+    padding-top: 8px !important;
+    border-top: 0 !important;
+  }
+}
+
+@media (max-width: 768px) {
+  #contact .avi-footer-plane {
+    grid-row: 1 !important;
+    grid-column: 1 / -1 !important;
+  }
+  #contact .avi-footer-col-explore {
+    grid-row: 2 !important;
+    grid-column: 1 !important;
+    align-self: start !important;
+  }
+  #contact .avi-footer-col-schools {
+    grid-row: 2 !important;
+    grid-column: 2 !important;
+    align-self: start !important;
+  }
+  #contact .avi-footer-col-contact {
+    grid-row: 3 !important;
+    grid-column: 1 / -1 !important;
+  }
+  #contact .avi-footer-top-btn {
+    grid-row: 4 !important;
+    grid-column: 1 / -1 !important;
+  }
+  #contact .avi-footer-meta {
+    grid-row: 5 !important;
+    grid-column: 1 / -1 !important;
   }
 }
