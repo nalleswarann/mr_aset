@@ -11312,3 +11312,76 @@
     transform-origin: center bottom !important;
   }
 }
+
+/* =========================================================
+   FIX 1: MOBILE FASHION IMAGE HEAD CLIPPING
+   ========================================================= */
+@media (max-width: 960px) {
+  #train-fly-excel .dual-feature-panel.is-fashion {
+    padding: 36px 20px 0 !important;
+    gap: 14px !important;
+    overflow: hidden !important;
+  }
+  #train-fly-excel .dual-feature-panel.is-fashion .dual-feature-media {
+    overflow: visible !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+  }
+  #train-fly-excel .dual-feature-panel.is-fashion .dual-feature-media img {
+    transform: none !important;
+    width: 100% !important;
+    max-width: min(420px, 98%) !important;
+    height: auto !important;
+    max-height: none !important;
+    display: block !important;
+    margin: 0 auto !important;
+  }
+}
+
+/* =========================================================
+   FIX 2: MOBILE MENU DRAWER LINK CONTRAST
+   ========================================================= */
+.mobile-menu a,
+.mobile-nav-link,
+.nav-mobile-menu a,
+.mobile-drawer a,
+.mobile-menu-link {
+  color: #f4f4f5 !important;
+}
+
+.mobile-menu a:hover,
+.mobile-nav-link:hover,
+.nav-mobile-menu a:hover,
+.mobile-drawer a:hover,
+.mobile-menu-link:hover {
+  color: #ff4d5a !important;
+}
+
+@media (max-width: 960px) {
+  #train-fly-excel .dual-feature-panel.is-fashion {
+    padding: 36px 12px 0 !important;
+  }
+  #train-fly-excel .dual-feature-panel.is-fashion .dual-feature-media {
+    overflow: visible !important;
+    margin: -18px auto 0 !important;
+  }
+  #train-fly-excel .dual-feature-panel.is-fashion .dual-feature-media img {
+    width: 100% !important;
+    max-width: min(460px, 100%) !important;
+    height: auto !important;
+    transform: translateX(-14px) scale(1.22) !important;
+    transform-origin: center bottom !important;
+    margin: 0 auto !important;
+  }
+}
+
+@media (max-width: 960px) {
+  #train-fly-excel .dual-feature-panel.is-fashion .dual-feature-media {
+    margin: -12px auto 0 !important;
+  }
+  #train-fly-excel .dual-feature-panel.is-fashion .dual-feature-media img {
+    transform: translateX(-16px) scale(1.42) !important;
+    transform-origin: center bottom !important;
+  }
+}
