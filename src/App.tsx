@@ -670,13 +670,6 @@ export function App() {
                           <h3>{card.title}</h3>
                           <span className="hscroll-glass-badge">{card.badge}</span>
                         </div>
-                        <button
-                          type="button"
-                          className="hscroll-glass-btn"
-                          onClick={() => navigateTo(card.route)}
-                        >
-                          Explore Programme
-                        </button>
                       </div>
                     </article>
                   ))}
