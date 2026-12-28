@@ -11290,3 +11290,25 @@
     grid-column: 1 / -1 !important;
   }
 }
+
+@media (max-width: 960px) {
+  #train-fly-excel .dual-feature-panel.is-fashion {
+    padding-top: 28px !important;
+    gap: 8px !important;
+  }
+  #train-fly-excel .dual-feature-panel.is-fashion .dual-feature-content {
+    padding-bottom: 4px !important;
+  }
+  #train-fly-excel .dual-feature-panel.is-fashion .dual-feature-cta {
+    margin-top: 4px !important;
+    margin-bottom: 0 !important;
+  }
+  #train-fly-excel .dual-feature-panel.is-fashion .dual-feature-media {
+    margin-top: 0 !important;
+  }
+  #train-fly-excel .dual-feature-panel.is-fashion .dual-feature-media img {
+    max-height: 68dvh !important;
+    transform: scale(1.42) !important;
+    transform-origin: center bottom !important;
+  }
+}
