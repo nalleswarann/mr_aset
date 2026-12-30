@@ -1614,7 +1614,6 @@
 
   .hscroll-track {
     width: max-content;
-    transform: none !important;
   }
 
   .hscroll-panel,
@@ -2398,7 +2397,6 @@
     gap: 16px;
     width: 100%;
     height: auto;
-    transform: none !important;
   }
 
   .hscroll-panel,
@@ -9512,7 +9510,8 @@
   padding: clamp(44px, 5.5vw, 72px) clamp(20px, 5vw, 64px);
   display: flex;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: center;
+  text-align: center;
   margin: 0;
   border: 0;
 }
@@ -10111,6 +10110,7 @@
    DUAL FEATURE — DESKTOP TOP CONTENT & LARGER IMAGES
    ========================================================= */
 @media (min-width: 961px) {
+
   #train-fly-excel .dual-feature-panel.is-aviation .dual-feature-content,
   #train-fly-excel .dual-feature-panel.is-fashion .dual-feature-content {
     align-self: flex-start !important;
@@ -10248,6 +10248,7 @@
     padding: 36px 20px 28px !important;
     gap: 22px 18px !important;
   }
+
   .avi-footer-plane {
     grid-column: 1 / -1 !important;
     top: 0 !important;
@@ -10260,27 +10261,33 @@
     transform: rotate(-4deg) !important;
     transform-origin: center center !important;
   }
+
   #contact .avi-footer-col-explore {
     grid-column: 1 !important;
   }
+
   #contact .avi-footer-col-schools {
     grid-column: 2 !important;
   }
+
   #contact .avi-footer-col-contact {
     grid-column: 1 / -1 !important;
   }
+
   #contact .avi-footer-top-btn {
     grid-column: 1 / -1 !important;
     justify-self: start !important;
     margin-right: 0 !important;
     margin-top: 6px !important;
   }
+
   #contact .avi-footer-meta {
     flex-direction: column !important;
     align-items: flex-start !important;
     gap: 8px !important;
     padding-top: 16px !important;
   }
+
   #contact .avi-footer-col-contact a {
     overflow-wrap: anywhere !important;
     word-break: break-word !important;
@@ -10425,6 +10432,7 @@
    DUAL FEATURE — DESKTOP TOP CONTENT & LARGER IMAGES
    ========================================================= */
 @media (min-width: 961px) {
+
   #train-fly-excel .dual-feature-panel.is-aviation .dual-feature-content,
   #train-fly-excel .dual-feature-panel.is-fashion .dual-feature-content {
     align-self: flex-start !important;
@@ -10562,6 +10570,7 @@
     padding: 36px 20px 28px !important;
     gap: 22px 18px !important;
   }
+
   .avi-footer-plane {
     grid-column: 1 / -1 !important;
     top: 0 !important;
@@ -10574,27 +10583,33 @@
     transform: rotate(-4deg) !important;
     transform-origin: center center !important;
   }
+
   #contact .avi-footer-col-explore {
     grid-column: 1 !important;
   }
+
   #contact .avi-footer-col-schools {
     grid-column: 2 !important;
   }
+
   #contact .avi-footer-col-contact {
     grid-column: 1 / -1 !important;
   }
+
   #contact .avi-footer-top-btn {
     grid-column: 1 / -1 !important;
     justify-self: start !important;
     margin-right: 0 !important;
     margin-top: 6px !important;
   }
+
   #contact .avi-footer-meta {
     flex-direction: column !important;
     align-items: flex-start !important;
     gap: 8px !important;
     padding-top: 16px !important;
   }
+
   #contact .avi-footer-col-contact a {
     overflow-wrap: anywhere !important;
     word-break: break-word !important;
@@ -11186,6 +11201,7 @@
     max-height: 42dvh !important;
   }
 }
+
 /* =========================================================
    MOBILE FOOTER — FINAL AUTHORITATIVE OVERRIDE
    ========================================================= */
@@ -11267,24 +11283,29 @@
     grid-row: 1 !important;
     grid-column: 1 / -1 !important;
   }
+
   #contact .avi-footer-col-explore {
     grid-row: 2 !important;
     grid-column: 1 !important;
     align-self: start !important;
   }
+
   #contact .avi-footer-col-schools {
     grid-row: 2 !important;
     grid-column: 2 !important;
     align-self: start !important;
   }
+
   #contact .avi-footer-col-contact {
     grid-row: 3 !important;
     grid-column: 1 / -1 !important;
   }
+
   #contact .avi-footer-top-btn {
     grid-row: 4 !important;
     grid-column: 1 / -1 !important;
   }
+
   #contact .avi-footer-meta {
     grid-row: 5 !important;
     grid-column: 1 / -1 !important;
@@ -11296,16 +11317,20 @@
     padding-top: 28px !important;
     gap: 8px !important;
   }
+
   #train-fly-excel .dual-feature-panel.is-fashion .dual-feature-content {
     padding-bottom: 4px !important;
   }
+
   #train-fly-excel .dual-feature-panel.is-fashion .dual-feature-cta {
     margin-top: 4px !important;
     margin-bottom: 0 !important;
   }
+
   #train-fly-excel .dual-feature-panel.is-fashion .dual-feature-media {
     margin-top: 0 !important;
   }
+
   #train-fly-excel .dual-feature-panel.is-fashion .dual-feature-media img {
     max-height: 68dvh !important;
     transform: scale(1.42) !important;
@@ -11322,12 +11347,14 @@
     gap: 14px !important;
     overflow: hidden !important;
   }
+
   #train-fly-excel .dual-feature-panel.is-fashion .dual-feature-media {
     overflow: visible !important;
     width: 100% !important;
     margin: 0 auto !important;
     padding: 0 !important;
   }
+
   #train-fly-excel .dual-feature-panel.is-fashion .dual-feature-media img {
     transform: none !important;
     width: 100% !important;
@@ -11362,10 +11389,12 @@
   #train-fly-excel .dual-feature-panel.is-fashion {
     padding: 36px 12px 0 !important;
   }
+
   #train-fly-excel .dual-feature-panel.is-fashion .dual-feature-media {
     overflow: visible !important;
     margin: -18px auto 0 !important;
   }
+
   #train-fly-excel .dual-feature-panel.is-fashion .dual-feature-media img {
     width: 100% !important;
     max-width: min(460px, 100%) !important;
@@ -11380,8 +11409,830 @@
   #train-fly-excel .dual-feature-panel.is-fashion .dual-feature-media {
     margin: -12px auto 0 !important;
   }
+
   #train-fly-excel .dual-feature-panel.is-fashion .dual-feature-media img {
     transform: translateX(-16px) scale(1.42) !important;
     transform-origin: center bottom !important;
+  }
+}
+
+/* =========================================================
+   WHO WE ARE — RIGHT SIDE IMAGE CARDS (RESPONSIVE)
+   ========================================================= */
+.who-top {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr) !important;
+  align-items: center !important;
+  gap: clamp(28px, 4vw, 56px) !important;
+}
+
+.who-right-cards {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: clamp(12px, 1.8vw, 20px) !important;
+  width: 100% !important;
+}
+
+.who-img-card {
+  position: relative !important;
+  border-radius: 18px !important;
+  overflow: hidden !important;
+  aspect-ratio: 3 / 4 !important;
+  background: #141416 !important;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.14) !important;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease !important;
+}
+
+.who-img-card:hover {
+  transform: translateY(-6px) !important;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.22) !important;
+}
+
+.who-img-card img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+  display: block !important;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.who-img-card:hover img {
+  transform: scale(1.05) !important;
+}
+
+.who-img-card-label {
+  position: absolute !important;
+  left: 12px !important;
+  right: 12px !important;
+  bottom: 12px !important;
+  padding: 7px 12px !important;
+  border-radius: 999px !important;
+  background: rgba(16, 16, 20, 0.68) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  color: #ffffff !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.03em !important;
+  text-align: center !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+}
+
+.who-img-card-label.is-gold {
+  color: #ffb24d !important;
+}
+
+@media (max-width: 960px) {
+  .who-top {
+    grid-template-columns: 1fr !important;
+    gap: 28px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .who-right-cards {
+    gap: 10px !important;
+  }
+
+  .who-img-card {
+    border-radius: 14px !important;
+    aspect-ratio: 3 / 3.8 !important;
+  }
+
+  .who-img-card-label {
+    font-size: 0.7rem !important;
+    padding: 5px 8px !important;
+    left: 8px !important;
+    right: 8px !important;
+    bottom: 8px !important;
+  }
+}
+
+/* =========================================================
+   BY THE NUMBERS — RED NUMBERS
+   ========================================================= */
+.who-stat strong {
+  color: #c81e2b !important;
+}
+
+/* =========================================================
+   CAREER OPPORTUNITIES — MOBILE LANDSCAPE SCROLL-DRIVEN SLIDER
+   ========================================================= */
+@media (max-width: 768px) {
+  .hscroll-section {
+    height: 220vh !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  .hscroll-sticky {
+    position: sticky !important;
+    top: 22vh !important;
+    height: auto !important;
+    min-height: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    overflow: hidden !important;
+    padding: 36px 0 !important;
+  }
+
+  .hscroll-track {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    width: max-content !important;
+    overflow: visible !important;
+    gap: 16px !important;
+    padding: 0 20px !important;
+    will-change: transform !important;
+  }
+
+  .hscroll-panel.hscroll-intro {
+    flex: 0 0 82vw !important;
+    max-width: 340px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+  }
+
+  .hscroll-panel.hscroll-glass-card {
+    flex: 0 0 84vw !important;
+    max-width: 360px !important;
+    aspect-ratio: 4 / 3.4 !important;
+    height: auto !important;
+    min-height: 300px !important;
+    border-radius: 16px !important;
+    overflow: hidden !important;
+  }
+}
+
+/* =========================================================
+   DUAL FEATURE — CENTERED TOP SECTION TITLE
+   ========================================================= */
+#train-fly-excel .dual-feature-top-heading {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  text-align: center;
+  padding: clamp(32px, 4vw, 52px) clamp(20px, 4vw, 48px) clamp(8px, 1.4vw, 18px);
+}
+
+#train-fly-excel .dual-feature-top-heading h2 {
+  margin: 0 auto;
+  max-width: 920px;
+  font-family: var(--font-heading);
+  font-size: clamp(1.45rem, 2.8vw, 2.45rem);
+  font-weight: 700;
+  line-height: 1.18;
+  color: #ffffff;
+  letter-spacing: -0.015em;
+}
+
+@media (max-width: 640px) {
+  #train-fly-excel .dual-feature-top-heading {
+    padding: 32px 18px 8px;
+  }
+
+  #train-fly-excel .dual-feature-top-heading h2 {
+    font-size: clamp(1.25rem, 5.4vw, 1.65rem);
+  }
+}
+
+/* =========================================================
+   REFERENCE SECTION — WARM GRADIENT + 3 GLASS CARDS
+   ========================================================= */
+#reference-marquee.ref-editorial-section {
+  position: relative !important;
+  width: 100% !important;
+  background:
+    radial-gradient(circle at 82% 18%, rgba(255, 206, 150, 0.42), transparent 46%),
+    linear-gradient(125deg, #4f0906 0%, #8f1d09 32%, #c95f14 68%, #f09e48 100%) !important;
+  padding: clamp(52px, 6.5vw, 88px) 0 0 !important;
+  overflow: hidden !important;
+}
+
+.ref-editorial-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 64px) clamp(36px, 4.5vw, 56px);
+}
+
+.ref-editorial-head {
+  max-width: 640px;
+  margin-bottom: clamp(28px, 3.8vw, 48px);
+}
+
+.ref-editorial-kicker {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 240, 224, 0.85);
+  margin-bottom: 12px;
+}
+
+.ref-editorial-title {
+  margin: 0 0 14px;
+  font-family: var(--font-heading);
+  font-size: clamp(1.85rem, 3.8vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.ref-editorial-title-soft {
+  color: rgba(255, 244, 232, 0.78);
+}
+
+.ref-editorial-sub {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: clamp(0.9rem, 1.15vw, 1.02rem);
+  line-height: 1.55;
+  color: rgba(255, 242, 230, 0.82);
+}
+
+.ref-editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 22px);
+}
+
+.ref-editorial-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: clamp(250px, 26vw, 330px);
+  padding: clamp(20px, 2.4vw, 28px);
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.1), rgba(0, 0, 0, 0.22));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  text-decoration: none;
+  color: #ffffff;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, background 0.28s ease;
+}
+
+.ref-editorial-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 255, 255, 0.45);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.15), rgba(0, 0, 0, 0.18));
+}
+
+.ref-editorial-tag {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 240, 224, 0.78);
+}
+
+.ref-editorial-card h3 {
+  margin: auto 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 2vw, 1.7rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.ref-editorial-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.ref-editorial-foot p {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  line-height: 1.48;
+  color: rgba(255, 242, 230, 0.84);
+}
+
+.ref-editorial-arrow {
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #0a0a0c;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.ref-editorial-card:hover .ref-editorial-arrow {
+  transform: scale(1.08) translate(2px, -2px);
+  background: #1a1a1f;
+}
+
+@media (max-width: 960px) {
+  .ref-editorial-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ref-editorial-card {
+    min-height: 210px;
+  }
+}
+
+#reference-marquee.ref-editorial-section {
+  padding-bottom: clamp(44px, 5vw, 68px) !important;
+}
+
+#reference-marquee.ref-editorial-section .ref-editorial-inner {
+  padding-bottom: clamp(20px, 2.5vw, 32px) !important;
+}
+
+/* =========================================================
+   REFERENCE EDITORIAL CARDS — FULL-BLEED PHOTO BACKGROUNDS
+   ========================================================= */
+.ref-editorial-card {
+  overflow: hidden !important;
+  position: relative !important;
+}
+
+.ref-editorial-card-bg {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  opacity: 1 !important;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  z-index: 0 !important;
+}
+
+.ref-editorial-card:hover .ref-editorial-card-bg {
+  transform: scale(1.06) !important;
+  opacity: 1 !important;
+}
+
+.ref-editorial-card-scrim {
+  position: absolute !important;
+  inset: 0 !important;
+  background: linear-gradient(180deg, rgba(40, 10, 6, 0.35) 0%, rgba(30, 8, 6, 0.72) 100%) !important;
+  z-index: 1 !important;
+  pointer-events: none !important;
+}
+
+.ref-editorial-card>*:not(.ref-editorial-card-bg):not(.ref-editorial-card-scrim) {
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+/* =========================================================
+   REFERENCE EDITORIAL CARDS — AUTO-CYCLING PHOTO ONLY
+   ========================================================= */
+.ref-editorial-card.is-photo-only {
+  padding: 0 !important;
+  min-height: clamp(260px, 28vw, 380px) !important;
+}
+
+.ref-editorial-card-bg.is-clear {
+  opacity: 1 !important;
+  animation: ref-card-fade 0.7s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+@keyframes ref-card-fade {
+  from {
+    opacity: 0.25;
+    transform: scale(1.04);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* =========================================================
+   REFERENCE EDITORIAL CARDS — INFINITE SLIDER
+   ========================================================= */
+.ref-editorial-inner {
+  max-width: 100% !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.ref-editorial-head {
+  max-width: 1280px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding: 0 clamp(20px, 5vw, 64px) !important;
+}
+
+.ref-editorial-marquee {
+  width: 100%;
+  overflow: hidden;
+  padding: 6px 0 8px;
+}
+
+.ref-editorial-track {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: clamp(14px, 2vw, 22px);
+  width: max-content;
+  animation: ref-editorial-scroll 38s linear infinite;
+}
+
+.ref-editorial-marquee:hover .ref-editorial-track {
+  animation-play-state: running !important;
+}
+
+.ref-editorial-track .ref-editorial-card {
+  flex: 0 0 clamp(280px, 27vw, 390px) !important;
+  min-height: clamp(270px, 26vw, 340px) !important;
+}
+
+@keyframes ref-editorial-scroll {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 640px) {
+  .ref-editorial-track .ref-editorial-card {
+    flex: 0 0 82vw !important;
+    min-height: 250px !important;
+  }
+}
+
+/* =========================================================
+   VERTICAL (PORTRAIT) & HORIZONTAL (LANDSCAPE) CARD RATIOS
+   ========================================================= */
+.ref-editorial-track .ref-editorial-card.is-vertical {
+  flex: 0 0 clamp(210px, 19vw, 270px) !important;
+  height: clamp(300px, 28vw, 390px) !important;
+  min-height: 0 !important;
+}
+
+.ref-editorial-track .ref-editorial-card.is-horizontal {
+  flex: 0 0 clamp(360px, 36vw, 540px) !important;
+  height: clamp(300px, 28vw, 390px) !important;
+  min-height: 0 !important;
+}
+
+@media (max-width: 640px) {
+  .ref-editorial-track .ref-editorial-card.is-vertical {
+    flex: 0 0 56vw !important;
+    height: 260px !important;
+  }
+
+  .ref-editorial-track .ref-editorial-card.is-horizontal {
+    flex: 0 0 84vw !important;
+    height: 260px !important;
+  }
+}
+
+/* =========================================================
+   TWO SCHOOLS SECTION — CLEAN NO-GRADIENT BACKGROUND
+   ========================================================= */
+#reference-marquee.ref-editorial-section {
+  background: transparent !important;
+}
+
+.ref-editorial-kicker {
+  color: #c81e2b !important;
+}
+
+.ref-editorial-title {
+  color: #111315 !important;
+}
+
+.ref-editorial-title-soft {
+  color: #c81e2b !important;
+}
+
+.ref-editorial-sub {
+  color: #4b5563 !important;
+}
+
+/* =========================================================
+   DUAL BANNER — MERGED WITH #train-fly-excel SECTION
+   ========================================================= */
+.fashion-section-banner.is-dual-banner {
+  background: linear-gradient(90deg, #1b060a 0%, #3a090d 28%, #281408 72%, #1e1206 100%) !important;
+  border: 0 !important;
+  margin: 0 !important;
+}
+
+.fashion-section-banner.is-dual-banner .fashion-section-banner-title {
+  color: #ffffff !important;
+}
+
+/* =========================================================
+   PATRONIZED BY — CLEAN LOGO MARQUEE (REFERENCE STYLE)
+   ========================================================= */
+#patrons.patrons-clean {
+  background: #ffffff !important;
+  padding: clamp(48px, 6vw, 76px) 0 !important;
+  text-align: center !important;
+  overflow: hidden !important;
+}
+
+#patrons.patrons-clean .patrons-title {
+  margin: 0 auto 10px !important;
+  text-align: center !important;
+}
+
+.patrons-subtitle {
+  margin: 0 auto clamp(28px, 3.8vw, 44px);
+  max-width: 520px;
+  padding: 0 20px;
+  font-family: var(--font-body);
+  font-size: clamp(0.88rem, 1.05vw, 0.96rem);
+  line-height: 1.5;
+  color: #6b7280;
+}
+
+.patrons-marquee-wrap {
+  width: 100%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+}
+
+.patrons-marquee-track {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: clamp(36px, 6vw, 84px);
+  width: max-content;
+  animation: patrons-scroll 26s linear infinite;
+}
+
+.patrons-marquee-item {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 0;
+}
+
+.patrons-marquee-item img {
+  height: clamp(42px, 5vw, 68px);
+  width: auto;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.25s ease;
+}
+
+.patrons-marquee-item:hover img {
+  transform: scale(1.06);
+}
+
+@keyframes patrons-scroll {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* =========================================================
+   PATRONIZED BY — CENTERED & BIGGER LOGOS
+   ========================================================= */
+#patrons.patrons-clean .patrons-container {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  margin: 0 auto !important;
+}
+
+.patrons-marquee-item img {
+  height: clamp(68px, 7.5vw, 108px) !important;
+  width: auto !important;
+}
+
+/* =========================================================
+   PATRONIZED BY — CENTERED 3-LOGO WINDOW, SEAMLESS LOOP
+   ========================================================= */
+.patrons-marquee-wrap {
+  max-width: 780px !important;
+  margin: 0 auto !important;
+  overflow: hidden !important;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%) !important;
+  mask-image: linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%) !important;
+}
+
+.patrons-marquee-track {
+  gap: 56px !important;
+  animation: patrons-scroll 22s linear infinite !important;
+}
+
+@media (max-width: 640px) {
+  .patrons-marquee-wrap {
+    max-width: 100% !important;
+  }
+
+  .patrons-marquee-track {
+    gap: 36px !important;
+  }
+}
+
+/* =========================================================
+   PATRONIZED BY — LARGER HEADING & SUBTITLE SPACING
+   ========================================================= */
+#patrons.patrons-clean .patrons-title {
+  font-size: clamp(2.2rem, 4.2vw, 3.4rem) !important;
+  margin-bottom: 16px !important;
+}
+
+.patrons-subtitle {
+  margin-bottom: clamp(40px, 5vw, 60px) !important;
+}
+
+/* =========================================================
+   SCHOOL OF FASHION — MOBILE RESPONSIVE POLISH
+   ========================================================= */
+@media (max-width: 768px) {
+  .fashion-section-banner {
+    padding: 28px 20px 22px !important;
+    text-align: center !important;
+    justify-content: center !important;
+  }
+
+  .fashion-section-banner-title {
+    font-size: clamp(1.5rem, 6.2vw, 2.05rem) !important;
+  }
+
+  #fashion-couture.fashion-triptych-section {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    padding: 0 12px 24px !important;
+    background: #ffffff !important;
+  }
+
+  #fashion-couture .fashion-triptych-grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+    height: auto !important;
+  }
+
+  #fashion-couture .fashion-triptych-panel {
+    width: 100% !important;
+    height: clamp(280px, 52dvh, 390px) !important;
+    border-radius: 16px !important;
+    overflow: hidden !important;
+  }
+
+  #fashion-couture .fashion-triptych-panel .fx-media {
+    top: 0 !important;
+    bottom: 0 !important;
+    height: 100% !important;
+  }
+
+  #fashion-couture .fashion-triptych-panel img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center top !important;
+  }
+
+  #fashion-couture .panel-dd-wrap {
+    width: calc(100% - 20px) !important;
+    bottom: 12px !important;
+  }
+}
+
+/* =========================================================
+   SCHOOL OF FASHION — MOBILE 2-COLUMN BENTO COLLAGE
+   ========================================================= */
+@media (max-width: 768px) {
+  #fashion-couture .fashion-triptych-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    grid-template-rows: 1fr 1fr !important;
+    gap: 10px !important;
+    height: clamp(440px, 68dvh, 560px) !important;
+  }
+
+  #fashion-couture .fashion-triptych-panel {
+    height: 100% !important;
+    min-height: 0 !important;
+    border-radius: 20px !important;
+    overflow: hidden !important;
+  }
+
+  #fashion-couture .fashion-triptych-panel:nth-child(1) {
+    grid-column: 1 !important;
+    grid-row: 1 / 3 !important;
+  }
+
+  #fashion-couture .fashion-triptych-panel:nth-child(2) {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+  }
+
+  #fashion-couture .fashion-triptych-panel:nth-child(3) {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+  }
+
+  #fashion-couture .panel-dd-wrap {
+    width: calc(100% - 14px) !important;
+    bottom: 8px !important;
+  }
+
+  #fashion-couture .panel-dd-course-name {
+    font-size: 0.72rem !important;
+    line-height: 1.25 !important;
+  }
+
+  #fashion-couture .panel-dd-meta-row {
+    font-size: 0.66rem !important;
+    gap: 8px !important;
+    padding: 6px 8px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  #fashion-couture .fashion-triptych-panel {
+    position: relative !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+  }
+
+  #fashion-couture .fashion-triptych-panel .fx-media {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  #fashion-couture .fashion-triptych-panel .fx-media img,
+  #fashion-couture .fashion-triptych-panel img {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 100% !important;
+    min-height: 100% !important;
+    object-fit: cover !important;
+    object-position: center top !important;
+    display: block !important;
+  }
+}
+
+/* =========================================================
+   MOBILE — TIGHTEN ENROL NOW BUTTON SPACING
+   ========================================================= */
+@media (max-width: 960px) {
+  #train-fly-excel .dual-feature-panel.is-aviation {
+    padding: 28px 20px 0 !important;
+    gap: 8px !important;
+    min-height: 0 !important;
+  }
+
+  #train-fly-excel .dual-feature-panel.is-aviation .dual-feature-content {
+    padding-top: 0 !important;
+    padding-bottom: 4px !important;
+    margin-bottom: 0 !important;
+  }
+
+  #train-fly-excel .dual-feature-panel.is-aviation .dual-feature-cta {
+    margin-top: 6px !important;
+    margin-bottom: 6px !important;
+  }
+
+  #train-fly-excel .dual-feature-panel.is-aviation .dual-feature-media {
+    margin-top: 0 !important;
+  }
+}
+
+@media (max-width: 960px) {
+  #train-fly-excel .dual-feature-panel.is-aviation {
+    padding-top: 70px !important;
+    padding-bottom: ;
   }
 }

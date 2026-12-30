@@ -58,23 +58,6 @@ const FASHION_LOOKS = Array.from({ length: 15 }, (_, i) => {
   return `/fashion/look-${num}.jpg`;
 });
 
-const MARQUEE_ROW_1: Array<{ src: string; alt: string; wide?: boolean }> = [
-  { src: '/aviation-zip/Aviation%20Academy%20Corridor%20Conversations.png', alt: 'Aviation academy corridor conversations', wide: true },
-  { src: '/fashion/look-01.jpg', alt: 'Fashion studio look 01' },
-  { src: '/aviation-zip/Aviation%20Classroom%20Model%20Workshop.png', alt: 'Aviation classroom model workshop', wide: true },
-  { src: '/fashion/look-02.jpg', alt: 'Fashion studio look 02' },
-  { src: '/aviation-zip/Cadet%20Team%20in%20a%20Modern%20Corridor.png', alt: 'Cadet team in a modern corridor', wide: true },
-  { src: '/fashion/look-03.jpg', alt: 'Fashion studio look 03' },
-  { src: '/aviation-zip/Six-Person%20Pilot%20Uniform%20Portrait.png', alt: 'Six-person pilot uniform portrait', wide: true },
-  { src: '/fashion/look-04.jpg', alt: 'Fashion studio look 04' },
-  { src: '/aviation-zip/Coordinated%20Hospitality%20Team%20Portrait.png', alt: 'Coordinated hospitality team portrait', wide: true },
-  { src: '/fashion/look-05.jpg', alt: 'Fashion studio look 05' },
-  { src: '/aviation-zip/Engineering%20Students%20Inspecting%20a%20Red%20Propeller%20Engine.png', alt: 'Engineering students inspecting a red propeller engine', wide: true },
-  { src: '/fashion-school.jpg', alt: 'School of Fashion showcase', wide: true },
-  { src: '/aviation-zip/Professional%20Uniform%20Team%20Portrait.png', alt: 'Professional uniform team portrait', wide: true },
-  { src: '/fashion/look-06.jpg', alt: 'Fashion studio look 06' },
-];
-
 const SCHOOL_COURSES_DRAWER = {
   fashion: [
     {
@@ -573,6 +556,25 @@ export function App() {
                       MR International School of Aviation brings together aviation education and fashion technology under one institution. In association with ASET College and Flying School for aviation, and Darlins Production for fashion, we offer specialised programmes, practical learning and industry-oriented exposure. Our aim is to help students develop professional skills, creativity and the knowledge needed to pursue career opportunities in the aviation and fashion industries.
                     </p>
                   </div>
+
+                  <div className="who-right-cards" aria-label="Aviation and Fashion highlights">
+                    <div className="who-img-card">
+                      <img
+                        src="/who-aviation.jpg"
+                        alt="School of Aviation students"
+                        loading="lazy"
+                      />
+                      <span className="who-img-card-label">School of Aviation</span>
+                    </div>
+                    <div className="who-img-card">
+                      <img
+                        src="/fashion/look-02.jpg"
+                        alt="School of Fashion showcase"
+                        loading="lazy"
+                      />
+                      <span className="who-img-card-label is-gold">School of Fashion</span>
+                    </div>
+                  </div>
                 </div>
 
                 <div className="who-numbers-wrap">
@@ -604,16 +606,14 @@ export function App() {
                 <div
                   className="hscroll-track"
                   style={{
-                    transform: `translateX(-${hScrollProgress * (window.innerWidth <= 900 ? 78 : 56)}%)`,
+                    transform: `translate3d(-${hScrollProgress * (window.innerWidth <= 900 ? 84 : 58)}%, 0, 0)`,
                   }}
                 >
                   <div className="hscroll-panel hscroll-dark hscroll-intro">
 
                     <ScrollReveal>
                       <h2 className="hscroll-intro-title">
-                        Explore Your Future
-                        <br />
-                        <span className="title-gold">Career Opportunities in</span>
+                        <span className="title-gold">School of</span>
                         <br />
                         <span className="title-red">Aviation </span>
                       </h2>
@@ -755,51 +755,99 @@ export function App() {
             </section>
 
             {/* Patronized By Section */}
-            <section id="patrons" className="patrons-section" aria-label="Patronized by">
+            <section id="patrons" className="patrons-section patrons-clean" aria-label="Patronized by">
               <div className="patrons-container">
                 <ScrollReveal>
                   <h2 className="patrons-title">Patronized <span className="title-red">by</span></h2>
                 </ScrollReveal>
-                <Stagger className="patrons-logos" stagger={0.12}>
-                  <StaggerItem className="patron-logo">
-                    <img
-                      src="/aset-college-seal.webp"
-                      alt="ASET College of Science and Technology"
-                    />
-                  </StaggerItem>
-                  <StaggerItem className="patron-logo">
-                    <img src="/aset-flying-school.webp" alt="ASET Flying School" />
-                  </StaggerItem>
-                  <StaggerItem className="patron-logo">
-                    <img src="/darlins-production.webp" alt="Darlins Production" />
-                  </StaggerItem>
-                </Stagger>
+                {/* <p className="patrons-subtitle">
+                  Backed by trusted institutions and industry leaders in aviation and fashion.
+                </p> */}
               </div>
-            </section>
-
-            {/* Reference Images — Dual Opposing Marquee Slider */}
-            <section
-              id="reference-marquee"
-              className="ref-marquee-section"
-              aria-label="Aviation and fashion reference gallery"
-            >
-              <div className="ref-marquee-viewport">
-                <div className="ref-marquee-track ref-marquee-ltr">
-                  {[...MARQUEE_ROW_1, ...MARQUEE_ROW_1].map((item, idx) => (
-                    <figure
-                      key={`r1-${idx}`}
-                      tabIndex={0}
-                      className={`ref-marquee-card ${item.wide ? 'is-wide' : 'is-portrait'}`}
-                    >
-                      <img src={item.src} alt={item.alt} loading="lazy" />
-                    </figure>
+              <div className="patrons-marquee-wrap">
+                <div className="patrons-marquee-track">
+                  {[
+                    { src: '/aset-college-seal.webp', alt: 'ASET College of Science and Technology' },
+                    { src: '/aset-flying-school.webp', alt: 'ASET Flying School' },
+                    { src: '/darlins-production.webp', alt: 'Darlins Production' },
+                    { src: '/aset-college-seal.webp', alt: 'ASET College of Science and Technology' },
+                    { src: '/aset-flying-school.webp', alt: 'ASET Flying School' },
+                    { src: '/darlins-production.webp', alt: 'Darlins Production' },
+                    { src: '/aset-college-seal.webp', alt: 'ASET College of Science and Technology' },
+                    { src: '/aset-flying-school.webp', alt: 'ASET Flying School' },
+                    { src: '/darlins-production.webp', alt: 'Darlins Production' },
+                    { src: '/aset-college-seal.webp', alt: 'ASET College of Science and Technology' },
+                    { src: '/aset-flying-school.webp', alt: 'ASET Flying School' },
+                    { src: '/darlins-production.webp', alt: 'Darlins Production' },
+                  ].map((logo, idx) => (
+                    <div key={`${logo.alt}-${idx}`} className="patrons-marquee-item">
+                      <img src={logo.src} alt={logo.alt} />
+                    </div>
                   ))}
                 </div>
               </div>
+            </section>
 
+            {/* Reference Showcase — Warm Gradient + 3 Glass Cards + Marquee */}
+            <section
+              id="reference-marquee"
+              className="ref-marquee-section ref-editorial-section"
+              aria-label="Aviation and fashion highlights"
+            >
+              <div className="ref-editorial-inner">
+                <div className="ref-editorial-head">
+                  {/* <span className="ref-editorial-kicker">MR INTERNATIONAL</span> */}
+                  <h2 className="ref-editorial-title">
+                    Two schools.
+                    <br />
+                    <span className="ref-editorial-title-soft">Built for your career.</span>
+                  </h2>
+                </div>
+
+                <div className="ref-editorial-marquee">
+                  <div className="ref-editorial-track">
+                    {[
+                      { title: 'School of Aviation', img: '/aviation-zip/Aviation%20Academy%20Corridor%20Conversations.png', href: '#schools', cls: 'is-horizontal' },
+                      { title: 'School of Fashion', img: '/fashion/look-02.jpg', href: '#fashion-couture', cls: 'is-vertical' },
+                      { title: 'Pilot Training', img: '/aviation-zip/Six-Person%20Pilot%20Uniform%20Portrait.png', href: '#pilot-hands-on', cls: 'is-horizontal' },
+                      { title: 'Model Workshop', img: '/aviation-zip/Aviation%20Classroom%20Model%20Workshop.png', href: '#schools', cls: 'is-horizontal' },
+                      { title: 'Editorial Styling', img: '/fashion/look-04.jpg', href: '#fashion-couture', cls: 'is-vertical' },
+                      { title: 'Hospitality Training', img: '/aviation-zip/Coordinated%20Hospitality%20Team%20Portrait.png', href: '#schools', cls: 'is-horizontal' },
+                      { title: 'Fashion Showcases', img: '/fashion/look-09.jpg', href: '#fashion-couture', cls: 'is-vertical' },
+                      { title: 'Propeller & Engine', img: '/aviation-zip/Engineering%20Students%20Inspecting%20a%20Red%20Propeller%20Engine.png', href: '#schools', cls: 'is-horizontal' },
+                    ].concat([
+                      { title: 'School of Aviation', img: '/aviation-zip/Aviation%20Academy%20Corridor%20Conversations.png', href: '#schools', cls: 'is-horizontal' },
+                      { title: 'School of Fashion', img: '/fashion/look-02.jpg', href: '#fashion-couture', cls: 'is-vertical' },
+                      { title: 'Pilot Training', img: '/aviation-zip/Six-Person%20Pilot%20Uniform%20Portrait.png', href: '#pilot-hands-on', cls: 'is-horizontal' },
+                      { title: 'Model Workshop', img: '/aviation-zip/Aviation%20Classroom%20Model%20Workshop.png', href: '#schools', cls: 'is-horizontal' },
+                      { title: 'Editorial Styling', img: '/fashion/look-04.jpg', href: '#fashion-couture', cls: 'is-vertical' },
+                      { title: 'Hospitality Training', img: '/aviation-zip/Coordinated%20Hospitality%20Team%20Portrait.png', href: '#schools', cls: 'is-horizontal' },
+                      { title: 'Fashion Showcases', img: '/fashion/look-09.jpg', href: '#fashion-couture', cls: 'is-vertical' },
+                      { title: 'Propeller & Engine', img: '/aviation-zip/Engineering%20Students%20Inspecting%20a%20Red%20Propeller%20Engine.png', href: '#schools', cls: 'is-horizontal' },
+                    ]).map((card, idx) => (
+                      <a key={`${card.title}-${idx}`} href={card.href} className={`ref-editorial-card ${card.cls}`} aria-label={card.title}>
+                        <img
+                          src={card.img}
+                          alt={card.title}
+                          className="ref-editorial-card-bg"
+                          loading="lazy"
+                        />
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </div>
             </section>
 
             {/* Unified Side-by-Side: Train. Fly. Excel. (Aviation) & Launching B.F.Tech (Fashion) */}
+            <div className="fashion-section-banner">
+              <h2 className="fashion-section-banner-title">
+                India’s Emerging Hub for{' '}
+                <span className="fashion-section-banner-accent">Aviation</span> and{' '}
+                <span style={{ color: '#d4891a' }}>Fashion</span>
+              </h2>
+            </div>
+
             <section
               id="train-fly-excel"
               ref={tfeRef}
@@ -810,7 +858,7 @@ export function App() {
                 {/* Left Half: Aviation — Train. Fly. Excel. */}
                 <article className="dual-feature-panel is-aviation">
                   <div className="dual-feature-content">
-                    <span className="dual-feature-kicker">School of Aviation</span>
+                    {/* <span className="dual-feature-kicker">School of Aviation</span> */}
                     <div className="dual-feature-trio">
                       <span className={tfeStep >= 1 ? 'is-on' : ''}>Train.</span>{' '}
                       <span className={`accent-red ${tfeStep >= 2 ? 'is-on' : ''}`}>Fly.</span>{' '}
@@ -829,9 +877,6 @@ export function App() {
                 {/* Right Half: Fashion — India's Emerging Fashion Institute */}
                 <article className="dual-feature-panel is-fashion">
                   <div className="dual-feature-content">
-                    <span className="dual-feature-kicker is-amber">
-                      India’s Emerging Hub for Aviation and Fashion
-                    </span>
                     <h2 className="dual-feature-title is-lg">
                       Launching first time in
                       <br />
